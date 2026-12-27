@@ -1,0 +1,98 @@
+{
+  "status": "complete",
+  "identity": "a8f6fdd75885450e1f41e7c54cd20991c6f5869b22268a6a4f6052779997dc9d",
+  "truncated": {
+    "abc": false,
+    "semantic": false
+  },
+  "sample_rate": 48000,
+  "audio_seconds": 146.15866666666668,
+  "weights": {
+    "mot": {
+      "files": {
+        "model.safetensors": {
+          "sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+          "bytes": 7261441640
+        }
+      },
+      "config_sha256": "ad3477bbef890bf98ae196c1e4b44779494a6231c4ab66f32708eabadf265329"
+    },
+    "vae": {
+      "files": {
+        "model.safetensors": {
+          "sha256": "807ce9d5149fa27c5ad3e6582058469852e908f6c5acc8c8aa338e7ab7751346",
+          "bytes": 530512720
+        }
+      },
+      "config_sha256": "f0191bb9694009956de44e0c361a6f1334760be4c8f848e599bde242a54a0970"
+    }
+  },
+  "timing": {
+    "abc": {
+      "seconds": 0.0,
+      "output_tokens": 0,
+      "external_prefix_tokens": 2550
+    },
+    "semantic": {
+      "seconds": 42.93549535423517,
+      "prefill_seconds": 0.35812447499483824,
+      "ttft_seconds": 0.35906981909647584,
+      "output_tokens": 3655,
+      "content_tokens": 3654,
+      "output_tps": 85.12770074840815,
+      "prefix_tokens": 2711,
+      "cfg_branches": 1,
+      "execution": "cuda_graph",
+      "attention": "flash"
+    },
+    "nar_seconds": 16.146020502783358,
+    "vae_seconds": 5.01343769300729,
+    "load": {
+      "resolve_and_integrity_seconds": 9.180597757920623,
+      "mot_load_seconds": 0.7173805320635438
+    },
+    "e2e_seconds": 64.95337274484336
+  },
+  "artifacts": {
+    "abc_tokens.npy": {
+      "sha256": "3cefb7bb661c6714f067c7bce50912b01b0c0c90c752c1754649364cede49411",
+      "bytes": 10328
+    },
+    "audio.flac": {
+      "sha256": "64baa35323ce6cffe798b91acefc7034226bb691707a15afbea919880ec2e55f",
+      "bytes": 32944582
+    },
+    "config.json": {
+      "sha256": "8466a59100d2c81c969db2482ac7662e9f9f496567efce9d7cb795ea71677ba1",
+      "bytes": 1078
+    },
+    "latent.npy": {
+      "sha256": "72e512a965a99d018033f91100443afdc733c0a9457810095a7b888010b6d5b2",
+      "bytes": 935552
+    },
+    "plan.json": {
+      "sha256": "0c4bedcb54794cd229de2fb8860cfdc23564c4d0da54267e8bd84a15ea24166b",
+      "bytes": 51782
+    },
+    "plan_manifest.json": {
+      "sha256": "23fb1432c97690242add22cb1d08cc4d0f2d09cc0b58d111a3d240cd0258d3dd",
+      "bytes": 341
+    },
+    "prefix.npy": {
+      "sha256": "b5a1fedf1c376134cc4b17836d4cd14d5938b835850489c8fb1c1350f8c1ee6b",
+      "bytes": 10972
+    },
+    "request.json": {
+      "sha256": "40f6f2748d7bcd1f7e8339e08246fc04978fe53ca07df3652f7fe7dab28bf4eb",
+      "bytes": 4173
+    },
+    "score.abc": {
+      "sha256": "979c63b227f69efe5fb3aea900cd889828ec72b634540536160a0c9ccfeb05fe",
+      "bytes": 3150
+    },
+    "semantic.npy": {
+      "sha256": "45984b9e3bd5c54f10096455f617ec33fe5af51d593fd9cbb36933704ae3ed4c",
+      "bytes": 14744
+    }
+  }
+}

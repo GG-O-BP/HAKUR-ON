@@ -1,6 +1,6 @@
 * text=auto eol=lf
-*.sgf -text
-*.csv -text
+*.sgf -text whitespace=cr-at-eol,blank-at-eol
+*.csv -text whitespace=cr-at-eol,blank-at-eol
 *.mid binary
 *.dat binary
 *.npy binary
@@ -17,6 +17,10 @@ assets/fonts/*.txt -text
 analysis/* linguist-generated
 analysis/opus/** linguist-generated
 score/prepared/** linguist-generated
-assets/stage/chart.json linguist-generated
 *.import linguist-generated
 *.uid linguist-generated
+analysis/g*/** linguist-generated
+score/g*/prepared/** linguist-generated
+assets/stage/chart*.json linguist-generated
+# Exact generated prompts are checksummed by the music preparation tool.
+score/**/prepared/prompt.txt whitespace=-blank-at-eof

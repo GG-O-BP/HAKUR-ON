@@ -50,7 +50,9 @@ def analyze(path, outfile, batch=6):
             logp = logits[j,-len(t)-1:-1,:].gather(-1,data[j,-len(t):,None]).squeeze().cpu().tolist()
             results.append(dict(n=i+j+1,coord=c,nats=round(-sum(logp),5),tokens=len(t)))
         print(len(results), results[-1],flush=True)
-    assert len(results)==180 and all(math.isfinite(r['nats']) for r in results)
+    assert len(results)==len(rows)>0 and all(math.isfinite(r['nats']) for r in results)
     Path(outfile).write_text(json.dumps(dict(model=MODEL,revision=REV,method='coordinate + closing brace, conditional NLL in nats; no search',moves=results),indent=2))
 if __name__=='__main__':
-    analyze(*sys.argv[1:3])
+    for i in range(1,len(sys.argv),2):
+        analyze(*sys.argv[i:i+2])
+        torch.cuda.empty_cache()

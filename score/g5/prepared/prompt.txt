@@ -1,0 +1,24 @@
+Generate a chord-annotated ABC transcription, then generate music with codec tokens from the given conditions.
+[Tags]
+Instrumental progressive speed metal, 180 bpm, gritty palm muted low distorted dual electric guitars, galloping thrash riffs with jagged odd accents, tight real double kick drums, snare and screaming cymbals, fretless bass, twin lead guitar harmony, sudden half time breakdown, virtuosic high gain guitar solo, colossal last power chord, raw live rock energy, no vocals, no singing, no choir, no spoken words.
+[Lyrics]
+[Intro]
+
+[Verse]
+
+[Pre-Chorus]
+
+[Chorus]
+
+[Verse]
+
+[Interlude]
+
+[Chorus]
+
+[Bridge]
+
+[Chorus]
+
+[Outro]
+

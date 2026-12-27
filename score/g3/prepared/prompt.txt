@@ -1,0 +1,24 @@
+Generate a chord-annotated ABC transcription, then generate music with codec tokens from the given conditions.
+[Tags]
+Instrumental gothic acoustic chamber waltz in three four, G harmonic minor, elegant Viennese ballroom, poignant oboe against solo bowed cello, delicate harpsichord flourishes, pizzicato string quartet on beats two and three, haunting vibrato violin and portamento, contrapuntal development from fragile to tempestuous, natural concert hall reverb, strictly orchestral, no vocals, no singing, no choir, no spoken words.
+[Lyrics]
+[Intro]
+
+[Verse]
+
+[Pre-Chorus]
+
+[Chorus]
+
+[Verse]
+
+[Interlude]
+
+[Chorus]
+
+[Bridge]
+
+[Chorus]
+
+[Outro]
+

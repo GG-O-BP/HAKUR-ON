@@ -8,7 +8,8 @@ test -d YuE || git clone --quiet https://github.com/multimodal-art-projection/Yu
 git -C YuE checkout -q 1116bea76032bee5668e5f097294d082fa0b84f0
 export PYTHONPATH=/tmp/goban/YuE/src
 python -c 'import torch;print(torch.__version__,torch.cuda.get_device_name(0))'
-python -u logos.py game4.sgf logos.json
+if [[ $# == 0 ]];then set -- game4.sgf logos.json;fi
+python -u logos.py "$@"
 echo LOGOS_FINISHED
 python -c 'from yue2 import YuE2Pipeline; p=YuE2Pipeline.from_pretrained(device="cuda",revision="14fc6c6f146441b1dd6363fcb2e01e82a6914cb7",vae_revision="9a94e1d0ea9f8087e98f77fa88df4a4068104d2a");p.close()'
 echo PREPARED

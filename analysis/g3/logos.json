@@ -1,0 +1,1063 @@
+{
+  "model": "YichuanMa/LoGos-7B",
+  "revision": "7e3f1e7919467fc278646d8803fa1d9ebbb32e9d",
+  "method": "coordinate + closing brace, conditional NLL in nats; no search",
+  "moves": [
+    {
+      "n": 1,
+      "coord": "Q16",
+      "nats": 12.57961,
+      "tokens": 4
+    },
+    {
+      "n": 2,
+      "coord": "Q4",
+      "nats": 16.57051,
+      "tokens": 3
+    },
+    {
+      "n": 3,
+      "coord": "C16",
+      "nats": 34.94543,
+      "tokens": 4
+    },
+    {
+      "n": 4,
+      "coord": "D4",
+      "nats": 15.28358,
+      "tokens": 3
+    },
+    {
+      "n": 5,
+      "coord": "C6",
+      "nats": 55.0974,
+      "tokens": 3
+    },
+    {
+      "n": 6,
+      "coord": "F3",
+      "nats": 23.11128,
+      "tokens": 3
+    },
+    {
+      "n": 7,
+      "coord": "J16",
+      "nats": 35.50624,
+      "tokens": 4
+    },
+    {
+      "n": 8,
+      "coord": "R14",
+      "nats": 25.79924,
+      "tokens": 4
+    },
+    {
+      "n": 9,
+      "coord": "O17",
+      "nats": 39.74293,
+      "tokens": 4
+    },
+    {
+      "n": 10,
+      "coord": "R7",
+      "nats": 52.47467,
+      "tokens": 3
+    },
+    {
+      "n": 11,
+      "coord": "D10",
+      "nats": 38.50171,
+      "tokens": 4
+    },
+    {
+      "n": 12,
+      "coord": "E16",
+      "nats": 16.67534,
+      "tokens": 4
+    },
+    {
+      "n": 13,
+      "coord": "D17",
+      "nats": 17.08222,
+      "tokens": 4
+    },
+    {
+      "n": 14,
+      "coord": "E13",
+      "nats": 22.60835,
+      "tokens": 4
+    },
+    {
+      "n": 15,
+      "coord": "E14",
+      "nats": 39.91373,
+      "tokens": 4
+    },
+    {
+      "n": 16,
+      "coord": "D15",
+      "nats": 22.80579,
+      "tokens": 4
+    },
+    {
+      "n": 17,
+      "coord": "D14",
+      "nats": 9.03391,
+      "tokens": 4
+    },
+    {
+      "n": 18,
+      "coord": "C15",
+      "nats": 7.18924,
+      "tokens": 4
+    },
+    {
+      "n": 19,
+      "coord": "E17",
+      "nats": 13.89064,
+      "tokens": 4
+    },
+    {
+      "n": 20,
+      "coord": "F16",
+      "nats": 12.89525,
+      "tokens": 4
+    },
+    {
+      "n": 21,
+      "coord": "F14",
+      "nats": 17.03013,
+      "tokens": 4
+    },
+    {
+      "n": 22,
+      "coord": "F17",
+      "nats": 12.57643,
+      "tokens": 4
+    },
+    {
+      "n": 23,
+      "coord": "B16",
+      "nats": 8.23868,
+      "tokens": 4
+    },
+    {
+      "n": 24,
+      "coord": "H15",
+      "nats": 11.69357,
+      "tokens": 4
+    },
+    {
+      "n": 25,
+      "coord": "J15",
+      "nats": 19.91405,
+      "tokens": 4
+    },
+    {
+      "n": 26,
+      "coord": "H16",
+      "nats": 16.77048,
+      "tokens": 4
+    },
+    {
+      "n": 27,
+      "coord": "J17",
+      "nats": 15.68826,
+      "tokens": 4
+    },
+    {
+      "n": 28,
+      "coord": "H13",
+      "nats": 14.50097,
+      "tokens": 4
+    },
+    {
+      "n": 29,
+      "coord": "J14",
+      "nats": 14.50214,
+      "tokens": 4
+    },
+    {
+      "n": 30,
+      "coord": "G13",
+      "nats": 8.20439,
+      "tokens": 4
+    },
+    {
+      "n": 31,
+      "coord": "K12",
+      "nats": 20.70888,
+      "tokens": 4
+    },
+    {
+      "n": 32,
+      "coord": "C11",
+      "nats": 27.7586,
+      "tokens": 4
+    },
+    {
+      "n": 33,
+      "coord": "D13",
+      "nats": 24.71086,
+      "tokens": 4
+    },
+    {
+      "n": 34,
+      "coord": "D11",
+      "nats": 7.86006,
+      "tokens": 4
+    },
+    {
+      "n": 35,
+      "coord": "E11",
+      "nats": 9.83691,
+      "tokens": 4
+    },
+    {
+      "n": 36,
+      "coord": "B13",
+      "nats": 24.25669,
+      "tokens": 4
+    },
+    {
+      "n": 37,
+      "coord": "B12",
+      "nats": 19.41339,
+      "tokens": 4
+    },
+    {
+      "n": 38,
+      "coord": "B15",
+      "nats": 12.05496,
+      "tokens": 4
+    },
+    {
+      "n": 39,
+      "coord": "B11",
+      "nats": 7.801,
+      "tokens": 4
+    },
+    {
+      "n": 40,
+      "coord": "C10",
+      "nats": 16.25788,
+      "tokens": 4
+    },
+    {
+      "n": 41,
+      "coord": "D12",
+      "nats": 17.06716,
+      "tokens": 4
+    },
+    {
+      "n": 42,
+      "coord": "D9",
+      "nats": 27.34047,
+      "tokens": 3
+    },
+    {
+      "n": 43,
+      "coord": "E10",
+      "nats": 10.38733,
+      "tokens": 4
+    },
+    {
+      "n": 44,
+      "coord": "C9",
+      "nats": 14.37979,
+      "tokens": 3
+    },
+    {
+      "n": 45,
+      "coord": "C12",
+      "nats": 7.43061,
+      "tokens": 4
+    },
+    {
+      "n": 46,
+      "coord": "G11",
+      "nats": 19.22465,
+      "tokens": 4
+    },
+    {
+      "n": 47,
+      "coord": "F12",
+      "nats": 24.60329,
+      "tokens": 4
+    },
+    {
+      "n": 48,
+      "coord": "D7",
+      "nats": 24.55745,
+      "tokens": 3
+    },
+    {
+      "n": 49,
+      "coord": "D6",
+      "nats": 24.11212,
+      "tokens": 3
+    },
+    {
+      "n": 50,
+      "coord": "F13",
+      "nats": 27.16108,
+      "tokens": 4
+    },
+    {
+      "n": 51,
+      "coord": "E12",
+      "nats": 10.36216,
+      "tokens": 4
+    },
+    {
+      "n": 52,
+      "coord": "F7",
+      "nats": 28.1249,
+      "tokens": 3
+    },
+    {
+      "n": 53,
+      "coord": "E9",
+      "nats": 27.25916,
+      "tokens": 3
+    },
+    {
+      "n": 54,
+      "coord": "E8",
+      "nats": 14.59651,
+      "tokens": 3
+    },
+    {
+      "n": 55,
+      "coord": "G9",
+      "nats": 20.59013,
+      "tokens": 3
+    },
+    {
+      "n": 56,
+      "coord": "J11",
+      "nats": 15.6262,
+      "tokens": 4
+    },
+    {
+      "n": 57,
+      "coord": "C7",
+      "nats": 28.11042,
+      "tokens": 3
+    },
+    {
+      "n": 58,
+      "coord": "F5",
+      "nats": 39.15552,
+      "tokens": 3
+    },
+    {
+      "n": 59,
+      "coord": "E6",
+      "nats": 22.66486,
+      "tokens": 3
+    },
+    {
+      "n": 60,
+      "coord": "F8",
+      "nats": 17.11752,
+      "tokens": 3
+    },
+    {
+      "n": 61,
+      "coord": "B9",
+      "nats": 37.90002,
+      "tokens": 3
+    },
+    {
+      "n": 62,
+      "coord": "B10",
+      "nats": 19.75439,
+      "tokens": 4
+    },
+    {
+      "n": 63,
+      "coord": "A10",
+      "nats": 12.38992,
+      "tokens": 4
+    },
+    {
+      "n": 64,
+      "coord": "H7",
+      "nats": 41.38043,
+      "tokens": 3
+    },
+    {
+      "n": 65,
+      "coord": "H10",
+      "nats": 24.09122,
+      "tokens": 4
+    },
+    {
+      "n": 66,
+      "coord": "H11",
+      "nats": 16.31346,
+      "tokens": 4
+    },
+    {
+      "n": 67,
+      "coord": "G10",
+      "nats": 24.43671,
+      "tokens": 4
+    },
+    {
+      "n": 68,
+      "coord": "K11",
+      "nats": 18.57597,
+      "tokens": 4
+    },
+    {
+      "n": 69,
+      "coord": "J8",
+      "nats": 24.78554,
+      "tokens": 3
+    },
+    {
+      "n": 70,
+      "coord": "K6",
+      "nats": 28.64115,
+      "tokens": 3
+    },
+    {
+      "n": 71,
+      "coord": "C4",
+      "nats": 52.64254,
+      "tokens": 3
+    },
+    {
+      "n": 72,
+      "coord": "C3",
+      "nats": 20.79624,
+      "tokens": 3
+    },
+    {
+      "n": 73,
+      "coord": "D3",
+      "nats": 18.75599,
+      "tokens": 3
+    },
+    {
+      "n": 74,
+      "coord": "D2",
+      "nats": 18.40641,
+      "tokens": 3
+    },
+    {
+      "n": 75,
+      "coord": "B3",
+      "nats": 22.50127,
+      "tokens": 3
+    },
+    {
+      "n": 76,
+      "coord": "E3",
+      "nats": 13.63267,
+      "tokens": 3
+    },
+    {
+      "n": 77,
+      "coord": "Q7",
+      "nats": 41.68553,
+      "tokens": 3
+    },
+    {
+      "n": 78,
+      "coord": "Q8",
+      "nats": 22.29916,
+      "tokens": 3
+    },
+    {
+      "n": 79,
+      "coord": "R6",
+      "nats": 17.91362,
+      "tokens": 3
+    },
+    {
+      "n": 80,
+      "coord": "P7",
+      "nats": 31.22329,
+      "tokens": 3
+    },
+    {
+      "n": 81,
+      "coord": "Q6",
+      "nats": 13.59913,
+      "tokens": 3
+    },
+    {
+      "n": 82,
+      "coord": "R8",
+      "nats": 19.43945,
+      "tokens": 3
+    },
+    {
+      "n": 83,
+      "coord": "P8",
+      "nats": 29.30691,
+      "tokens": 3
+    },
+    {
+      "n": 84,
+      "coord": "P6",
+      "nats": 29.44043,
+      "tokens": 3
+    },
+    {
+      "n": 85,
+      "coord": "S6",
+      "nats": 35.16976,
+      "tokens": 3
+    },
+    {
+      "n": 86,
+      "coord": "P5",
+      "nats": 35.07517,
+      "tokens": 3
+    },
+    {
+      "n": 87,
+      "coord": "P9",
+      "nats": 44.20487,
+      "tokens": 3
+    },
+    {
+      "n": 88,
+      "coord": "R11",
+      "nats": 22.20446,
+      "tokens": 4
+    },
+    {
+      "n": 89,
+      "coord": "M8",
+      "nats": 40.89351,
+      "tokens": 3
+    },
+    {
+      "n": 90,
+      "coord": "H17",
+      "nats": 33.01382,
+      "tokens": 4
+    },
+    {
+      "n": 91,
+      "coord": "R3",
+      "nats": 17.58328,
+      "tokens": 3
+    },
+    {
+      "n": 92,
+      "coord": "R4",
+      "nats": 14.86608,
+      "tokens": 3
+    },
+    {
+      "n": 93,
+      "coord": "S4",
+      "nats": 12.47754,
+      "tokens": 3
+    },
+    {
+      "n": 94,
+      "coord": "Q3",
+      "nats": 20.91447,
+      "tokens": 3
+    },
+    {
+      "n": 95,
+      "coord": "S3",
+      "nats": 12.62881,
+      "tokens": 3
+    },
+    {
+      "n": 96,
+      "coord": "R2",
+      "nats": 15.90083,
+      "tokens": 3
+    },
+    {
+      "n": 97,
+      "coord": "S2",
+      "nats": 15.59985,
+      "tokens": 3
+    },
+    {
+      "n": 98,
+      "coord": "M6",
+      "nats": 22.31139,
+      "tokens": 3
+    },
+    {
+      "n": 99,
+      "coord": "R15",
+      "nats": 55.98891,
+      "tokens": 4
+    },
+    {
+      "n": 100,
+      "coord": "S15",
+      "nats": 48.60932,
+      "tokens": 4
+    },
+    {
+      "n": 101,
+      "coord": "S16",
+      "nats": 22.704,
+      "tokens": 4
+    },
+    {
+      "n": 102,
+      "coord": "Q15",
+      "nats": 19.53375,
+      "tokens": 4
+    },
+    {
+      "n": 103,
+      "coord": "R16",
+      "nats": 9.39838,
+      "tokens": 4
+    },
+    {
+      "n": 104,
+      "coord": "B18",
+      "nats": 24.57287,
+      "tokens": 4
+    },
+    {
+      "n": 105,
+      "coord": "D16",
+      "nats": 24.05541,
+      "tokens": 4
+    },
+    {
+      "n": 106,
+      "coord": "E15",
+      "nats": 14.58812,
+      "tokens": 4
+    },
+    {
+      "n": 107,
+      "coord": "C18",
+      "nats": 13.98055,
+      "tokens": 4
+    },
+    {
+      "n": 108,
+      "coord": "B17",
+      "nats": 19.3654,
+      "tokens": 4
+    },
+    {
+      "n": 109,
+      "coord": "A16",
+      "nats": 12.7414,
+      "tokens": 4
+    },
+    {
+      "n": 110,
+      "coord": "E18",
+      "nats": 11.51923,
+      "tokens": 4
+    },
+    {
+      "n": 111,
+      "coord": "B19",
+      "nats": 17.7951,
+      "tokens": 4
+    },
+    {
+      "n": 112,
+      "coord": "G18",
+      "nats": 24.62398,
+      "tokens": 4
+    },
+    {
+      "n": 113,
+      "coord": "R9",
+      "nats": 38.79748,
+      "tokens": 3
+    },
+    {
+      "n": 114,
+      "coord": "Q9",
+      "nats": 17.13881,
+      "tokens": 3
+    },
+    {
+      "n": 115,
+      "coord": "M5",
+      "nats": 75.68046,
+      "tokens": 3
+    },
+    {
+      "n": 116,
+      "coord": "N6",
+      "nats": 19.19025,
+      "tokens": 3
+    },
+    {
+      "n": 117,
+      "coord": "Q10",
+      "nats": 15.64327,
+      "tokens": 4
+    },
+    {
+      "n": 118,
+      "coord": "R10",
+      "nats": 9.09895,
+      "tokens": 4
+    },
+    {
+      "n": 119,
+      "coord": "S8",
+      "nats": 34.711,
+      "tokens": 3
+    },
+    {
+      "n": 120,
+      "coord": "S9",
+      "nats": 10.77202,
+      "tokens": 3
+    },
+    {
+      "n": 121,
+      "coord": "S7",
+      "nats": 12.29213,
+      "tokens": 3
+    },
+    {
+      "n": 122,
+      "coord": "R9",
+      "nats": 13.17979,
+      "tokens": 3
+    },
+    {
+      "n": 123,
+      "coord": "C2",
+      "nats": 45.18412,
+      "tokens": 3
+    },
+    {
+      "n": 124,
+      "coord": "Q14",
+      "nats": 26.08467,
+      "tokens": 4
+    },
+    {
+      "n": 125,
+      "coord": "J3",
+      "nats": 28.46516,
+      "tokens": 3
+    },
+    {
+      "n": 126,
+      "coord": "L3",
+      "nats": 20.75986,
+      "tokens": 3
+    },
+    {
+      "n": 127,
+      "coord": "M3",
+      "nats": 29.29265,
+      "tokens": 3
+    },
+    {
+      "n": 128,
+      "coord": "K3",
+      "nats": 23.44731,
+      "tokens": 3
+    },
+    {
+      "n": 129,
+      "coord": "K5",
+      "nats": 16.24596,
+      "tokens": 3
+    },
+    {
+      "n": 130,
+      "coord": "L6",
+      "nats": 24.14814,
+      "tokens": 3
+    },
+    {
+      "n": 131,
+      "coord": "H2",
+      "nats": 41.44143,
+      "tokens": 3
+    },
+    {
+      "n": 132,
+      "coord": "J4",
+      "nats": 18.2598,
+      "tokens": 3
+    },
+    {
+      "n": 133,
+      "coord": "H4",
+      "nats": 13.07525,
+      "tokens": 3
+    },
+    {
+      "n": 134,
+      "coord": "J5",
+      "nats": 13.81118,
+      "tokens": 3
+    },
+    {
+      "n": 135,
+      "coord": "K2",
+      "nats": 12.55695,
+      "tokens": 3
+    },
+    {
+      "n": 136,
+      "coord": "L2",
+      "nats": 15.02049,
+      "tokens": 3
+    },
+    {
+      "n": 137,
+      "coord": "H5",
+      "nats": 24.10361,
+      "tokens": 3
+    },
+    {
+      "n": 138,
+      "coord": "G3",
+      "nats": 16.00029,
+      "tokens": 3
+    },
+    {
+      "n": 139,
+      "coord": "H3",
+      "nats": 16.86928,
+      "tokens": 3
+    },
+    {
+      "n": 140,
+      "coord": "J6",
+      "nats": 12.77706,
+      "tokens": 3
+    },
+    {
+      "n": 141,
+      "coord": "F6",
+      "nats": 17.67097,
+      "tokens": 3
+    },
+    {
+      "n": 142,
+      "coord": "G6",
+      "nats": 15.57452,
+      "tokens": 3
+    },
+    {
+      "n": 143,
+      "coord": "G5",
+      "nats": 13.20096,
+      "tokens": 3
+    },
+    {
+      "n": 144,
+      "coord": "G2",
+      "nats": 15.60556,
+      "tokens": 3
+    },
+    {
+      "n": 145,
+      "coord": "G1",
+      "nats": 14.33922,
+      "tokens": 3
+    },
+    {
+      "n": 146,
+      "coord": "F1",
+      "nats": 17.38521,
+      "tokens": 3
+    },
+    {
+      "n": 147,
+      "coord": "J1",
+      "nats": 14.25638,
+      "tokens": 3
+    },
+    {
+      "n": 148,
+      "coord": "J18",
+      "nats": 21.35493,
+      "tokens": 4
+    },
+    {
+      "n": 149,
+      "coord": "L1",
+      "nats": 19.76473,
+      "tokens": 3
+    },
+    {
+      "n": 150,
+      "coord": "M2",
+      "nats": 13.89286,
+      "tokens": 3
+    },
+    {
+      "n": 151,
+      "coord": "D3",
+      "nats": 15.95534,
+      "tokens": 3
+    },
+    {
+      "n": 152,
+      "coord": "H6",
+      "nats": 19.81603,
+      "tokens": 3
+    },
+    {
+      "n": 153,
+      "coord": "D1",
+      "nats": 22.26763,
+      "tokens": 3
+    },
+    {
+      "n": 154,
+      "coord": "C3",
+      "nats": 20.96644,
+      "tokens": 3
+    },
+    {
+      "n": 155,
+      "coord": "F4",
+      "nats": 26.5888,
+      "tokens": 3
+    },
+    {
+      "n": 156,
+      "coord": "E5",
+      "nats": 15.02557,
+      "tokens": 3
+    },
+    {
+      "n": 157,
+      "coord": "D5",
+      "nats": 17.12128,
+      "tokens": 3
+    },
+    {
+      "n": 158,
+      "coord": "E4",
+      "nats": 11.06346,
+      "tokens": 3
+    },
+    {
+      "n": 159,
+      "coord": "E2",
+      "nats": 12.07273,
+      "tokens": 3
+    },
+    {
+      "n": 160,
+      "coord": "H1",
+      "nats": 16.12645,
+      "tokens": 3
+    },
+    {
+      "n": 161,
+      "coord": "R12",
+      "nats": 24.09587,
+      "tokens": 4
+    },
+    {
+      "n": 162,
+      "coord": "Q12",
+      "nats": 11.77488,
+      "tokens": 4
+    },
+    {
+      "n": 163,
+      "coord": "G1",
+      "nats": 10.60067,
+      "tokens": 3
+    },
+    {
+      "n": 164,
+      "coord": "D3",
+      "nats": 16.2967,
+      "tokens": 3
+    },
+    {
+      "n": 165,
+      "coord": "B2",
+      "nats": 21.94871,
+      "tokens": 3
+    },
+    {
+      "n": 166,
+      "coord": "H1",
+      "nats": 12.88142,
+      "tokens": 3
+    },
+    {
+      "n": 167,
+      "coord": "Q11",
+      "nats": 12.26367,
+      "tokens": 4
+    },
+    {
+      "n": 168,
+      "coord": "P12",
+      "nats": 10.76787,
+      "tokens": 4
+    },
+    {
+      "n": 169,
+      "coord": "G1",
+      "nats": 10.93849,
+      "tokens": 3
+    },
+    {
+      "n": 170,
+      "coord": "B4",
+      "nats": 22.14621,
+      "tokens": 3
+    },
+    {
+      "n": 171,
+      "coord": "H1",
+      "nats": 20.4482,
+      "tokens": 3
+    },
+    {
+      "n": 172,
+      "coord": "C5",
+      "nats": 10.7085,
+      "tokens": 3
+    },
+    {
+      "n": 173,
+      "coord": "B5",
+      "nats": 9.56793,
+      "tokens": 3
+    },
+    {
+      "n": 174,
+      "coord": "B6",
+      "nats": 22.41742,
+      "tokens": 3
+    },
+    {
+      "n": 175,
+      "coord": "C4",
+      "nats": 10.27065,
+      "tokens": 3
+    },
+    {
+      "n": 176,
+      "coord": "C1",
+      "nats": 20.09028,
+      "tokens": 3
+    }
+  ]
+}

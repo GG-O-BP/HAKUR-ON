@@ -1,0 +1,6844 @@
+{
+  "scope": "native-dialect structural check; not native serializer reconstruction or audio verification",
+  "sha256": "979c63b227f69efe5fb3aea900cd889828ec72b634540536160a0c9ccfeb05fe",
+  "bpm": 180,
+  "unit_length": "1/32",
+  "duration_quarters": "432",
+  "nominal_duration_seconds": 144.0,
+  "voices": {
+    "Vocal": {
+      "sounding_notes": 0,
+      "measures": 108,
+      "notes": [],
+      "chords": [
+        [
+          "0",
+          "Em"
+        ],
+        [
+          "4",
+          "Em"
+        ],
+        [
+          "8",
+          "Em"
+        ],
+        [
+          "12",
+          "Em"
+        ],
+        [
+          "16",
+          "Em"
+        ],
+        [
+          "20",
+          "C"
+        ],
+        [
+          "24",
+          "D"
+        ],
+        [
+          "28",
+          "Em"
+        ],
+        [
+          "32",
+          "Em"
+        ],
+        [
+          "36",
+          "F"
+        ],
+        [
+          "40",
+          "Em"
+        ],
+        [
+          "44",
+          "Em"
+        ],
+        [
+          "48",
+          "Em"
+        ],
+        [
+          "52",
+          "G"
+        ],
+        [
+          "56",
+          "F"
+        ],
+        [
+          "60",
+          "Em"
+        ],
+        [
+          "64",
+          "D"
+        ],
+        [
+          "68",
+          "C"
+        ],
+        [
+          "72",
+          "B7"
+        ],
+        [
+          "76",
+          "Em"
+        ],
+        [
+          "80",
+          "Em"
+        ],
+        [
+          "84",
+          "C"
+        ],
+        [
+          "88",
+          "D"
+        ],
+        [
+          "92",
+          "Em"
+        ],
+        [
+          "96",
+          "Em"
+        ],
+        [
+          "100",
+          "F"
+        ],
+        [
+          "104",
+          "Em"
+        ],
+        [
+          "108",
+          "B7"
+        ],
+        [
+          "112",
+          "Em"
+        ],
+        [
+          "116",
+          "C"
+        ],
+        [
+          "120",
+          "D"
+        ],
+        [
+          "124",
+          "Em"
+        ],
+        [
+          "128",
+          "Em"
+        ],
+        [
+          "132",
+          "F"
+        ],
+        [
+          "136",
+          "G"
+        ],
+        [
+          "140",
+          "Em"
+        ],
+        [
+          "144",
+          "C"
+        ],
+        [
+          "148",
+          "D"
+        ],
+        [
+          "152",
+          "B7"
+        ],
+        [
+          "156",
+          "Em"
+        ],
+        [
+          "160",
+          "Em"
+        ],
+        [
+          "164",
+          "F"
+        ],
+        [
+          "168",
+          "G"
+        ],
+        [
+          "172",
+          "Em"
+        ],
+        [
+          "176",
+          "Am"
+        ],
+        [
+          "180",
+          "Em"
+        ],
+        [
+          "184",
+          "C"
+        ],
+        [
+          "188",
+          "G"
+        ],
+        [
+          "192",
+          "D"
+        ],
+        [
+          "196",
+          "Em"
+        ],
+        [
+          "200",
+          "F"
+        ],
+        [
+          "204",
+          "Em"
+        ],
+        [
+          "208",
+          "Am"
+        ],
+        [
+          "212",
+          "Em"
+        ],
+        [
+          "216",
+          "C"
+        ],
+        [
+          "220",
+          "G"
+        ],
+        [
+          "224",
+          "Em"
+        ],
+        [
+          "228",
+          "Em"
+        ],
+        [
+          "232",
+          "D"
+        ],
+        [
+          "236",
+          "Em"
+        ],
+        [
+          "240",
+          "C"
+        ],
+        [
+          "244",
+          "B7"
+        ],
+        [
+          "248",
+          "Em"
+        ],
+        [
+          "252",
+          "F"
+        ],
+        [
+          "256",
+          "Em"
+        ],
+        [
+          "260",
+          "Em"
+        ],
+        [
+          "264",
+          "D"
+        ],
+        [
+          "268",
+          "Em"
+        ],
+        [
+          "272",
+          "C"
+        ],
+        [
+          "276",
+          "Em"
+        ],
+        [
+          "280",
+          "F"
+        ],
+        [
+          "284",
+          "Em"
+        ],
+        [
+          "288",
+          "Bb"
+        ],
+        [
+          "292",
+          "Em"
+        ],
+        [
+          "296",
+          "D"
+        ],
+        [
+          "300",
+          "C"
+        ],
+        [
+          "304",
+          "B7"
+        ],
+        [
+          "308",
+          "Em"
+        ],
+        [
+          "312",
+          "F"
+        ],
+        [
+          "316",
+          "Em"
+        ],
+        [
+          "320",
+          "Bb"
+        ],
+        [
+          "324",
+          "Em"
+        ],
+        [
+          "328",
+          "G"
+        ],
+        [
+          "332",
+          "D"
+        ],
+        [
+          "336",
+          "Em"
+        ],
+        [
+          "340",
+          "C"
+        ],
+        [
+          "344",
+          "Am"
+        ],
+        [
+          "348",
+          "C"
+        ],
+        [
+          "352",
+          "B7"
+        ],
+        [
+          "356",
+          "Em"
+        ],
+        [
+          "360",
+          "G"
+        ],
+        [
+          "364",
+          "D"
+        ],
+        [
+          "368",
+          "Em"
+        ],
+        [
+          "372",
+          "C"
+        ],
+        [
+          "376",
+          "Am"
+        ],
+        [
+          "380",
+          "C"
+        ],
+        [
+          "384",
+          "Em"
+        ],
+        [
+          "388",
+          "D"
+        ],
+        [
+          "392",
+          "C"
+        ],
+        [
+          "396",
+          "Em"
+        ],
+        [
+          "400",
+          "F"
+        ],
+        [
+          "404",
+          "G"
+        ],
+        [
+          "408",
+          "C"
+        ],
+        [
+          "412",
+          "D"
+        ],
+        [
+          "416",
+          "Em"
+        ],
+        [
+          "420",
+          "B7"
+        ],
+        [
+          "424",
+          "Em"
+        ],
+        [
+          "428",
+          "Em"
+        ]
+      ],
+      "keys": [
+        [
+          "0",
+          "Em"
+        ]
+      ],
+      "bars": [
+        [
+          "0",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "4",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "8",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "12",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "16",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "20",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "24",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "28",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "32",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "36",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "40",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "44",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "48",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "52",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "56",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "60",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "64",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "68",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "72",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "76",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "80",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "84",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "88",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "92",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "96",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "100",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "104",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "108",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "112",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "116",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "120",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "124",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "128",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "132",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "136",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "140",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "144",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "148",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "152",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "156",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "160",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "164",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "168",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "172",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "176",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "180",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "184",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "188",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "192",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "196",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "200",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "204",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "208",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "212",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "216",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "220",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "224",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "228",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "232",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "236",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "240",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "244",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "248",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "252",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "256",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "260",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "264",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "268",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "272",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "276",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "280",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "284",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "288",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "292",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "296",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "300",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "304",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "308",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "312",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "316",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "320",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "324",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "328",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "332",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "336",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "340",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "344",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "348",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "352",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "356",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "360",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "364",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "368",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "372",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "376",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "380",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "384",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "388",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "392",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "396",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "400",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "404",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "408",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "412",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "416",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "420",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "424",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "428",
+          "4",
+          [
+            4,
+            4
+          ]
+        ]
+      ]
+    },
+    "Ins": {
+      "sounding_notes": 244,
+      "measures": 108,
+      "notes": [
+        {
+          "onset_quarters": "12",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "29/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "31/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "33/2",
+          "midi_pitch": 55,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "18",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "21",
+          "midi_pitch": 60,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "22",
+          "midi_pitch": 48,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "49/2",
+          "midi_pitch": 50,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "51/2",
+          "midi_pitch": 78,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "55/2",
+          "midi_pitch": 66,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "31",
+          "midi_pitch": 55,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "32",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "33",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "34",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "73/2",
+          "midi_pitch": 72,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "75/2",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "39",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "81/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "85/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "44",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "47",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "48",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "49",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "103/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "53",
+          "midi_pitch": 55,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "111/2",
+          "midi_pitch": 74,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "113/2",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "117/2",
+          "midi_pitch": 72,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "61",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "62",
+          "midi_pitch": 55,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "127/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "129/2",
+          "midi_pitch": 62,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "67",
+          "midi_pitch": 62,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "68",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "139/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "141/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "73",
+          "midi_pitch": 47,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "74",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "77",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "78",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "161/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "83",
+          "midi_pitch": 52,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "84",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "173/2",
+          "midi_pitch": 60,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "175/2",
+          "midi_pitch": 72,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "90",
+          "midi_pitch": 50,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "185/2",
+          "midi_pitch": 52,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "187/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "95",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "96",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "197/2",
+          "midi_pitch": 76,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "199/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "101",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "205/2",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "105",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "106",
+          "midi_pitch": 55,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "217/2",
+          "midi_pitch": 47,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "219/2",
+          "midi_pitch": 54,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "112",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "229/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "116",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "117",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "237/2",
+          "midi_pitch": 48,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "121",
+          "midi_pitch": 62,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "122",
+          "midi_pitch": 50,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "123",
+          "midi_pitch": 50,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "249/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "127",
+          "midi_pitch": 55,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "128",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "261/2",
+          "midi_pitch": 83,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "263/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "133",
+          "midi_pitch": 72,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "134",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "273/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "275/2",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "139",
+          "midi_pitch": 74,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "140",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "285/2",
+          "midi_pitch": 83,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "287/2",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "146",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "295/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "299/2",
+          "midi_pitch": 69,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "152",
+          "midi_pitch": 54,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "153",
+          "midi_pitch": 63,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "154",
+          "midi_pitch": 63,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "155",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "158",
+          "midi_pitch": 83,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "319/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "321/2",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "323/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "164",
+          "midi_pitch": 72,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "165",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "168",
+          "midi_pitch": 71,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "169",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "343/2",
+          "midi_pitch": 74,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "347/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "175",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "176",
+          "midi_pitch": 45,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "177",
+          "midi_pitch": 72,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "359/2",
+          "midi_pitch": 45,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "361/2",
+          "midi_pitch": 55,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "363/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "365/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "185",
+          "midi_pitch": 48,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "186",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "377/2",
+          "midi_pitch": 71,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "379/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "383/2",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "389/2",
+          "midi_pitch": 62,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "391/2",
+          "midi_pitch": 50,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "197",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "198",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "200",
+          "midi_pitch": 57,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "403/2",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "405/2",
+          "midi_pitch": 65,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "407/2",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "206",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "207",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "209",
+          "midi_pitch": 45,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "421/2",
+          "midi_pitch": 60,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "213",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "431/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "217",
+          "midi_pitch": 48,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "218",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "219",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "443/2",
+          "midi_pitch": 59,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "445/2",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "224",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "225",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "453/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "457/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "230",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "232",
+          "midi_pitch": 54,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "467/2",
+          "midi_pitch": 50,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "471/2",
+          "midi_pitch": 57,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "238",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "479/2",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "481/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "242",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "489/2",
+          "midi_pitch": 47,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "491/2",
+          "midi_pitch": 57,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "247",
+          "midi_pitch": 47,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "248",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "251",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "252",
+          "midi_pitch": 57,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "509/2",
+          "midi_pitch": 53,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "511/2",
+          "midi_pitch": 65,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "258",
+          "midi_pitch": 52,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "521/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "523/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "525/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "264",
+          "midi_pitch": 54,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "266",
+          "midi_pitch": 50,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "267",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "537/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "270",
+          "midi_pitch": 83,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "272",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "276",
+          "midi_pitch": 76,
+          "duration_quarters": "3"
+        },
+        {
+          "onset_quarters": "279",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "281",
+          "midi_pitch": 65,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "282",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "569/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "573/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "288",
+          "midi_pitch": 46,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "289",
+          "midi_pitch": 62,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "581/2",
+          "midi_pitch": 46,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "585/2",
+          "midi_pitch": 59,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "587/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "589/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "296",
+          "midi_pitch": 78,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "298",
+          "midi_pitch": 54,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "299",
+          "midi_pitch": 66,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "302",
+          "midi_pitch": 60,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "303",
+          "midi_pitch": 48,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "305",
+          "midi_pitch": 47,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "307",
+          "midi_pitch": 54,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "308",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "619/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "621/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "625/2",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "627/2",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "629/2",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "631/2",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "637/2",
+          "midi_pitch": 55,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "639/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "643/2",
+          "midi_pitch": 53,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "645/2",
+          "midi_pitch": 46,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "325",
+          "midi_pitch": 71,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "327",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "328",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "661/2",
+          "midi_pitch": 74,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "665/2",
+          "midi_pitch": 57,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "667/2",
+          "midi_pitch": 66,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "335",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "673/2",
+          "midi_pitch": 55,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "677/2",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "679/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "341",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "342",
+          "midi_pitch": 60,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "689/2",
+          "midi_pitch": 60,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "346",
+          "midi_pitch": 45,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "348",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "349",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "703/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "354",
+          "midi_pitch": 54,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "355",
+          "midi_pitch": 63,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "356",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "357",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "719/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "721/2",
+          "midi_pitch": 74,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "362",
+          "midi_pitch": 62,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "363",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "366",
+          "midi_pitch": 69,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "367",
+          "midi_pitch": 54,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "739/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "371",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "373",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "751/2",
+          "midi_pitch": 60,
+          "duration_quarters": "1"
+        },
+        {
+          "onset_quarters": "753/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "755/2",
+          "midi_pitch": 45,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "379",
+          "midi_pitch": 60,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "763/2",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "383",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "384",
+          "midi_pitch": 64,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "771/2",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "775/2",
+          "midi_pitch": 52,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "781/2",
+          "midi_pitch": 66,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "785/2",
+          "midi_pitch": 48,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "394",
+          "midi_pitch": 52,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "791/2",
+          "midi_pitch": 48,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "797/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "400",
+          "midi_pitch": 53,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "403",
+          "midi_pitch": 72,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "809/2",
+          "midi_pitch": 71,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "815/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "821/2",
+          "midi_pitch": 48,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "823/2",
+          "midi_pitch": 60,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "413",
+          "midi_pitch": 50,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "829/2",
+          "midi_pitch": 50,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "835/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/2"
+        },
+        {
+          "onset_quarters": "419",
+          "midi_pitch": 67,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "421",
+          "midi_pitch": 47,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "845/2",
+          "midi_pitch": 59,
+          "duration_quarters": "3/4"
+        },
+        {
+          "onset_quarters": "428",
+          "midi_pitch": 52,
+          "duration_quarters": "3"
+        }
+      ],
+      "chords": [],
+      "keys": [
+        [
+          "0",
+          "Em"
+        ]
+      ],
+      "bars": [
+        [
+          "0",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "4",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "8",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "12",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "16",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "20",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "24",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "28",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "32",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "36",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "40",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "44",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "48",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "52",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "56",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "60",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "64",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "68",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "72",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "76",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "80",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "84",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "88",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "92",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "96",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "100",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "104",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "108",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "112",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "116",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "120",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "124",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "128",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "132",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "136",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "140",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "144",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "148",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "152",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "156",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "160",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "164",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "168",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "172",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "176",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "180",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "184",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "188",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "192",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "196",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "200",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "204",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "208",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "212",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "216",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "220",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "224",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "228",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "232",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "236",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "240",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "244",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "248",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "252",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "256",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "260",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "264",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "268",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "272",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "276",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "280",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "284",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "288",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "292",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "296",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "300",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "304",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "308",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "312",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "316",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "320",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "324",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "328",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "332",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "336",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "340",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "344",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "348",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "352",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "356",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "360",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "364",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "368",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "372",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "376",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "380",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "384",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "388",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "392",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "396",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "400",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "404",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "408",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "412",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "416",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "420",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "424",
+          "4",
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          "428",
+          "4",
+          [
+            4,
+            4
+          ]
+        ]
+      ]
+    }
+  },
+  "passed": true,
+  "vocal_sounding_notes": 0,
+  "lyric_words": 0,
+  "compiler": {
+    "scope": "Portable compiler and independent ABC event parser; not the original training exporter",
+    "sha256": "979c63b227f69efe5fb3aea900cd889828ec72b634540536160a0c9ccfeb05fe",
+    "bpm": 180,
+    "unit_length": "1/32",
+    "duration_quarters": "432",
+    "nominal_duration_seconds": 144.0,
+    "voices": {
+      "Vocal": {
+        "sounding_notes": 0,
+        "measures": 108,
+        "notes": [],
+        "chords": [
+          [
+            "0",
+            "Em"
+          ],
+          [
+            "4",
+            "Em"
+          ],
+          [
+            "8",
+            "Em"
+          ],
+          [
+            "12",
+            "Em"
+          ],
+          [
+            "16",
+            "Em"
+          ],
+          [
+            "20",
+            "C"
+          ],
+          [
+            "24",
+            "D"
+          ],
+          [
+            "28",
+            "Em"
+          ],
+          [
+            "32",
+            "Em"
+          ],
+          [
+            "36",
+            "F"
+          ],
+          [
+            "40",
+            "Em"
+          ],
+          [
+            "44",
+            "Em"
+          ],
+          [
+            "48",
+            "Em"
+          ],
+          [
+            "52",
+            "G"
+          ],
+          [
+            "56",
+            "F"
+          ],
+          [
+            "60",
+            "Em"
+          ],
+          [
+            "64",
+            "D"
+          ],
+          [
+            "68",
+            "C"
+          ],
+          [
+            "72",
+            "B7"
+          ],
+          [
+            "76",
+            "Em"
+          ],
+          [
+            "80",
+            "Em"
+          ],
+          [
+            "84",
+            "C"
+          ],
+          [
+            "88",
+            "D"
+          ],
+          [
+            "92",
+            "Em"
+          ],
+          [
+            "96",
+            "Em"
+          ],
+          [
+            "100",
+            "F"
+          ],
+          [
+            "104",
+            "Em"
+          ],
+          [
+            "108",
+            "B7"
+          ],
+          [
+            "112",
+            "Em"
+          ],
+          [
+            "116",
+            "C"
+          ],
+          [
+            "120",
+            "D"
+          ],
+          [
+            "124",
+            "Em"
+          ],
+          [
+            "128",
+            "Em"
+          ],
+          [
+            "132",
+            "F"
+          ],
+          [
+            "136",
+            "G"
+          ],
+          [
+            "140",
+            "Em"
+          ],
+          [
+            "144",
+            "C"
+          ],
+          [
+            "148",
+            "D"
+          ],
+          [
+            "152",
+            "B7"
+          ],
+          [
+            "156",
+            "Em"
+          ],
+          [
+            "160",
+            "Em"
+          ],
+          [
+            "164",
+            "F"
+          ],
+          [
+            "168",
+            "G"
+          ],
+          [
+            "172",
+            "Em"
+          ],
+          [
+            "176",
+            "Am"
+          ],
+          [
+            "180",
+            "Em"
+          ],
+          [
+            "184",
+            "C"
+          ],
+          [
+            "188",
+            "G"
+          ],
+          [
+            "192",
+            "D"
+          ],
+          [
+            "196",
+            "Em"
+          ],
+          [
+            "200",
+            "F"
+          ],
+          [
+            "204",
+            "Em"
+          ],
+          [
+            "208",
+            "Am"
+          ],
+          [
+            "212",
+            "Em"
+          ],
+          [
+            "216",
+            "C"
+          ],
+          [
+            "220",
+            "G"
+          ],
+          [
+            "224",
+            "Em"
+          ],
+          [
+            "228",
+            "Em"
+          ],
+          [
+            "232",
+            "D"
+          ],
+          [
+            "236",
+            "Em"
+          ],
+          [
+            "240",
+            "C"
+          ],
+          [
+            "244",
+            "B7"
+          ],
+          [
+            "248",
+            "Em"
+          ],
+          [
+            "252",
+            "F"
+          ],
+          [
+            "256",
+            "Em"
+          ],
+          [
+            "260",
+            "Em"
+          ],
+          [
+            "264",
+            "D"
+          ],
+          [
+            "268",
+            "Em"
+          ],
+          [
+            "272",
+            "C"
+          ],
+          [
+            "276",
+            "Em"
+          ],
+          [
+            "280",
+            "F"
+          ],
+          [
+            "284",
+            "Em"
+          ],
+          [
+            "288",
+            "Bb"
+          ],
+          [
+            "292",
+            "Em"
+          ],
+          [
+            "296",
+            "D"
+          ],
+          [
+            "300",
+            "C"
+          ],
+          [
+            "304",
+            "B7"
+          ],
+          [
+            "308",
+            "Em"
+          ],
+          [
+            "312",
+            "F"
+          ],
+          [
+            "316",
+            "Em"
+          ],
+          [
+            "320",
+            "Bb"
+          ],
+          [
+            "324",
+            "Em"
+          ],
+          [
+            "328",
+            "G"
+          ],
+          [
+            "332",
+            "D"
+          ],
+          [
+            "336",
+            "Em"
+          ],
+          [
+            "340",
+            "C"
+          ],
+          [
+            "344",
+            "Am"
+          ],
+          [
+            "348",
+            "C"
+          ],
+          [
+            "352",
+            "B7"
+          ],
+          [
+            "356",
+            "Em"
+          ],
+          [
+            "360",
+            "G"
+          ],
+          [
+            "364",
+            "D"
+          ],
+          [
+            "368",
+            "Em"
+          ],
+          [
+            "372",
+            "C"
+          ],
+          [
+            "376",
+            "Am"
+          ],
+          [
+            "380",
+            "C"
+          ],
+          [
+            "384",
+            "Em"
+          ],
+          [
+            "388",
+            "D"
+          ],
+          [
+            "392",
+            "C"
+          ],
+          [
+            "396",
+            "Em"
+          ],
+          [
+            "400",
+            "F"
+          ],
+          [
+            "404",
+            "G"
+          ],
+          [
+            "408",
+            "C"
+          ],
+          [
+            "412",
+            "D"
+          ],
+          [
+            "416",
+            "Em"
+          ],
+          [
+            "420",
+            "B7"
+          ],
+          [
+            "424",
+            "Em"
+          ],
+          [
+            "428",
+            "Em"
+          ]
+        ],
+        "keys": [
+          [
+            "0",
+            "Em"
+          ]
+        ],
+        "bars": [
+          [
+            "0",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "4",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "8",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "12",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "16",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "20",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "24",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "28",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "32",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "36",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "40",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "44",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "48",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "52",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "56",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "60",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "64",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "68",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "72",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "76",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "80",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "84",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "88",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "92",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "96",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "100",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "104",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "108",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "112",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "116",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "120",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "124",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "128",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "132",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "136",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "140",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "144",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "148",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "152",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "156",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "160",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "164",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "168",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "172",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "176",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "180",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "184",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "188",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "192",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "196",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "200",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "204",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "208",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "212",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "216",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "220",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "224",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "228",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "232",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "236",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "240",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "244",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "248",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "252",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "256",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "260",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "264",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "268",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "272",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "276",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "280",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "284",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "288",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "292",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "296",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "300",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "304",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "308",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "312",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "316",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "320",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "324",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "328",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "332",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "336",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "340",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "344",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "348",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "352",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "356",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "360",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "364",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "368",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "372",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "376",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "380",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "384",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "388",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "392",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "396",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "400",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "404",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "408",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "412",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "416",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "420",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "424",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "428",
+            "4",
+            [
+              4,
+              4
+            ]
+          ]
+        ]
+      },
+      "Ins": {
+        "sounding_notes": 244,
+        "measures": 108,
+        "notes": [
+          {
+            "onset_quarters": "12",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "29/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "31/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "33/2",
+            "midi_pitch": 55,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "18",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "21",
+            "midi_pitch": 60,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "22",
+            "midi_pitch": 48,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "49/2",
+            "midi_pitch": 50,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "51/2",
+            "midi_pitch": 78,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "55/2",
+            "midi_pitch": 66,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "31",
+            "midi_pitch": 55,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "32",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "33",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "34",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "73/2",
+            "midi_pitch": 72,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "75/2",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "39",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "81/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "85/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "44",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "47",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "48",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "49",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "103/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "53",
+            "midi_pitch": 55,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "111/2",
+            "midi_pitch": 74,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "113/2",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "117/2",
+            "midi_pitch": 72,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "61",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "62",
+            "midi_pitch": 55,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "127/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "129/2",
+            "midi_pitch": 62,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "67",
+            "midi_pitch": 62,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "68",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "139/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "141/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "73",
+            "midi_pitch": 47,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "74",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "77",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "78",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "161/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "83",
+            "midi_pitch": 52,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "84",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "173/2",
+            "midi_pitch": 60,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "175/2",
+            "midi_pitch": 72,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "90",
+            "midi_pitch": 50,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "185/2",
+            "midi_pitch": 52,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "187/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "95",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "96",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "197/2",
+            "midi_pitch": 76,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "199/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "101",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "205/2",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "105",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "106",
+            "midi_pitch": 55,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "217/2",
+            "midi_pitch": 47,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "219/2",
+            "midi_pitch": 54,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "112",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "229/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "116",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "117",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "237/2",
+            "midi_pitch": 48,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "121",
+            "midi_pitch": 62,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "122",
+            "midi_pitch": 50,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "123",
+            "midi_pitch": 50,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "249/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "127",
+            "midi_pitch": 55,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "128",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "261/2",
+            "midi_pitch": 83,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "263/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "133",
+            "midi_pitch": 72,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "134",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "273/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "275/2",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "139",
+            "midi_pitch": 74,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "140",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "285/2",
+            "midi_pitch": 83,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "287/2",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "146",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "295/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "299/2",
+            "midi_pitch": 69,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "152",
+            "midi_pitch": 54,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "153",
+            "midi_pitch": 63,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "154",
+            "midi_pitch": 63,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "155",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "158",
+            "midi_pitch": 83,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "319/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "321/2",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "323/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "164",
+            "midi_pitch": 72,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "165",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "168",
+            "midi_pitch": 71,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "169",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "343/2",
+            "midi_pitch": 74,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "347/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "175",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "176",
+            "midi_pitch": 45,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "177",
+            "midi_pitch": 72,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "359/2",
+            "midi_pitch": 45,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "361/2",
+            "midi_pitch": 55,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "363/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "365/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "185",
+            "midi_pitch": 48,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "186",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "377/2",
+            "midi_pitch": 71,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "379/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "383/2",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "389/2",
+            "midi_pitch": 62,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "391/2",
+            "midi_pitch": 50,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "197",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "198",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "200",
+            "midi_pitch": 57,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "403/2",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "405/2",
+            "midi_pitch": 65,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "407/2",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "206",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "207",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "209",
+            "midi_pitch": 45,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "421/2",
+            "midi_pitch": 60,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "213",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "431/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "217",
+            "midi_pitch": 48,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "218",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "219",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "443/2",
+            "midi_pitch": 59,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "445/2",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "224",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "225",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "453/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "457/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "230",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "232",
+            "midi_pitch": 54,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "467/2",
+            "midi_pitch": 50,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "471/2",
+            "midi_pitch": 57,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "238",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "479/2",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "481/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "242",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "489/2",
+            "midi_pitch": 47,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "491/2",
+            "midi_pitch": 57,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "247",
+            "midi_pitch": 47,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "248",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "251",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "252",
+            "midi_pitch": 57,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "509/2",
+            "midi_pitch": 53,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "511/2",
+            "midi_pitch": 65,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "258",
+            "midi_pitch": 52,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "521/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "523/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "525/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "264",
+            "midi_pitch": 54,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "266",
+            "midi_pitch": 50,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "267",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "537/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "270",
+            "midi_pitch": 83,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "272",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "276",
+            "midi_pitch": 76,
+            "duration_quarters": "3"
+          },
+          {
+            "onset_quarters": "279",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "281",
+            "midi_pitch": 65,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "282",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "569/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "573/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "288",
+            "midi_pitch": 46,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "289",
+            "midi_pitch": 62,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "581/2",
+            "midi_pitch": 46,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "585/2",
+            "midi_pitch": 59,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "587/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "589/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "296",
+            "midi_pitch": 78,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "298",
+            "midi_pitch": 54,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "299",
+            "midi_pitch": 66,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "302",
+            "midi_pitch": 60,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "303",
+            "midi_pitch": 48,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "305",
+            "midi_pitch": 47,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "307",
+            "midi_pitch": 54,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "308",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "619/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "621/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "625/2",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "627/2",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "629/2",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "631/2",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "637/2",
+            "midi_pitch": 55,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "639/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "643/2",
+            "midi_pitch": 53,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "645/2",
+            "midi_pitch": 46,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "325",
+            "midi_pitch": 71,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "327",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "328",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "661/2",
+            "midi_pitch": 74,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "665/2",
+            "midi_pitch": 57,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "667/2",
+            "midi_pitch": 66,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "335",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "673/2",
+            "midi_pitch": 55,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "677/2",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "679/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "341",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "342",
+            "midi_pitch": 60,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "689/2",
+            "midi_pitch": 60,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "346",
+            "midi_pitch": 45,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "348",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "349",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "703/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "354",
+            "midi_pitch": 54,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "355",
+            "midi_pitch": 63,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "356",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "357",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "719/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "721/2",
+            "midi_pitch": 74,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "362",
+            "midi_pitch": 62,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "363",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "366",
+            "midi_pitch": 69,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "367",
+            "midi_pitch": 54,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "739/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "371",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "373",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "751/2",
+            "midi_pitch": 60,
+            "duration_quarters": "1"
+          },
+          {
+            "onset_quarters": "753/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "755/2",
+            "midi_pitch": 45,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "379",
+            "midi_pitch": 60,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "763/2",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "383",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "384",
+            "midi_pitch": 64,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "771/2",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "775/2",
+            "midi_pitch": 52,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "781/2",
+            "midi_pitch": 66,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "785/2",
+            "midi_pitch": 48,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "394",
+            "midi_pitch": 52,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "791/2",
+            "midi_pitch": 48,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "797/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "400",
+            "midi_pitch": 53,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "403",
+            "midi_pitch": 72,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "809/2",
+            "midi_pitch": 71,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "815/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "821/2",
+            "midi_pitch": 48,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "823/2",
+            "midi_pitch": 60,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "413",
+            "midi_pitch": 50,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "829/2",
+            "midi_pitch": 50,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "835/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/2"
+          },
+          {
+            "onset_quarters": "419",
+            "midi_pitch": 67,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "421",
+            "midi_pitch": 47,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "845/2",
+            "midi_pitch": 59,
+            "duration_quarters": "3/4"
+          },
+          {
+            "onset_quarters": "428",
+            "midi_pitch": 52,
+            "duration_quarters": "3"
+          }
+        ],
+        "chords": [],
+        "keys": [
+          [
+            "0",
+            "Em"
+          ]
+        ],
+        "bars": [
+          [
+            "0",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "4",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "8",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "12",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "16",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "20",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "24",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "28",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "32",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "36",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "40",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "44",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "48",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "52",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "56",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "60",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "64",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "68",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "72",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "76",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "80",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "84",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "88",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "92",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "96",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "100",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "104",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "108",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "112",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "116",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "120",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "124",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "128",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "132",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "136",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "140",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "144",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "148",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "152",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "156",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "160",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "164",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "168",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "172",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "176",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "180",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "184",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "188",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "192",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "196",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "200",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "204",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "208",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "212",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "216",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "220",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "224",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "228",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "232",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "236",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "240",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "244",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "248",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "252",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "256",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "260",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "264",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "268",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "272",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "276",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "280",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "284",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "288",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "292",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "296",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "300",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "304",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "308",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "312",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "316",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "320",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "324",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "328",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "332",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "336",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "340",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "344",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "348",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "352",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "356",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "360",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "364",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "368",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "372",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "376",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "380",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "384",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "388",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "392",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "396",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "400",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "404",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "408",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "412",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "416",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "420",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "424",
+            "4",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "428",
+            "4",
+            [
+              4,
+              4
+            ]
+          ]
+        ]
+      }
+    },
+    "event_roundtrip": true
+  }
+}

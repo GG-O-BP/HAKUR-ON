@@ -1,0 +1,36 @@
+{
+  "files": {
+    "repair-report.json": {
+      "sha256": "4f67fe3cc4a20329c26bd2cee8f07523544af791c744e1443e713e0dc4e9b6ff",
+      "bytes": 41
+    },
+    "prompt.txt": {
+      "sha256": "9e1ef44f32b0eb66b53295f12332205597d2812313a6def678298b1acb1d2c70",
+      "bytes": 602
+    },
+    "lyrics.txt": {
+      "sha256": "417a1e82f3bbe7c5f7913a33e05b3a1d011049300ae5bbb9f4dbf57c7e936f45",
+      "bytes": 102
+    },
+    "score-check.json": {
+      "sha256": "45e38792b4fbfc81c90bdfef31a5702b3892de74c9c753f2261e807e8ce4f951",
+      "bytes": 93692
+    },
+    "events.json": {
+      "sha256": "34f3070497e4113ae4798f08dc08215248874fb9ec1428f331710642379ece68",
+      "bytes": 5535
+    },
+    "style.txt": {
+      "sha256": "a232b527717f75a95783a3ed1181c261fbe4bd86eaab7b072f11ead57ff72e21",
+      "bytes": 372
+    },
+    "score.abc": {
+      "sha256": "5f3d37953f7df5e4e79f5b252d90f853fa10f16b3fd0ec1db20aadea07756dd8",
+      "bytes": 2242
+    },
+    "request.json": {
+      "sha256": "555c67103732ba665951e7520d11f84bf3cfe735fecb90e96f0a2b6deb643141",
+      "bytes": 3121
+    }
+  }
+}
