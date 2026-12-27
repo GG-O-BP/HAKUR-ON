@@ -1,0 +1,1 @@
+{"enabled_classes":["RefCounted","JSON","FileAccess","Time","OS","Engine","ProjectSettings","Resource","Image","ClassDB","WorkerThreadPool"]}

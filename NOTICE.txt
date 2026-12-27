@@ -1,0 +1,37 @@
+HAKUR:ON  •  신의 한 수  •  Game 4
+https://github.com/GG-O-BP/HAKUR-ON
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+Source code and editable project files for the v1.0.0 builds
+https://github.com/GG-O-BP/HAKUR-ON/tree/v1.0.0
+
+The MPL-2.0 applies to this project's code and original materials to
+the extent that the contributors hold rights in them. Third-party
+materials retain their own terms. See LICENSE and the notices in
+https://github.com/GG-O-BP/HAKUR-ON/tree/v1.0.0/docs/licenses
+
+Engine and bindings
+  Godot Engine 4.6.1 and godot-cpp 4.5 (MIT)
+  https://godotengine.org/license/
+  https://github.com/godotengine/godot-cpp
+
+Fonts (SIL Open Font License)
+  Barlow Condensed, Black Han Sans, IBM Plex Sans KR,
+  Nanum Brush Script and Nanum Myeongjo
+
+Game record
+  AlphaGo (Black) vs Lee Sedol (White), Seoul, 13 March 2016, Game 4.
+  SGF credited to Go4Go.net by the source file, via Baduk.com.br
+  https://baduk.com.br/sgfs/20160313_ag_ls_4.sgf
+
+Production
+  Position analysis       https://huggingface.co/YichuanMa/LoGos-7B
+  Instrumental rendering  https://huggingface.co/m-a-p/YuE2-3B
+  Audio decoding          https://huggingface.co/m-a-p/YuE2-Vae
+  Background paintings    OpenAI ImageGen
+  Stone sound effects     OpenAI Sound
+
+Model weights are not bundled. This is an independent game project.

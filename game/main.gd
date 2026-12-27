@@ -1,0 +1,461 @@
+# SPDX-License-Identifier: MPL-2.0
+extends Node
+const Board = preload("res://game/board.gd")
+const Overlay = preload("res://game/ink.gd")
+const BG = preload("res://game/shaders/landscape.gdshader")
+const PAINT = [preload("res://art/pine.png"),preload("res://art/storm.png"),preload("res://art/cranes.png"),preload("res://art/moon.png")]
+const TONES = [preload("res://assets/stage/hit0.wav"),preload("res://assets/stage/hit1.wav"),preload("res://assets/stage/hit2.wav")]
+const ECHO=preload("res://game/shaders/echo.gdshader")
+const TRACK = preload("res://assets/stage/score.ogg")
+const STARTS = [0.,20.,36.,52.,60.,76.,92.,108.,124.]
+const NAMES = ["포석","접전","포위","숨 고르기","신의 한 수","역전","버티기","끝내기","종국"]
+const SCENES = [0,0,1,1,2,2,1,3,3]
+enum {MENU, PLAY, PAUSE, RESULT, GUIDE, SETTINGS, PRACTICE}
+var mode:=MENU
+var notes:Array
+var kernel=RhythmKernel.new()
+var table
+var art:TextureRect
+var ink
+var echo:ShaderMaterial
+var spectrum:=FileAccess.get_file_as_bytes("res://assets/stage/bands.dat")
+var bass:=0.
+var music:=AudioStreamPlayer.new()
+var players:Array[AudioStreamPlayer]=[]
+var t:=0.
+var wall:=0.
+var act:=0
+var blend:=1.
+var auto:=false
+var reduced:=false
+var strict:=false
+var offset:=0
+var volume:=85
+var stats:=[0,0,0,0]
+var combo:=0
+var high:=0
+var scores:=[0,0]
+var recent:Array=[]
+var begin:=0
+var training:=-1
+var resume_mode:=MENU
+var capture:=""
+var stills:=[]
+var still_dir:=""
+var still_step:=0
+var frame:=0
+var fps:=60
+var output:StreamPeerTCP
+var diagnostic:=false
+var jump:=0
+var mouse:=Vector2(-200,-200)
+var pointers:={}
+var live_offset:=0
+var live_strict:=false
+
+func _ready():
+	notes=JSON.parse_string(FileAccess.get_file_as_string("res://assets/stage/chart.json"))
+	var problem:String=kernel.load_record(FileAccess.get_file_as_string("res://assets/stage/game4.sgf"),notes)
+	if not problem.is_empty():
+		push_error(problem)
+		get_tree().quit(2)
+		return
+	load_preferences()
+	art=TextureRect.new()
+	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	art.size=Vector2(1600,900)
+	art.material=ShaderMaterial.new()
+	art.material.shader=BG
+	add_child(art)
+	var stage:=SubViewport.new()
+	stage.size=Vector2i(1600,900)
+	stage.transparent_bg=true
+	stage.own_world_3d=true
+	stage.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	stage.msaa_3d=Viewport.MSAA_2X
+	add_child(stage)
+	table=Board.new()
+	stage.add_child(table)
+	table.setup(notes,kernel)
+	var surface:=TextureRect.new()
+	surface.texture=stage.get_texture()
+	echo=ShaderMaterial.new()
+	echo.shader=ECHO
+	surface.material=echo
+	surface.size=Vector2(1600,900)
+	add_child(surface)
+	ink=Overlay.new()
+	ink.game=self
+	add_child(ink)
+	music.stream=TRACK
+	add_child(music)
+	for j in 12:
+		var p:=AudioStreamPlayer.new()
+		add_child(p)
+		players.append(p)
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--movie="):capture=arg.trim_prefix("--movie=")
+		if arg.begins_with("--shots="):stills=Array(arg.trim_prefix("--shots=").split(","))
+		if arg.begins_with("--to="):still_dir=arg.trim_prefix("--to=")
+		if arg.begins_with("--fps="):fps=int(arg.trim_prefix("--fps="))
+		if arg.begins_with("--jump="):jump=int(arg.trim_prefix("--jump="))
+		if arg=="--diagnostic":diagnostic=true
+		if arg=="--auto":auto=true
+	if diagnostic or capture!="" or not stills.is_empty():
+		reduced=false
+		strict=false
+		offset=0
+		Engine.max_fps=0
+		if capture!="":
+			output=StreamPeerTCP.new()
+			output.connect_to_host("127.0.0.1",int(capture))
+			for retry in 200:
+				output.poll()
+				if output.get_status()==StreamPeerTCP.STATUS_CONNECTED:break
+				OS.delay_msec(10)
+			if output.get_status()!=StreamPeerTCP.STATUS_CONNECTED:
+				push_error("Cannot reach local movie encoder")
+				get_tree().quit(3)
+				return
+			print("Movie writer connected at ",fps," fps")
+		RenderingServer.frame_post_draw.connect(save_frame)
+		start(true)
+	elif auto:start(true)
+	refresh()
+
+func load_preferences():
+	var cfg:=ConfigFile.new()
+	if cfg.load("user://game.cfg")==OK:
+		offset=clampi(cfg.get_value("stage","offset",0),-250,250)
+		volume=clampi(cfg.get_value("stage","volume",85),0,100)
+		reduced=cfg.get_value("stage","reduced",false)
+		strict=cfg.get_value("stage","strict",false)
+		scores=cfg.get_value("stage","scores",[0,0])
+	apply_volume()
+
+func apply_volume():
+	AudioServer.set_bus_volume_db(0,linear_to_db(float(volume)/100.))
+	AudioServer.set_bus_mute(0,volume==0)
+
+func save_preferences():
+	var cfg:=ConfigFile.new()
+	for prop in ["offset","volume","reduced","strict","scores"]:
+		cfg.set_value("stage",prop,get(prop))
+	cfg.save("user://game.cfg")
+	apply_volume()
+
+func accuracy()->float:
+	var total:int=stats[0]+stats[1]+stats[2]+stats[3]
+	if total==0:return 1.
+	return (stats[0]+stats[1]*.75+stats[2]*.4)/total
+
+func score()->int:
+	return roundi((stats[0]+stats[1]*.75+stats[2]*.4)*1000000./(180-begin))
+
+func rank_name()->String:
+	var a:=accuracy()
+	if a==1.:return "SS"
+	if a>=.95:return "S"
+	if a>=.88:return "A"
+	if a>=.74:return "B"
+	if a>=.58:return "C"
+	return "D"
+
+func start(automatic:bool,practice:int=-1):
+	mode=PLAY
+	auto=automatic
+	training=practice
+	begin=0
+	if practice>0:
+		while begin<179 and int(notes[begin].act)<practice+1:begin+=1
+	live_offset=offset
+	live_strict=strict
+	kernel.restart(begin,auto,live_strict)
+	stats=[0,0,0,0]
+	high=0
+	combo=0
+	recent.clear()
+	pointers.clear()
+	t=maxf(0.,float(notes[begin].start)-2.) if practice>0 else 0.
+	if capture=="" and stills.is_empty() and not diagnostic:
+		music.stream_paused=false
+		music.play(t)
+
+func hit(ev):
+	var i:int=ev.index
+	var grade:int=ev.grade
+	stats[grade]+=1
+	if grade<3:combo+=1
+	else:combo=0
+	high=maxi(combo,high)
+	ev.at=float(notes[i].time)
+	ev.combo=combo
+	recent.append(ev)
+	while recent.size()>14:recent.pop_front()
+	if grade==3 or capture!="" or not stills.is_empty() or diagnostic:return
+	var s:=2 if notes[i].cue!="" else i%2
+	var p:=players[i%players.size()]
+	p.stream=TONES[s]
+	p.volume_db=linear_to_db([.255,.23,.305][s])
+	p.play()
+
+func is_front()->bool:
+	return mode in [MENU,GUIDE,SETTINGS,PRACTICE] and not (mode==SETTINGS and resume_mode==PAUSE)
+
+func refresh():
+	var front:=is_front()
+	var clock:=wall if front or mode==RESULT else t
+	var count:=78 if front else int(kernel.next())
+	act=0
+	if not front:
+		while act<8 and t>=STARTS[act+1]:act+=1
+	blend=1. if act==0 else smoothstep(STARTS[act],STARTS[act]+.74,t)
+	table.update(clock,count,act,blend,reduced,front,mode==RESULT)
+	var scene:int=SCENES[act]
+	var from:int=SCENES[maxi(act-1,0)]
+	var k:=blend
+	if front:
+		scene=0;from=0
+	elif act==4:
+		k=smoothstep(60.,60.35,t)
+	art.texture=PAINT[from]
+	var bg:=art.material as ShaderMaterial
+	bg.set_shader_parameter("other",PAINT[scene])
+	bg.set_shader_parameter("crossfade",k)
+	bg.set_shader_parameter("song",clock if not reduced else 0.)
+	bg.set_shader_parameter("pulse",table.shock)
+	bg.set_shader_parameter("cover",1. if front or mode==RESULT else 0.)
+	bg.set_shader_parameter("rush",.0 if reduced else table.focus)
+	bg.set_shader_parameter("flash",.0 if reduced or front else .58*exp(-absf(t-60.08)*7.)+.18*table.shock)
+	bg.set_shader_parameter("eclipse",table.focus)
+	bg.set_shader_parameter("split",0. if reduced or front else exp(-absf(t-62.31)*4.))
+	bg.set_shader_parameter("shift",.65 if act==3 else .22 if act==6 else .0)
+	bg.set_shader_parameter("serenity",.16 if front else .42)
+	bg.set_shader_parameter("ink",.86 if mode in [PAUSE,SETTINGS,GUIDE,PRACTICE] else 0.)
+	var animate:bool=not front and mode!=RESULT and not reduced
+	bass=(band(0)+band(1)+band(2))/3. if animate else 0.
+	var point:Vector2=table.point(maxi(0,count-1)) if count else Vector2(800,450)
+	echo.set_shader_parameter("bass",bass)
+	echo.set_shader_parameter("center",point/Vector2(1600,900))
+	echo.set_shader_parameter("rush",minf(table.shock*1.35,.89) if animate else 0.)
+	echo.set_shader_parameter("spin",minf(1.,table.age*1.8) if animate and count and notes[count-1].cue!="" else 1.)
+	echo.set_shader_parameter("wash",.29*table.focus)
+	ink.queue_redraw()
+
+func band(i:int)->float:
+	if spectrum.is_empty():return 0.
+	return float(spectrum[clampi(int(t*60.),0,7679)*20+i])/255.
+
+func finish():
+	mode=RESULT
+	wall=0.
+	if not auto and training<0:
+		scores[int(live_strict)]=maxi(scores[int(live_strict)],score())
+		save_preferences()
+
+func _process(delta):
+	wall+=delta
+	if not stills.is_empty():
+		if still_step>=stills.size():return
+		var label:String=stills[still_step]
+		if frame==0:
+			start(true)
+			t=128. if label=="result" else label.to_float()
+			wall=2.
+			reduced=false
+			if label=="menu":mode=MENU
+			if label=="guide":mode=GUIDE
+			if label=="settings":mode=SETTINGS
+			if label=="practice":mode=PRACTICE
+			if label=="count":start(false,4);t=58.45
+			if label=="reduced":reduced=true;t=34.9
+			if label=="miss":start(false);t=4.29
+			if label=="great":start(false);kernel.press(0,0,4.081);t=4.13
+			if label=="pause":mode=PAUSE;t=40.2
+		if mode in [PLAY,PAUSE]:
+			for ev in kernel.advance(t):hit(ev)
+			if t>=128.:finish()
+	elif mode==PLAY:
+		if capture!="" or diagnostic:
+			t=float(maxi(frame-3,0)+jump)/fps
+		elif music.playing:
+			t=maxf(t,music.get_playback_position()+AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency()+live_offset*.001)
+		elif t>=127.:t=128.
+		else:return
+		for ev in kernel.advance(t):hit(ev)
+		if t>=128.:finish()
+	refresh()
+
+func save_frame():
+	if not stills.is_empty():
+		frame+=1
+		if frame<4 or still_step>=stills.size():return
+		var label:String=stills[still_step]
+		var pic:=get_viewport().get_texture().get_image()
+		var result:=pic.save_png(still_dir+"/"+label+".png")
+		print("SHOT ",label," ",pic.get_size()," ",result," / ",kernel.next())
+		still_step+=1
+		frame=0
+		if still_step>=stills.size():get_tree().quit()
+	elif capture!="":
+		if frame>=3:
+			var im:=get_viewport().get_texture().get_image()
+			im.convert(Image.FORMAT_RGBA8)
+			if output.put_data(im.get_data())!=OK:
+				get_tree().quit(4)
+				return
+			if (frame-3)%(fps*10)==0:print("MOVIE ",frame-3," ",im.get_size()," / ",kernel.next())
+		frame+=1
+		if frame>=131*fps+3-jump:
+			output.disconnect_from_host()
+			capture=""
+			print("CAPTURE FINISHED ",stats," ",score())
+			get_tree().quit()
+	elif diagnostic:
+		frame+=1
+		if mode==RESULT:
+			diagnostic=false
+			print("REPLAY ",stats," ",score())
+			get_tree().quit()
+
+func pause_game():
+	if mode==PLAY:
+		mode=PAUSE
+		music.stream_paused=true
+	elif mode==PAUSE:
+		mode=PLAY
+		music.stream_paused=false
+
+func go_menu():
+	for p in players:p.stop()
+	music.stop()
+	music.stream_paused=false
+	mode=MENU
+	training=-1
+	auto=false
+	wall=0.
+	resume_mode=MENU
+
+func action(a:String):
+	match a:
+		"play":start(false)
+		"listen":start(true)
+		"retry":start(auto,training)
+		"home":go_menu()
+		"back":
+			if mode==SETTINGS:mode=resume_mode
+			else:go_menu()
+		"practice":mode=PRACTICE
+		"pause":pause_game()
+		"settings":
+			resume_mode=mode
+			mode=SETTINGS
+		"guide":mode=GUIDE
+		"motion":reduced=not reduced
+		"strict":strict=not strict
+		"earlier":offset=maxi(-250,offset-5)
+		"later":offset=mini(250,offset+5)
+		"up":volume=mini(100,volume+5)
+		"down":volume=maxi(0,volume-5)
+		"quit":get_tree().quit()
+		_:
+			if a.begins_with("act"):start(false,int(a.substr(3)))
+	if mode==SETTINGS:save_preferences()
+	refresh()
+
+func eligible(side:int,pos:Vector2,keyboard:bool)->int:
+	var pick:=-1
+	var best:=10000.
+	for i in range(kernel.next(),mini(180,kernel.next()+5)):
+		if kernel.status(i)!=0:continue
+		if side>=0 and i%2!=side:continue
+		var n=notes[i]
+		var delta:=absf(t-float(n.start))
+		if delta>(.105 if live_strict else .16):continue
+		var p:Vector2=table.tail(i) if n.kind=="slide" else table.point(i)
+		var d:=0. if keyboard else pos.distance_to(p)
+		if d>maxf(37.,table.step_size*1.06):continue
+		var merit:=d+delta*200.
+		if merit<best:
+			pick=i
+			best=merit
+	return pick
+
+func on_press(id:int,pos:Vector2,side:int=-1):
+	if side<0:
+		for action_id in ink.buttons:
+			if ink.buttons[action_id].has_point(pos):
+				action(action_id)
+				return
+	if mode!=PLAY or auto:return
+	var i:=eligible(side,pos,side>=0)
+	if i<0:return
+	if kernel.press(i,id,t):
+		pointers[id]=i
+		# One mouse can hit a linked pair with its secondary button held.
+		if id==10 and notes[i].kind=="chord" and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			var partner:=i-1 if i>0 and notes[i-1].time==notes[i].time else i+1
+			kernel.press(partner,11,t)
+
+func on_move(id:int,pos:Vector2):
+	if mode!=PLAY or not pointers.has(id):return
+	var i:int=pointers[id]
+	if notes[i].kind!="slide":return
+	var a:Vector2=table.tail(i)
+	var v:Vector2=table.point(i)-a
+	var f:float=(pos-a).dot(v)/v.length_squared()
+	var off:float=absf(v.cross(pos-a))/v.length_squared()
+	kernel.drag(id,f,off,t)
+
+func on_up(id:int):
+	if pointers.has(id):
+		if mode==PLAY or mode==PAUSE:kernel.release(id,t)
+		pointers.erase(id)
+
+func _notification(what):
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
+		if mode in [PLAY,PAUSE]:pause_game()
+		elif mode==MENU:get_tree().quit()
+		else:action("back")
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and mode==PLAY and not auto and stills.is_empty():
+		pause_game()
+
+func _input(e):
+	if not stills.is_empty() or capture!="" or diagnostic:return
+	if e is InputEventKey and not e.echo:
+		var key=e.physical_keycode
+		if key in [KEY_D,KEY_K] and mode==PLAY:
+			var side:=int(key==KEY_K)
+			if e.pressed:on_press(20+side,Vector2.ZERO,side)
+			else:on_up(20+side)
+			return
+		if not e.pressed:return
+		if key==KEY_F11:
+			var fs:=DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fs else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		elif key==KEY_ESCAPE:
+			if mode in [PLAY,PAUSE]:pause_game()
+			elif mode!=MENU:action("back")
+		elif mode==PLAY and key==KEY_SPACE:
+			for k in [20,21]:kernel.drag(k,1.,0.,t)
+		elif mode==MENU:
+			match key:
+				KEY_ENTER,KEY_SPACE:action("play")
+				KEY_A:action("listen")
+				KEY_H:action("guide")
+				KEY_P:action("practice")
+				KEY_S:action("settings")
+		elif key==KEY_R and mode in [PLAY,RESULT,PAUSE]:action("retry")
+		elif key==KEY_ENTER and mode==PAUSE:pause_game()
+		elif key==KEY_ENTER and mode==RESULT:action("home")
+		elif key==KEY_ENTER and mode==GUIDE:start(false)
+	elif e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT:
+		if e.pressed:on_press(10,e.position)
+		else:on_up(10)
+	elif e is InputEventMouseMotion:
+		mouse=e.position
+		on_move(10,mouse)
+	elif e is InputEventScreenTouch:
+		if e.pressed:on_press(100+e.index,e.position)
+		else:on_up(100+e.index)
+	elif e is InputEventScreenDrag:on_move(100+e.index,e.position)

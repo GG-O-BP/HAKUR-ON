@@ -1,0 +1,5 @@
+Two independent records agree on every move
+SGF, chart, LoGos features and MIDI match 180/180
+captures: {91: 1, 94: 1, 115: 1, 138: 1, 176: 8, 178: 1} final: Counter({'w': 88, 'b': 79})
+Counter({'tap': 68, 'chord': 42, 'slide': 36, 'hold': 34})
+YuE2 request/ABC and source FLAC verified

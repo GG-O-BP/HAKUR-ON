@@ -1,0 +1,22 @@
+* text=auto eol=lf
+*.sgf -text
+*.csv -text
+*.mid binary
+*.dat binary
+*.npy binary
+*.flac binary
+*.wav binary
+*.ogg binary
+*.jpg binary
+*.gif binary
+*.png binary
+*.ttf binary
+*.so binary
+docs/licenses/** -text
+assets/fonts/*.txt -text
+analysis/* linguist-generated
+analysis/opus/** linguist-generated
+score/prepared/** linguist-generated
+assets/stage/chart.json linguist-generated
+*.import linguist-generated
+*.uid linguist-generated

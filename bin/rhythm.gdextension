@@ -1,0 +1,8 @@
+[configuration]
+entry_symbol = "rhythm_init"
+compatibility_minimum = "4.5"
+reloadable = true
+
+[libraries]
+linux.x86_64 = "res://bin/librhythm.so"
+android.arm64 = "res://bin/librhythm.android.so"
