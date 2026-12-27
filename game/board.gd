@@ -7,29 +7,15 @@ const SHADOW = preload("res://game/shaders/shadow.gdshader")
 const PIGMENTS = ["155358","215166","173950","373153","802d28","643449","173d51","175049","174947"]
 const INLAYS = ["e6d3a4","e6ce9e","ddd1a9","d0c6ec","fcd889","ffd686","f7d49c","f1cf84","edd29f"]
 const LIGHT = ["5aeacd","70ccf4","788ffc","d1aafb","ff9549","ff949a","63bcfb","ffcb64","a4eeb7"]
-# seconds, x/y tilt, roll, board magnification, focus x/y in intersections
-const SHOTS = [
- [0,-49,-12,-24,.76,9,9],[2,-22,10,4,.90,9,9],[3.6,0,0,0,1.,9,9],
- [7.2,0,0,0,1.,9,9],[9,-18,-10,-6,1.14,11,12],[12,12,12,4,1.01,8,10],
- [15,22,-9,-5,1.04,9,8],[18,0,0,0,.97,9,9],[20,0,0,0,1.,9,9],
- [22,-25,9,6,1.06,8,10],[25,11,19,-8,1.27,5,9],[28,20,7,4,1.32,5,8],
- [30,9,-18,8,1.22,7,7],[32,-9,-3,-4,1.10,10,6],[35.5,0,0,0,1.,9,9],
- [36.5,0,0,0,1.,9,9],[38,-19,-18,-5,1.28,13,9],[41,-28,9,8,1.32,13,8],
- [44,-14,22,-3,1.14,13,9],[47,19,15,-11,1.28,13,8],[49,24,-5,3,1.19,11,9],
- [51,9,-15,7,1.08,10,9],[52,0,0,0,1.,9,9],[54,0,0,0,1.06,8,8],
- [57,-15,16,-7,1.25,7,6],[58.4,-27,-12,5,1.22,8,7],[59.78,0,0,0,1.60,10,8],
- [60,0,0,0,1.60,10,8],[60.38,-31,6,-6,1.02,10,8],[61.25,-34,18,-11,.96,9,8],
- [62.2,-12,13,4,1.25,10,9],[63,13,-17,-8,1.33,11,9],[66,-14,-11,8,1.30,13,10],
- [68,-28,-6,5,1.31,14,10],[70,15,14,-5,1.23,13,10],[71,0,0,0,1.23,11,9],
- [72,0,0,0,1.05,11,9],[74,-20,8,7,1.02,10,10],[76,-8,-16,4,1.,10,10],
- [78,0,0,0,1.,9,9],[81,0,0,0,1.17,8,10],[84,20,17,-9,1.17,7,8],
- [87,27,-7,6,1.18,6,9],[90,-12,-18,7,1.12,7,9],[92,0,0,0,.98,9,9],
- [95,0,0,0,1.,9,9],[98,26,4,-8,.99,9,10],[100,-14,-11,6,1.05,10,10],
- [103,6,-18,2,1.04,11,9],[106,23,10,-7,1.,9,9],[108,0,0,0,.98,9,9],
- [110,-18,15,6,1.16,6,13],[113,-26,-7,7,1.06,7,12],[116,19,-6,-5,1.01,8,9],
- [118,8,14,4,1.02,10,10],[120,-24,6,4,1.08,13,11],[121.90,-26,-12,-4,1.20,13,9],
- [122.5,4,14,5,1.09,12,9],[124,11,-7,0,1.02,10,10],[126,0,0,0,1.,9,9],
- [127,0,0,0,.98,9,9],[130,-18,0,0,.92,9,9]]
+# Seven floats per sample: aim x/y, yaw, tilt, bank, boom length, field of view.
+var path:=FileAccess.get_file_as_bytes("res://assets/stage/camera.dat").to_float32_array()
+var flight:=0.
+var bank:=0.
+var aim:=Vector3.ZERO
+var altitude:=49.
+var speed:=0.
+var wind:=Vector2.ZERO
+var distance_now:=49.
 var lens:Camera3D
 var pivot:Node3D
 var face:ShaderMaterial
@@ -84,8 +70,8 @@ func setup(chart:Array, kernel):
 	surface.size=Vector2.ONE*19.84
 	mesh(surface,face,Vector3.ZERO)
 	var stone:=SphereMesh.new()
-	stone.radial_segments=28
-	stone.rings=14
+	stone.radial_segments=48
+	stone.rings=24
 	var shade_mat:=ShaderMaterial.new()
 	shade_mat.shader=SHADOW
 	var patch:=QuadMesh.new()
@@ -109,7 +95,11 @@ func location(i:int,h:float=.0)->Vector3:
 	return Vector3(notes[i].x-9,9-notes[i].y,h)
 
 func project(p:Vector3)->Vector2:
-	return lens.unproject_position(pivot.global_transform*p)
+	var world:=pivot.global_transform*p
+	# Clamp projections of retired, off-camera stones before drawing ink trails.
+	var v:Vector3=lens.global_transform.affine_inverse()*world
+	if v.z>-.12:return Vector2(-3000,-3000)
+	return lens.unproject_position(world).clamp(Vector2(-3200,-1900),Vector2(4800,2800))
 
 func point(i:int)->Vector2:
 	return project(location(i,.08))
@@ -121,39 +111,55 @@ func tail(i:int)->Vector2:
 	if i%3==1:dir.y=0.
 	return project(p+dir.normalized()*3.25)
 
+func key(index:int,field:int,u:float)->float:
+	return lerpf(path[index+field],path[index+7+field],u)
+
 func camera_at(t:float,reduced:bool,menu:bool,finished:bool):
-	var j:=0
-	while j<SHOTS.size()-2 and t>SHOTS[j+1][0]:
-		j+=1
-	var a=SHOTS[j]
-	var b=SHOTS[j+1]
-	var f:=smoothstep(float(a[0]),float(b[0]),t)
-	var rot:=Vector3(a[1],a[2],a[3]).lerp(Vector3(b[1],b[2],b[3]),f)
-	var z:=lerpf(a[4],b[4],f)
-	var aim:=Vector3(a[5]-9,9-a[6],0).lerp(Vector3(b[5]-9,9-b[6],0),f)
-	if reduced:
-		rot=Vector3.ZERO
-		aim=Vector3.ZERO
+	var frame:=clampf(t*60.,0.,7679.999)
+	var i:=floori(frame)*7
+	var u:=frame-floorf(frame)
+	var yaw:=key(i,2,u)
+	var tilt:=key(i,3,u)
+	bank=key(i,4,u)
+	distance_now=key(i,5,u)
+	var fov:=key(i,6,u)
+	aim=Vector3(key(i,0,u),key(i,1,u),0.)
+	flight=smoothstep(36.,75.,absf(tilt))
+	speed=0.
+	wind=Vector2.ZERO
+	var z:=12./(distance_now*tan(deg_to_rad(fov*.5)))
+	if reduced or menu or finished:
+		flight=0.
 		z=.99
-	if menu or finished:
-		rot=Vector3(-32.+cos(t*.52)*3.,-14.+sin(t*.47)*3.,-19.+3.*cos(t*.4))
-		z=1.04 if menu else .87
+		tilt=0.
+		yaw=0.
+		bank=0.
 		aim=Vector3.ZERO
-		if reduced:rot=Vector3(-25,-8,-15)
-	flat=rot.length()<.01
+		fov=rad_to_deg(2.*atan(12./49.))
+		if menu or finished:
+			tilt=32.-cos(t*.52)*3. if not reduced else 25.
+			yaw=-14.+sin(t*.47)*3. if not reduced else -8.
+			bank=-5.+3.*cos(t*.4) if not reduced else -7.
+			z=1.04 if menu else .87
+		distance_now=49./z
+	else:
+		var j:=mini(i+28,path.size()-7)
+		wind=Vector2(path[j]-path[i],path[i+1]-path[j+1]).rotated(deg_to_rad(-yaw-bank))
+		speed=minf(1.,wind.length()*.64+absf(path[j+2]-path[i+2])*.022+absf(path[j+5]-path[i+5])*.044)
+		bank+=shock*1.48*sin(t*63.)
+		distance_now*=1.-shock*.037
+	flat=absf(tilt)<.001 and absf(bank)<.001
 	lens.projection=Camera3D.PROJECTION_ORTHOGONAL if flat else Camera3D.PROJECTION_PERSPECTIVE
-	lens.size=24.
-	if not reduced and not menu and not finished:
-		rot.z+=shock*1.75*sin(t*63.)
-		z+=shock*.055
-	pivot.rotation_degrees=rot
-	pivot.scale=Vector3.ONE*z
-	pivot.position=-(pivot.basis*aim)*.68
+	lens.fov=fov
+	lens.size=24./z
+	var view:=Basis(Vector3.BACK,deg_to_rad(bank))*Basis(Vector3.RIGHT,deg_to_rad(-tilt))*Basis(Vector3.BACK,deg_to_rad(yaw))
+	var pan:=Vector3.ZERO
 	if menu or finished:
-		pivot.position.x=9.55 if menu else 9.
-		pivot.position.y=-.3
+		pan=Vector3(9.55 if menu else 9.,-.3,0.)/z
 	elif not reduced:
-		pivot.position+=Vector3(cos(t*107.),sin(t*112.),0)*shock*.22
+		pan=Vector3(cos(t*107.),sin(t*112.),0)*shock*.23/z
+	lens.transform=Transform3D(view.transposed(),aim+view.transposed()*(Vector3.BACK*distance_now-pan))
+	altitude=lens.position.z
 	step_size=37.5*z
 	scale_now=z
 
@@ -188,6 +194,21 @@ func update(t:float,count:int,act:int,blend:float,reduced:bool,menu:bool,finishe
 		mat.set_shader_parameter("reflection",shade)
 		mat.set_shader_parameter("beat",flash)
 		mat.set_shader_parameter("flatness",1. if flat else 0.)
+		mat.set_shader_parameter("height",altitude)
+		mat.set_shader_parameter("boom",distance_now)
+		mat.set_shader_parameter("air",flight)
+		mat.set_shader_parameter("special",focus)
+		mat.set_shader_parameter("mark",Vector2(1,1))
+	var next:=mini(179,count)
+	var note=notes[next]
+	var cue:=smoothstep(1.22,.11,float(note.start)-t) if not fixed and not reduced and count<180 else 0.
+	face.set_shader_parameter("next_point",Vector2(note.x-9,note.y-9))
+	face.set_shader_parameter("target_light",Vector3(1.,.31,.06) if next%2==0 else Vector3(.03,1.,.83))
+	face.set_shader_parameter("beacon",cue*smoothstep(1.1,2.8,scale_now))
+	face.set_shader_parameter("pressure",smoothstep(1.45,3.6,scale_now)*cue)
+	face.set_shader_parameter("air",flight)
+	face.set_shader_parameter("speed",speed)
+	face.set_shader_parameter("boom",distance_now)
 	var game_t:=60. if menu else 130. if finished else t
 	white_count=0
 	black_count=0
@@ -200,10 +221,10 @@ func update(t:float,count:int,act:int,blend:float,reduced:bool,menu:bool,finishe
 		var passed:=maxf(0.,game_t-float(notes[i].time)) if not fixed else 10.
 		var fall:=pow(1.-smoothstep(0.,.118,passed),2.) if not reduced else 0.
 		var lift:=smoothstep(-.035,.28,fx_age) if not reduced else 0.
-		var radius:float=(.965+fall*.22)*(1.-lift)
-		stones[i].position=location(i,.195+.75*fall+lift*1.66)
+		var radius:float=(.965+fall*.14)*(1.-lift)
+		stones[i].position=location(i,.195+(.74-.31*flight)*fall+lift*1.66)
 		stones[i].scale=Vector3(radius,radius,radius*(.26 if flat else .40))
-		shadows[i].scale=Vector3.ONE*maxf(.001,1.-lift)
+		shadows[i].scale=Vector3(1.17,1.11,1.)*maxf(.001,1.-lift)
 		if gone[i]>game_t:
 			if i%2==0:black_count+=1
 			else:white_count+=1

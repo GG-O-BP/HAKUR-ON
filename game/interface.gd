@@ -60,7 +60,7 @@ func rule(a:Vector2,b:Vector2,col:Color,width:float=1.):
 	draw_line(a,b,col,width,true)
 
 func rhombus(p:Vector2,r:float,c:Color,ratio:float=1.):
-	if r<.4:return
+	if r<.4 or not Rect2(-r,-r*ratio,1600.+r*2.,900.+2.*r*ratio).has_point(p):return
 	draw_colored_polygon(PackedVector2Array([p+Vector2(-r,0),p-Vector2(0,r*ratio),p+Vector2(r,0),p+Vector2(0,r*ratio)]),c)
 
 func arc(p:Vector2,r:float,col:Color,w:float=1.,start:float=0.,extent:float=TAU):
@@ -68,10 +68,14 @@ func arc(p:Vector2,r:float,col:Color,w:float=1.,start:float=0.,extent:float=TAU)
 		draw_arc(p,r,start,start+extent,clampi(roundi(r*extent*.58),10,128),col,w,true)
 
 func star(p:Vector2,r:float,c:Color,turn:float=.0):
-	if r<.65:return
+	if r<.65 or not Rect2(-r,-r,1600.+r*2.,900.+2.*r).has_point(p):return
 	var v:=PackedVector2Array()
 	for j in 8:
 		v.append(p+Vector2.from_angle(turn+j*PI*.25)*(r if j%2==0 else r*.19))
+	# At the end of a flash the projected tips can be less than one pixel apart.
+	if r<2. or Geometry2D.triangulate_polygon(v).is_empty():
+		draw_circle(p,r*.67,c,true,-1.,true)
+		return
 	draw_colored_polygon(v,c)
 
 func seal(p:Vector2,txt:String,s:float):

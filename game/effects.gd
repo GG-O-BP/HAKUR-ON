@@ -30,6 +30,7 @@ func paper(t:float,act:int):
 			var angle:=v+n*8.
 			var f:=Vector2.from_angle(angle)*s*10.
 			var k:=f.orthogonal()*.48*maxf(.13,absf(cos(angle*.7)))
+			if k.length()<.47:continue
 			draw_colored_polygon(PackedVector2Array([p-f,p-k,p+f,p+k]),Color(RED if j%2 else LITE,a))
 		else:
 			var c:=GOLD if not fire or j%3==0 else RED
@@ -68,7 +69,7 @@ func trails(t:float):
 			for j in [-1.,1.]:
 				rule(p-Vector2(18,18*j),p+Vector2(18,18*j),Color(RED,f),4.)
 		elif a<.73:
-			var r:=20.+(1.-exp(-a*6.))*amp*84.
+			var r:=20.+(1.-exp(-a*6.))*amp*(84.+22.*smoothstep(1.6,4.3,game.table.scale_now))
 			glow(p,100.*amp,Color(c,f*.58))
 			glow(p,27.,Color(LITE,f*.96),4.)
 			arc(p,r,Color(c,f*.79),1.5+f*3.)
@@ -178,7 +179,7 @@ func prelude(t:float):
 			var r:=38.+fposmod(j*28.55-t*215.,455.)*(1.-u*.82)
 			rule(q+d*r,q+d*(r+16.),Color(GOLD,.54*u),1.7)
 	if t>=121.18 and t<122.:
-		var shade:=smoothstep(121.18,121.96,t)
+		var shade:=smoothstep(121.18,121.96,t)*.37
 		for j in game.kernel.captures(175):
 			var p:Vector2=game.table.point(j)
 			arc(p,21.+sin(16.*t+j)*3.,Color(GOLD,.9*shade),2.)
@@ -202,7 +203,7 @@ func wedge(a:float):
 	var p:Vector2=game.table.point(77)
 	# A two-second camera break between W78 and B79.
 	for j in 2:
-		var bar:=47.*k
+		var bar:=47.*(1.-smoothstep(1.47,1.85,a))
 		draw_rect(Rect2(0,(900.-bar)*j,1600,bar),Color(BLACK,k))
 	var x:=158.-65.*(1.-k)
 	glow(Vector2(x,408.),331.,Color(BLACK,.84*k),.83)
@@ -211,12 +212,13 @@ func wedge(a:float):
 		var y:=256.+i*125.+(40. if i>1 else 0.)+23.*(1.-strength)
 		label(["신","의","한","수"][i],x,y,150,BRUSH,Color(LITE,strength),-1,.22)
 	if a>.3 and a<1.68:seal(Vector2(x+63,610),"妙",55)
-	var right:=1432.+87.*(1.-k)
-	glow(Vector2(right,442.),240.,Color(BLACK,.71*k))
-	label("백",right,324,61,SERIF,Color(LITE,k),-1)
-	label("78",right,516,209,NUM,Color(GOLD,k),-1,.35)
-	rule(Vector2(right-87,558),Vector2(right+87,558),Color(GOLD,k),1.65)
-	label("이세돌    /    L11",right,616,27,SERIF,Color(LITE,k),-1)
+	var right:=1432.
+	var reveal:=1.-smoothstep(1.47,1.85,a)
+	glow(Vector2(right,442.),240.,Color(BLACK,.78*reveal))
+	label("백",right,324,61,SERIF,Color(LITE,reveal),-1)
+	label("78",right,516,209,NUM,Color(GOLD,reveal),-1,.35)
+	rule(Vector2(right-87,558),Vector2(right+87,558),Color(GOLD,reveal),1.65)
+	label("이세돌    /    L11",right,616,27,SERIF,Color(LITE,reveal),-1)
 	if not game.recent.is_empty() and game.recent[-1].index==77:
 		var grade:int=game.recent[-1].grade
 		label(MARKS[grade],right,680,38,NUM,Color(GRADES[grade],k),-1,.6)
@@ -229,7 +231,7 @@ func wedge(a:float):
 		rule(p+d*r,p+d*(r+97.),Color(GOLD,k*.25),1.3)
 
 func sound_lines(t:float):
-	if game.reduced or (t>=60. and t<61.85) or t>126.25:return
+	if game.reduced or (t>=57.93 and t<61.85) or t>126.25:return
 	var a:int=game.act
 	var beat:=exp(-fposmod(2.*t,1.)*5.)
 	var accent:float=game.bass
@@ -290,3 +292,153 @@ func sound_lines(t:float):
 				var a1:Vector2=game.table.project(q+v*len)
 				rule(a0,a1,Color(GOLD,life*.49),2.5)
 				star(a1,9.*life,Color(LITE,life))
+
+# Dust and wind lines live above the board. The camera flies through them.
+func sky(t:float):
+	var b=game.table
+	if game.reduced:return
+	var height:float=b.altitude
+	var enter:float=b.flight
+	var rush:float=b.speed
+	if enter<.03 and rush<.14:return
+	var sky_color:=AIR if game.act in [1,2,6] else GOLD
+	var motion:=Vector2(b.wind.x,b.wind.y).limit_length(1.)
+	if enter>.05:
+		var world_to_eye:Transform3D=b.lens.global_transform.affine_inverse()
+		for j in 190:
+			var k:=j*13.457
+			var p:=Vector3(fposmod(k*10.82+t*.41,21.)-10.5,fposmod(k*7.63+t*.24,21.)-10.5,.27+fposmod(k*12.11+.16*t,2.44))
+			var z:float=-(world_to_eye*p).z
+			if z<.63:continue
+			var alpha:=enter*smoothstep(.63,1.8,z)*(1.-smoothstep(5.,13.,z))
+			if alpha<.01:continue
+			var xy:Vector2=b.project(p)
+			if not Rect2(-20,-20,1640,940).has_point(xy):continue
+			var r:=clampf(5./z,.73,7.)
+			var axis:Vector2=(xy-CENTER)*.025-motion*12.
+			var tint:=Color(sky_color,alpha*.71)
+			if j%4==0:
+				glow(xy,r*7.,Color(sky_color,alpha*.55))
+				star(xy,r*2.,tint,t+j)
+			else:rule(xy,xy-axis*(.35+rush)*r,tint,r)
+	# Peripheral gusts accent the bank. Centre remains reserved for notes.
+	var amount:float=(enter*.45+rush*.81)*(.8+game.bass*.42)
+	if amount<.16:return
+	var origin:=CENTER-motion*225.+Vector2(0.,-110.*enter)
+	for j in 66:
+		var theta:=j*2.399+cos(j*5.46)*.086
+		var unit:=Vector2.from_angle(theta)*Vector2(1.75,1.)
+		var phase:=fposmod(.7137*j+t*(1.4+fposmod(j*.318,1.)*1.86),1.)
+		var v:=origin+unit*(205.+340.*phase)
+		var fade:=amount*sin(PI*phase)*smoothstep(.49,1.,((v-CENTER)/Vector2(800.,450.)).length())
+		if fade<.035:continue
+		rule(v,v+unit*(15.+74.*phase)*amount,Color(sky_color,.54*fade),.85+1.2*phase)
+
+# A local line of play, always projected through the current camera.
+const GROUPS=[
+	[28.6,30.84,[29,31,33,37]],
+	[39.2,41.25,[47,49,51,53]],
+	[48.9,51.6,[61,65,55,67,59,69]],
+	[65.65,68.27,[85,87,47,49,57]],
+	[82.75,84.55,[111,113,17,115]],
+	[97.52,99.15,[98,2,138]]
+]
+func variations(t:float,count:int):
+	if game.reduced:return
+	var b=game.table
+	for strand in GROUPS:
+		if t<strand[0] or t>strand[1]:continue
+		var strength:=smoothstep(strand[0],strand[0]+.28,t)*(1.-smoothstep(strand[1]-.55,strand[1],t))
+		var points:Array=strand[2]
+		var shade:=Color("ffc46d") if points[0]%2 else JADE
+		for j in range(1,points.size()):
+			var l:int=points[j-1]-1
+			var r:int=points[j]-1
+			if l>=count or r>=count or b.gone[l]<=t or b.gone[r]<=t:continue
+			var a:Vector2=b.project(b.location(l,.40))
+			var d:Vector2=b.project(b.location(r,.40))
+			if a.distance_to(d)>475.:continue
+			var progress:=smoothstep(.0,.22,t-float(game.notes[r].time))
+			var e:=a.lerp(d,progress)
+			var tip:=a.lerp(e,fposmod(t*1.5,1.))
+			rule(a,e,Color(shade,.21*strength),10.)
+			rule(a,e,Color(shade,.87*strength),2.)
+			glow(tip,22.,Color(shade,.8*strength))
+			star(tip,6.*strength,LITE,t*2.)
+			arc(a,8.+strength*3.,Color(shade,.65*strength),1.7)
+	# White 78 is the only stone removed by Black 91.
+	if t>70.3 and t<72.16:
+		var p:Vector2=b.point(77)
+		var a:=t-71.
+		var f:=smoothstep(-.7,-.14,a)*(1.-smoothstep(.26,1.16,a))
+		if a>=0.:
+			glow(p,99.,Color(GOLD,f*.37))
+			draw_circle(p,46.,Color(BLACK,f*.83),true,-1.,true)
+			label("78",p.x,p.y+19,57,NUM,Color(GOLD,f),-1,.53)
+		arc(p,52.+f*5.,Color(GOLD,f),3.,a*2.,5.52)
+		for j in 4:
+			var axis:=Vector2.from_angle(j*PI/2+a*.74)
+			rule(p+axis*64.,p+axis*(72.+f*25.),Color(LITE,f),2.)
+	# The kinetic trace continues after a capture is committed in the rules engine.
+	if t>120.88 and t<123.9:eight_stones(t-122.)
+	if t>125.05 and t<128.:
+		var center:Vector2=b.point(179)
+		var age:=t-126.
+		var swell:=smoothstep(-.95,-.06,age)*(1.-smoothstep(.25,1.77,age))
+		for j in 24:
+			var phase:=fposmod(j*.693,1.)
+			var d:=Vector2.from_angle(j*2.4+t*.041)
+			var dist:float=76.+(1.-swell)*400.+maxf(age,0.)*(432.+258.*phase)+phase*43.
+			var pos:=center+dist*d
+			glow(pos,16.,Color(GOLD,swell*.48))
+			rule(pos,pos+d*(11.+phase*67.),Color(GOLD,swell*.89),2.)
+			star(pos,7.*swell,Color(LITE,swell),j+t*.09)
+
+func eight_stones(a:float):
+	var taken:PackedInt32Array=game.kernel.captures(175)
+	var gate:=smoothstep(-1.12,-.48,a)*(1.-smoothstep(1.19,1.83,a))
+	var chain:=PackedVector2Array()
+	for j in taken.size():
+		var index:=taken[j]
+		var pos:Vector3=game.table.location(index,.32)
+		var src:Vector2=game.table.project(pos)
+		chain.append(src)
+		var u:=a-.0625*(j+1)
+		var v:=clampf(u/.94,0.,1.)
+		var alpha:=gate*(1.-smoothstep(.43,1.,v))
+		var c:=Color("ffc144") if j%2 else Color("ff8156")
+		if u<0.:
+			var size:float=clampf(15.6*game.table.scale_now,23.,53.)
+			arc(src,size,Color(BLACK,gate*.62),7.)
+			arc(src,size,Color(c,gate*.98),3.5,tan(.1*j)+a*4.,5.66)
+			glow(src,size*.81,Color(c,gate*.54))
+			continue
+		if alpha<.004:continue
+		var rays:=PackedVector2Array()
+		var dx:=float(j)-3.5
+		for h in 25:
+			var s:=maxf(0.,v-.43*(1.-h/24.))
+			var rising:=s*(1.47-.47*s)
+			var twist:=sin(s*TAU*1.1+j)*s*55.
+			rays.append(src+Vector2(dx*122.*s+twist,-rising*(610.+53.*(j%3))))
+		var q:=rays[-1]
+		if v>.003:
+			draw_polyline(rays,Color(c,.25*alpha),14.,true)
+			draw_polyline(rays,Color(GOLD,.87*alpha),4.,true)
+			draw_polyline(rays,Color(LITE,alpha),1.5,true)
+		glow(q,56.,Color(c,.82*alpha))
+		star(q,22.*alpha,Color(LITE,alpha),v*2.+j*.5)
+		glow(src,57.,Color(c,.7*alpha))
+		for h in 5:
+			var fly:=Vector2.from_angle(2.4*h+j)*sqrt(v)*(47.+h*12.)
+			rhombus(q+fly,4.*alpha,Color(c,alpha),2.4)
+	if a<0.:
+		draw_polyline(chain,Color(GOLD,.54*gate),2.5,true)
+	for j in 8:
+		var filled:=a>.0625*(j+1)
+		var point:=Vector2(684.+j*33.,84.)
+		var intensity:=exp(-absf(a-.0625*(j+1))*12.)
+		glow(point,19.+intensity*22.,Color(BLACK,gate))
+		if filled:glow(point,29.,Color(GOLD,.62*gate))
+		rhombus(point,7.+intensity*7.,Color(GOLD if filled else PALE,gate))
+		if not filled:rhombus(point,4.5,Color(BLACK,gate))

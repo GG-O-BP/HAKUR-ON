@@ -2,10 +2,10 @@
 
 **Play all 180 moves of Lee Sedol and AlphaGo’s fourth game as a rhythm game.**
 
-[Linux](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip) · [Android](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk) · [Full playthrough ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4) · [한국어](README.md)
+[Linux](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip) · [Android](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk) · [28-second highlights ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Highlights.mp4) · [Full playthrough ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4) · [한국어](README.md)
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/shots/60.83.jpg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/shots/flight-eclipse.jpg">
   <img width="100%" src="docs/shots/wedge.gif" alt="The board tilts against a red eclipse as Lee plays White 78 at L11. The grid fractures on Black 79.">
 </picture>
 
@@ -13,13 +13,23 @@ After Black 77, the accompaniment falls silent. At exactly **01:00**, Lee wedges
 
 Seoul, March 13, 2016. AlphaGo plays Black and Lee Sedol plays White. You play both sides. The notes appear on the exact intersections recorded in the game. No knowledge of Go is required.
 
+## 1.1 · Flight over the board
+
+Skim the left flank at 00:25, bank through the storm on the right at 00:40, then fly from F17 to L11 in the four beats before White 78. Watch the gold paths rise one by one as White 176 takes eight stones. The new arrangement layers a 3+3+2 drum pattern, broken beats, a half-time bass passage and a double-time sprint over the original YuE2 take.
+
+| [![Left-side slide](docs/shots/flight-left.jpg)](docs/shots/flight-left.jpg) | [![Before the wedge](docs/shots/flight-78.jpg)](docs/shots/flight-78.jpg) | [![Eight captures](docs/shots/flight-176.jpg)](docs/shots/flight-176.jpg) |
+| :---: | :---: | :---: |
+| Low pass · 00:25 | L11 · 00:59 | Eight stones · 02:02 |
+
+The mint outline on the miniature board tracks your field of view. During a slide you can trace the original arrow or follow the moving star. [Camera and arrangement notes in Korean](docs/flight.md)
+
 ## Play
 
 [Download the latest release](https://github.com/GG-O-BP/HAKUR-ON/releases/latest). All nine sections of this single stage run offline. The interface is in Korean.
 
 - **Linux x86-64** — Extract the ZIP and keep `librhythm.so` beside the executable.
 - **Android ARM64** — Install the debug-signed APK and play in landscape. The signature and native library have been checked. Performance and touch feel on a physical Android device are untested.
-- **[Full playthrough](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4)** — A 2:11 in-engine autoplay recording at 1600×900, 60 fps, about 216 MiB. [File checksums](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/SHA256SUMS)
+- **[Full playthrough](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4)** — A 2:11 in-engine autoplay recording at 1600×900, 60 fps. [File checksums](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/SHA256SUMS)
 
 ```bash
 unzip HAKUR-ON-Linux.zip
@@ -51,9 +61,9 @@ Change the second setting in 5 ms increments for audio latency. Positive values 
 
 ## Listen for the turns
 
-| [![Opening](docs/shots/12.78.jpg)](docs/shots/12.78.jpg) | [![Quiet wooden board](docs/shots/54.3.jpg)](docs/shots/54.3.jpg) | [![Eight stones lifted](docs/shots/122.19.jpg)](docs/shots/122.19.jpg) |
+| [![Ink](docs/shots/flight-ink.jpg)](docs/shots/flight-ink.jpg) | [![Blue enamel grid](docs/shots/flight-blue.jpg)](docs/shots/flight-blue.jpg) | [![Final move](docs/shots/flight-end.jpg)](docs/shots/flight-end.jpg) |
 | :---: | :---: | :---: |
-| Opening · 00:12 | The pause · 00:54 | Eight stones · 02:02 |
+| Ink · 01:34 | Enamel · 01:42 | Finale · 02:07 |
 
 | Time | Move | Musical cue |
 | --- | --- | --- |
@@ -91,5 +101,5 @@ After editing the CSV, run `tools/remix.sh` to rebuild the chart, score and mix 
 Project code and original materials are provided under the [Mozilla Public License 2.0](LICENSE) to the extent of the contributors’ rights. Third-party materials retain their respective terms. See the [notices](NOTICE.txt) and [third-party licenses](docs/licenses/).
 
 - The [SGF from Baduk.com.br](https://baduk.com.br/sgfs/20160313_ag_ls_4.sgf) credits Go4Go.net. We checked all 180 coordinates and colors against [AlphaGo Games](https://www.alphago-games.com/#leesedol). The chapter titles and musical interpretation are original to this game.
-- [InternGo-LoGos](https://github.com/Entarochuan/InternGo-LoGos), [YuE2](https://github.com/multimodal-art-projection/YuE), OpenAI ImageGen backgrounds and OpenAI Sound stone effects. Model weights are excluded.
+- [InternGo-LoGos](https://github.com/Entarochuan/InternGo-LoGos), [YuE2](https://github.com/multimodal-art-projection/YuE), OpenAI ImageGen backgrounds and OpenAI Sound stone and flight effects. Model weights are excluded.
 - Godot 4.6.1, godot-cpp 4.5, Barlow Condensed, IBM Plex Sans KR, Nanum Brush Script, Nanum Myeongjo and Black Han Sans.

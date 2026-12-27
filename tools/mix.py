@@ -94,12 +94,18 @@ for m in rows:
     i=2 if m['cue'] else int(w)
     clip,s=sf.read('assets/stage/hit%d.wav'%i)
     put(foley,at,clip,[.255,.23,.305][i])
+from arrange import arrange
+arrange(base,lead,put,rows)
 reverb=np.random.randn(R*2,2)*np.exp(-np.arange(R*2)[:,None]/(R*.43))
 reverb[:1200]=0
 reverb/=np.sqrt((reverb**2).sum(0))
 lead+=fftconvolve(lead,reverb,axes=(0,))[:N]*.18
 master=(base+lead)*fade(0,.16)[:,None]*(1-fade(126.52,127.98))[:,None]
-master=np.tanh(master*1.24)*.91
+# Control short peaks without bringing up the intentional rests.
+from scipy.ndimage import maximum_filter1d,gaussian_filter1d
+ceilings=maximum_filter1d(np.max(abs(master),axis=1),int(.079*R))
+gain=gaussian_filter1d(np.minimum(1.,.76/np.maximum(.001,ceilings))[::48],9.)
+master=np.tanh(master*np.repeat(gain,48)[:,None]*1.47)*.94
 sf.write(".tools/instrumental.wav",master,R,subtype="PCM_24")
 subprocess.run([".tools/ffmpeg","-loglevel","error","-y","-i",".tools/instrumental.wav","-c:a","libvorbis","-q:a","8","assets/stage/score.ogg"],check=True)
 # Use the actual encoded stem and hit sample gains in the video.

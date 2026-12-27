@@ -40,7 +40,8 @@ func run():
 	key(KEY_ENTER,true)
 	check(g.mode==g.PLAY and not g.music.stream_paused,"Resume")
 	g.go_menu()
-	for method in ["keys","touch"]:
+	for method in ["keys","touch","straight","reduced"]:
+		g.reduced=method=="reduced"
 		g.start(false)
 		g.music.stop()
 		for i in 180:
@@ -49,30 +50,34 @@ func run():
 			frame_at(n.start)
 			var order=[i+1,i] if n.kind=="chord" else [i]
 			for j in order:
-				if method=="touch":
+				if method!="keys":
 					var at:Vector2=g.table.tail(j) if n.kind=="slide" else g.table.point(j)
 					contact(j%2,at,true)
 				else:key(KEY_D if j%2==0 else KEY_K,true)
 				check(g.kernel.status(j)>0,method+" down "+str(j+1))
 			if n.kind=="slide":
+				var drawn:Vector2=g.table.tail(i)
+				var original:Vector2=g.table.point(i)
 				for k in range(1,9):
 					var u:=k/8.
 					frame_at(lerpf(n.start,n.time,u))
-					if method=="touch":
+					if method!="keys":
 						var e:=InputEventScreenDrag.new()
 						e.index=i%2
 						e.position=g.table.tail(i).lerp(g.table.point(i),u*.92)
+						if method=="straight":e.position=drawn.lerp(original,u*.92)
 						send(e)
 				if method=="keys":key(KEY_SPACE,true);key(KEY_SPACE,false)
 			frame_at(n.time+.002)
 			for j in order:
-				if method=="touch":contact(j%2,g.table.point(j),false)
+				if method!="keys":contact(j%2,g.table.point(j),false)
 				else:key(KEY_D if j%2==0 else KEY_K,false)
 			check(g.kernel.next()==i+order.size(),method+" place "+str(i+1))
 		check(g.stats==[180,0,0,0],method+" "+str(g.stats))
 		check(g.table.black_count+g.table.white_count==167,method+" final position")
 		print(method," ",g.stats," ",g.score()," ",g.table.black_count," black ",g.table.white_count," white")
 		g.go_menu()
+	g.reduced=false
 	g.start(false,4)
 	check(g.begin==77 and g.t==58.,"Practice start")
 	g.music.stop()

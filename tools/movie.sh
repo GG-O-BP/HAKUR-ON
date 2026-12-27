@@ -19,6 +19,10 @@ encoder_pid=$!
 LANG=en_US.UTF-8 .tools/godot --rendering-driver opengl3 --display-driver x11 --audio-driver Dummy --position 4200,2300 --disable-vsync --resolution 1600x900 --fixed-fps "$fps" -- --movie="$port" --fps="$fps" --jump="$jump" >.tools/record.log 2>&1
 wait "$encoder_pid"
 encoder_pid=""
+if grep -qE '(ERROR|WARNING):' .tools/record.log;then
+    grep -m3 -A5 -E '(ERROR|WARNING):' .tools/record.log
+    exit 1
+fi
 grep 'CAPTURE FINISHED' .tools/record.log
 .tools/venv/bin/python - "$out" "$count" <<'PY'
 import av,sys

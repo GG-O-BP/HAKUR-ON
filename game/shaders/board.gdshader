@@ -14,6 +14,13 @@ uniform vec2 impact;
 uniform float age;
 uniform vec2 wedge;
 uniform float flare;
+uniform float air;
+uniform float boom;
+uniform vec2 next_point;
+uniform float beacon;
+uniform vec3 target_light;
+uniform float pressure;
+uniform float speed;
 float grain(vec2 p){
  vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));
  p3+=dot(p3,p3.yzx+19.19);
@@ -81,5 +88,19 @@ void fragment(){
  float bead=line(mod(a.x+a.y+.04,.19)-.095,.023,w)*line(edge-9.73,.02,w);
  bg=mix(bg,gold,max(max(fillet,fine),bead*.5));
  bg=mix(bg,bg*.36,focus*smoothstep(.8,6.,distance(p,wedge)));
+ // Illuminate the next intersection on the wood itself, under the input glyph.
+ float proximity=length(p-next_point);
+ float halo=line(proximity-.72-.055*sin(song*12.),.021,w);
+ float sun=exp(-.73*proximity);
+ bg*=1.-.48*pressure*smoothstep(1.75,6.1,proximity);
+ bg+=beacon*target_light*(sun*.34+halo*.7+grid*sun*.29);
+ float fog=air*smoothstep(boom*.94,boom+8.,-VERTEX.z);
+ float horizon=line(-VERTEX.z-boom-3.4,.6,1.5);
+ vec3 sky=shine*.44+vec3(.054,.075,.11);
+ bg=mix(bg,sky,fog*.89);
+ bg+=air*vec3(.94,.73,.36)*horizon*.066;
+ // Stagger gold reflections across the grid, in the moving plane.
+ float stripe=abs(fract((p.x+.27*p.y)*.15-song*.73)-.5);
+ bg+=air*speed*grid*ink*exp(-stripe*43.)*.76;
  ALBEDO=bg;
 }

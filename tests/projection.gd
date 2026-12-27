@@ -39,4 +39,4 @@ func sample():
 				pts+=1
 				file.store_line("%d,%.3f,%.2f,%.2f,%d"%[i+1,t,q.x,q.y,int(risk)])
 	print("Sampled ",pts," endpoints. Outside: ",unsafe," margins: ",near)
-	quit(int(unsafe.size()>0))
+	quit(int(not unsafe.is_empty() or not near.is_empty()))

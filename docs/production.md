@@ -1,5 +1,7 @@
 # 제4국 제작과 재현
 
+[1.1의 편곡과 카메라, 시야 검사](flight.md) · [초판 검토 기록](review.md)
+
 ## 처리 과정
 
 1. `assets/stage/game4.sgf`의 본보를 sgfmill로 재생합니다. 본보는 19×19로, 첫 수는 흑 Q16, 마지막 수는 백 K4입니다.
@@ -7,7 +9,7 @@
 3. `tools/compose.py --compose`가 수순별 순위와 판 위의 위치를 음역, 강세, 카메라 충격량으로 연결합니다. 아홉 구간의 길이, 화성, 악구 리듬과 주요 수의 음정은 따로 설계했습니다. 백 78수는 L11, 60.1056 nats, 이 기보에서 두 번째로 높은 값입니다. 흑백 두 트랙을 각각 편집할 수 있습니다.
 4. 한 박은 0.5초입니다. 4/4박자 64마디를 120 BPM으로 연주합니다. YuE2 기악 입력은 단선율이라 동시타의 백 성부를 대표음으로 사용합니다. 159개 발음 시점과 화성은 ABC에, 흑백 **180개 음 전체**는 MIDI와 게임용 음원에 들어갑니다.
 5. YuE2 공식 기악 도구로 입력 악보를 검증한 뒤 YuE2-3B와 YuE2-Vae로 새 연주를 합성했습니다. [프롬프트](../score/prepared/prompt.txt), [입력 악보](../score/prepared/score.abc), [생성 기록](../analysis/opus/result.json), [원 연주](../analysis/opus/audio.flac)를 확인할 수 있습니다. 원 연주는 127.7587초, 48kHz 스테레오입니다. 악보와 음원 생성 모두 잘림 없이 종료됐습니다.
-6. `tools/mix.py`는 YuE2 연주에 흑백의 다른 음색, 동시타의 두 음, 슬라이드의 상승음, 홀드, 역재생 질감, 78수의 쉼, 79수의 반복과 포획별 잔향을 더합니다. 흑돌은 악보보다 한 옥타브 낮은 보강음을 사용합니다. Sound로 만든 한 번의 효과음 녹음에서 서로 다른 세 타격을 분리했습니다. 게임은 성공한 수에서만 착수 효과음을 재생합니다. 영상은 같은 타격 파일과 음량으로 자동 연주 소리를 믹스했습니다.
+6. `tools/arrange.py`의 국면별 악기와 `score/flight.wav`의 효과음을 사용합니다. `tools/mix.py`는 YuE2 연주에 흑백의 다른 음색, 동시타의 두 음, 슬라이드의 상승음, 홀드, 역재생 질감, 78수의 쉼, 79수의 반복과 포획별 잔향을 더합니다. 흑돌은 악보보다 한 옥타브 낮은 보강음을 사용합니다. Sound로 만든 한 번의 효과음 녹음에서 서로 다른 세 타격을 분리했습니다. 게임은 성공한 수에서만 착수 효과음을 재생합니다. 영상은 같은 타격 파일과 음량으로 자동 연주 소리를 믹스했습니다.
 7. `tools/spectrum.py`가 20개 주파수 대역의 크기를 60Hz로 저장합니다. 카메라와 조명, 파형은 곡의 현재 시각을 이용합니다. `native/rhythm_kernel.cpp`가 기보, 좌표, 단수와 포획, 패, 동시타의 순서 및 판정을 검사합니다. 판은 실제 3D 메시로 만들고 정면에서는 직교 투영과 평면 음영으로 전환합니다. 카메라로 투영한 착점이 화면 표시와 터치 판정 양쪽에 쓰입니다.
 
 ## 악보 바꾸기
@@ -30,7 +32,7 @@ tools/remix.sh
 .tools/godot --path .
 ```
 
-`remix.sh`는 CSV에서 게임 차트, 두 성부 MIDI, YuE2 입력 파일, 음표별 보강음, Ogg와 파형을 다시 만듭니다. 기존 YuE2 반주는 유지됩니다. 화성·선율 편집을 모델 연주에도 반영하려면 아래 GPU 단계에서 새로 생성한 FLAC을 사용합니다. 78수 등의 연출 시각을 옮길 때에는 `game/board.gd`, `game/effects.gd`, `game/ink.gd`, `game/main.gd`, `tools/mix.py`의 해당 시각도 맞추세요.
+`remix.sh`는 CSV에서 게임 차트, 새 카메라 경로, 두 성부 MIDI, YuE2 입력 파일, 음표별 보강음, Ogg와 파형을 다시 만듭니다. 기존 YuE2 반주는 유지됩니다. 화성·선율 편집을 모델 연주에도 반영하려면 아래 GPU 단계에서 새로 생성한 FLAC을 사용합니다. 78수 등의 연출 시각을 옮길 때에는 `tools/flight.py`, `tools/arrange.py`, `game/board.gd`, `game/effects.gd`, `game/ink.gd`, `game/main.gd`, `tools/mix.py`의 해당 시각도 맞추세요.
 
 `tools/compose.py --compose`는 최초 설계에서 CSV와 화성을 다시 만드는 명령이므로 편집한 악보를 덮어씁니다. 기존 CSV를 반영하는 기본 명령에는 이 옵션이 없습니다.
 
@@ -64,16 +66,17 @@ native/build.sh
 native/android.sh
 tools/check.sh
 tools/export.sh
-.tools/venv/bin/python tools/package.py
 ```
 
 Android 빌드는 JDK 21, Android SDK Build Tools 35·36, NDK 27.3.13750724에서 확인했습니다. `ANDROID_HOME` 기본값은 `$HOME/Android/Sdk`입니다. 서명용 테스트 키는 로컬에서 생성하며 소스 배포본에 들어 있지 않습니다. 프로젝트를 다른 컴퓨터에서 새로 빌드하면 APK 서명 키가 달라질 수 있습니다.
 
-`tools/check.sh`는 v1.0.0의 기보와 음원에 대한 회귀 검사입니다. 편집한 음원은 기존 해시와 달라집니다. `tests/play.gd`는 실제 게임 입력 경로에 합성 이벤트를 보냅니다. `tests/projection.gd`는 60fps로 노트의 화면 위치를 검사합니다. 전체 영상 녹화에는 Linux X11, OpenGL과 로컬 FFmpeg를 사용합니다.
+`tools/check.sh`는 v1.1.0의 기보와 음원에 대한 회귀 검사입니다. 원본 FLAC의 해시와 입력 악보를 확인합니다. `tests/camera.py`는 렌즈와 착점 사이의 정지한 돌을 검사합니다. `tests/play.gd`는 실제 게임 입력 경로에 합성 이벤트를 보냅니다. `tests/projection.gd`는 60fps로 노트의 화면 위치를 검사합니다. 전체 영상 녹화에는 Linux X11, OpenGL과 로컬 FFmpeg를 사용합니다.
 
 ```bash
 .tools/venv/bin/python tools/mix.py
 tools/movie.sh
 .tools/venv/bin/python tests/verify_movie.py
+tools/highlights.sh
+.tools/venv/bin/python tools/package.py
 tools/shots.sh review 3.8,12.7,40.2,60.83,62.4,122.17,127.2,result
 ```

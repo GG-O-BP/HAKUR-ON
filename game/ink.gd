@@ -13,12 +13,15 @@ func _draw():
 		game.SETTINGS:settings()
 		game.RESULT:result()
 		game.PLAY:
+			sky(t)
 			sound_lines(t)
 			trails(t)
+			variations(t,game.kernel.next())
 			prelude(t)
 			notes(t)
 			if t>2.6 or game.reduced:
-				if t>=60. and t<61.85 and not game.reduced:wedge(t-60.)
+				if t>=57.93 and t<60. and not game.reduced:stillness(t)
+				elif t>=60. and t<61.85 and not game.reduced:wedge(t-60.)
 				else:hud(t)
 			if game.training>0:
 				var until:float=game.notes[game.begin].start-t
@@ -73,7 +76,8 @@ func target(i:int,t:float,active:bool):
 	var pressed:bool=game.kernel.status(i)>0
 	var alpha:=smoothstep(.0,.23,u)*(.97 if active else .40)
 	if alpha<=.01:return
-	var scale_factor:float=1. if active else .72
+	var scale_factor:float=(1. if active else .72)*(1.+.38*smoothstep(1.6,4.8,game.table.scale_now))
+	if i==77 and active and not game.reduced:scale_factor*=1.42
 	var radius:=scale_factor*24.
 	var head:=p
 	if n.kind=="slide":
@@ -125,14 +129,19 @@ func target(i:int,t:float,active:bool):
 		var title:String={"slide":"SLIDE","chord":"DUAL","hold":"HOLD"}[n.kind]
 		if n.kind=="slide" and active and pressed and not game.auto and game.pointers.has(20+i%2):
 			title="SPACE"
-		var anchor:=head+Vector2(0,46 if head.y<112 else -46)
+		var anchor:=head+Vector2(0,(radius+23.)*(1. if head.y<134 else -1.))
 		draw_rect(Rect2(anchor-Vector2(31,13),Vector2(62,26)),Color(BLACK,alpha))
 		label(title,anchor.x,anchor.y+7,20,EN,Color(GOLD,alpha),-1)
 
 func hud(t:float):
 	var count:int=game.kernel.next()
 	var a:int=game.act
-	var tab:Color=game.table.shade
+	var dim:=smoothstep(1.2,2.54,game.table.scale_now)
+	if dim>.01:
+		draw_texture_rect(streak,Rect2(0,0,342,826),false,Color(BLACK,.59*dim))
+		draw_set_transform(Vector2(1600,0),0.,Vector2(-1,1))
+		draw_texture_rect(streak,Rect2(0,0,342,826),false,Color(BLACK,.59*dim))
+		draw_set_transform(Vector2.ZERO)
 	var pct:=t/128.
 	var seen:float=game.table.age
 	var punch:=0. if game.reduced else exp(-seen*11.)
@@ -201,6 +210,7 @@ func hud(t:float):
 	if t>=126.14:
 		coda(t)
 	else:banner(t,count)
+	if not game.reduced:locator(t,count)
 	# Fine progress line with nine inlaid chapter divisions.
 	draw_rect(Rect2(0,826,1600,74),Color(BLACK,.76))
 	label(clock(t),49,873,25,EN,LITE)
@@ -257,3 +267,70 @@ func banner(t:float,count:int):
 	label("%03d"%number,x,y+10,34,NUM,Color(GOLD,alpha))
 	rule(Vector2(x+64,y-23),Vector2(x+64,y+20),Color(RED,alpha),2.)
 	label(cue,x+83,y+12,42 if major else 36,BRUSH,Color(LITE,alpha))
+
+# Small full-board context during dives. The four corners of the moving frame
+# are ray-plane intersections, clipped to the outline of the goban.
+func locator(t:float,count:int):
+	var fade:=smoothstep(1.42,2.1,game.table.scale_now)*(1.-smoothstep(125.7,126.,t))
+	if fade<.02 or t>126. or t<3.3:return
+	var center:=Vector2(1440,246)
+	var pitch:=8.1
+	var r:=pitch*9.
+	var edge:=Vector2.ONE*r
+	var box:=Rect2(center-edge,edge*2)
+	var rect:=box.grow(8.)
+	draw_rect(rect,Color(BLACK,.89*fade))
+	draw_rect(rect,Color(GOLD,.69*fade),false,1.4)
+	for j in range(-9,10,3):
+		var off:=j*pitch
+		rule(center+Vector2(off,-r),center+Vector2(off,r),Color(GOLD,.34*fade))
+		rule(center+Vector2(-r,off),center+Vector2(r,off),Color(GOLD,.34*fade))
+	# Clip the four edges of the actual viewport against the board in world space.
+	var visible:=PackedVector2Array()
+	var eye:Camera3D=game.table.lens
+	for px in [Vector2(0,0),Vector2(1600,0),Vector2(1600,900),Vector2(0,900)]:
+		var ray:=eye.project_ray_normal(px)
+		var pos:=eye.global_position+ray*(eye.global_position.z/maxf(.012,-ray.z))
+		visible.append(center+Vector2(pos.x,-pos.y)*pitch)
+	var bounds:=PackedVector2Array([box.position,box.position+Vector2(box.size.x,0),box.end,box.position+Vector2(0,box.size.y)])
+	for polygon in Geometry2D.intersect_polygons(visible,bounds):
+		if polygon.size()<3 or Geometry2D.triangulate_polygon(polygon).is_empty():continue
+		draw_colored_polygon(polygon,Color(JADE,.16*fade))
+		polygon.append(polygon[0])
+		draw_polyline(polygon,Color(JADE,.88*fade),1.55,true)
+	for j in count:
+		if game.table.gone[j]<=t:continue
+		var pos:Vector3=game.table.location(j)
+		var dot:=center+Vector2(pos.x,-pos.y)*pitch
+		draw_circle(dot,3.52,Color(LITE if j%2 else Color("758189"),fade),true,-1.,true)
+		if j%2==0:draw_circle(dot,2.88,Color(Color("010810"),fade),true,-1.,true)
+	for j in range(count,mini(count+2,180)):
+		if game.notes[j].time!=game.notes[count].time:break
+		var pos:Vector3=game.table.location(j)
+		var at:=center+Vector2(pos.x,-pos.y)*pitch
+		arc(at,7.1+sin(12.*t)*1.6,Color(GOLD,fade),1.7)
+		draw_circle(at,3.7,Color(side_color(j),fade),true,-1.,true)
+
+# A pause in the orchestration and the score display, just before the wedge.
+func stillness(t:float):
+	var amt:=smoothstep(57.93,58.28,t)
+	var fade:=amt*(1.-smoothstep(59.72,60.,t))
+	for j in 2:
+		draw_rect(Rect2(0,(900.-47.*amt)*j,1600,47.*amt),Color(BLACK,amt))
+	var x:=158.-65.*(1.-amt)
+	glow(Vector2(x,414),301.,Color(BLACK,.86*amt),.86)
+	label("흑  77",x,322,34,SERIF,Color(GOLD,fade),-1)
+	label("숨",x,515,185,BRUSH,Color(LITE,fade),-1)
+	rule(Vector2(x-44,555),Vector2(x+44,555),Color(GOLD,.73*fade))
+	if not game.recent.is_empty() and game.recent[-1].index==76:
+		var grade:int=game.recent[-1].grade
+		label(MARKS[grade],x,619,35,NUM,Color(GRADES[grade],fade),-1,.56)
+	var right:=1432.
+	glow(Vector2(right,442.),261.,Color(BLACK,.84*amt))
+	label("백",right,325,53,SERIF,Color(LITE,amt),-1)
+	label("78",right,517,197,NUM,Color(GOLD,amt),-1,.35)
+	rule(Vector2(right-87,558),Vector2(right+87,558),Color(GOLD,.84*amt),1.65)
+	label("L11   /   K",right,619,37,EN,Color(LITE,amt),-1)
+	for j in 4:
+		var k:=1.-smoothstep(58.+j*.5,58.5+j*.5,t)
+		rhombus(Vector2(1384.+j*32.,679.),5.+3.*k,Color(GOLD,(.24+.76*k)*amt),1.44)

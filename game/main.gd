@@ -50,6 +50,8 @@ var diagnostic:=false
 var jump:=0
 var mouse:=Vector2(-200,-200)
 var pointers:={}
+var swipe_paths:={}
+var target_history:={}
 var live_offset:=0
 var live_strict:=false
 
@@ -176,6 +178,8 @@ func start(automatic:bool,practice:int=-1):
 	combo=0
 	recent.clear()
 	pointers.clear()
+	swipe_paths.clear()
+	target_history.clear()
 	t=maxf(0.,float(notes[begin].start)-2.) if practice>0 else 0.
 	if capture=="" and stills.is_empty() and not diagnostic:
 		music.stream_paused=false
@@ -211,6 +215,16 @@ func refresh():
 		while act<8 and t>=STARTS[act+1]:act+=1
 	blend=1. if act==0 else smoothstep(STARTS[act],STARTS[act]+.74,t)
 	table.update(clock,count,act,blend,reduced,front,mode==RESULT)
+	if mode==PLAY and not auto:
+		for j in target_history.keys():
+			if j<count:target_history.erase(j)
+		for j in range(count,mini(count+4,180)):
+			if absf(notes[j].start-t)>.29:continue
+			if not target_history.has(j):target_history[j]=[]
+			var p:Vector2=table.tail(j) if notes[j].kind=="slide" else table.point(j)
+			var trace:Array=target_history[j]
+			trace.append(Vector3(p.x,p.y,t))
+			while trace.size()>16 or t-trace[0].z>.078:trace.pop_front()
 	var scene:int=SCENES[act]
 	var from:int=SCENES[maxi(act-1,0)]
 	var k:=blend
@@ -228,18 +242,34 @@ func refresh():
 	bg.set_shader_parameter("rush",.0 if reduced else table.focus)
 	bg.set_shader_parameter("flash",.0 if reduced or front else .58*exp(-absf(t-60.08)*7.)+.18*table.shock)
 	bg.set_shader_parameter("eclipse",table.focus)
+	bg.set_shader_parameter("air",table.flight)
+	bg.set_shader_parameter("bank",deg_to_rad(table.bank)*table.flight*.39)
+	bg.set_shader_parameter("parallax",Vector2(table.aim.x*.007,-table.aim.y*.006-.043)*table.flight)
 	bg.set_shader_parameter("split",0. if reduced or front else exp(-absf(t-62.31)*4.))
 	bg.set_shader_parameter("shift",.65 if act==3 else .22 if act==6 else .0)
 	bg.set_shader_parameter("serenity",.16 if front else .42)
 	bg.set_shader_parameter("ink",.86 if mode in [PAUSE,SETTINGS,GUIDE,PRACTICE] else 0.)
 	var animate:bool=not front and mode!=RESULT and not reduced
 	bass=(band(0)+band(1)+band(2))/3. if animate else 0.
-	var point:Vector2=table.point(maxi(0,count-1)) if count else Vector2(800,450)
+	var point:Vector2=table.point(maxi(0,count-1)).clamp(Vector2.ZERO,Vector2(1600,900)) if count else Vector2(800,450)
 	echo.set_shader_parameter("bass",bass)
 	echo.set_shader_parameter("center",point/Vector2(1600,900))
 	echo.set_shader_parameter("rush",minf(table.shock*1.35,.89) if animate else 0.)
 	echo.set_shader_parameter("spin",minf(1.,table.age*1.8) if animate and count and notes[count-1].cue!="" else 1.)
-	echo.set_shader_parameter("wash",.29*table.focus)
+	echo.set_shader_parameter("wash",.25*table.focus)
+	echo.set_shader_parameter("speed",table.speed)
+	echo.set_shader_parameter("air",table.flight)
+	echo.set_shader_parameter("roll",table.bank*.047)
+	echo.set_shader_parameter("velocity",table.wind.limit_length(1.))
+	echo.set_shader_parameter("focus",table.focus if animate else 0.)
+	var fracture:=0.
+	if animate:
+		for at in [35.25,35.50,62.25,62.375,62.5,90.75,91.0,102.5,102.75,105.75,105.875]:
+			fracture=maxf(fracture,exp(-absf(t-at)*25.))
+	echo.set_shader_parameter("cut",fracture)
+	echo.set_shader_parameter("print_ink",smoothstep(91.67,92.2,t)*(1.-smoothstep(99.59,100.,t)) if animate else 0.)
+	echo.set_shader_parameter("storm",smoothstep(99.8,100.,t)*(1.-smoothstep(107.76,108.19,t)) if animate else 0.)
+	echo.set_shader_parameter("cinders",smoothstep(121.,121.88,t)*(1.-smoothstep(122.55,123.5,t)) if animate else 0.)
 	ink.queue_redraw()
 
 func band(i:int)->float:
@@ -374,7 +404,11 @@ func eligible(side:int,pos:Vector2,keyboard:bool)->int:
 		if delta>(.105 if live_strict else .16):continue
 		var p:Vector2=table.tail(i) if n.kind=="slide" else table.point(i)
 		var d:=0. if keyboard else pos.distance_to(p)
-		if d>maxf(37.,table.step_size*1.06):continue
+		if not keyboard:
+			# The finger may still be approaching the place the moving ring just left.
+			for sample in target_history.get(i,[]):
+				if absf(sample.z-t)<.078:d=minf(d,pos.distance_to(Vector2(sample.x,sample.y)))
+		if d>clampf(table.step_size*.96,39.,62.):continue
 		var merit:=d+delta*200.
 		if merit<best:
 			pick=i
@@ -392,6 +426,8 @@ func on_press(id:int,pos:Vector2,side:int=-1):
 	if i<0:return
 	if kernel.press(i,id,t):
 		pointers[id]=i
+		if side<0 and notes[i].kind=="slide":
+			swipe_paths[id]=[table.tail(i),table.point(i)]
 		# One mouse can hit a linked pair with its secondary button held.
 		if id==10 and notes[i].kind=="chord" and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 			var partner:=i-1 if i>0 and notes[i-1].time==notes[i].time else i+1
@@ -403,14 +439,26 @@ func on_move(id:int,pos:Vector2):
 	if notes[i].kind!="slide":return
 	var a:Vector2=table.tail(i)
 	var v:Vector2=table.point(i)-a
-	var f:float=(pos-a).dot(v)/v.length_squared()
-	var off:float=absf(v.cross(pos-a))/v.length_squared()
+	var f:float=(pos-a).dot(v)/maxf(.001,v.length_squared())
+	var off:float=absf(v.cross(pos-a))/maxf(.001,v.length_squared())
+	# Honour the path offered on touch-down as well as its moving projection.
+	if swipe_paths.has(id):
+		var line:Array=swipe_paths[id]
+		var orig:Vector2=line[1]-line[0]
+		var delta:Vector2=pos-line[0]
+		var length2:=maxf(.001,orig.length_squared())
+		var progress:=delta.dot(orig)/length2
+		var deviation:=absf(orig.cross(delta))/length2
+		if deviation<=.55 and progress<=1.45 and (off>.55 or f>1.45 or progress>f):
+			f=progress
+			off=deviation
 	kernel.drag(id,f,off,t)
 
 func on_up(id:int):
 	if pointers.has(id):
 		if mode==PLAY or mode==PAUSE:kernel.release(id,t)
 		pointers.erase(id)
+		swipe_paths.erase(id)
 
 func _notification(what):
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
