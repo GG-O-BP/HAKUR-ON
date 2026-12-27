@@ -2,6 +2,7 @@
 shader_type canvas_item;
 render_mode unshaded;
 uniform sampler2D other : source_color,filter_linear_mipmap;
+uniform float crop_y = 1.;
 uniform float crossfade;
 uniform float song;
 uniform float pulse;
@@ -25,6 +26,7 @@ void fragment(){
  vec2 xy=UV-.5;
  float r=length(xy);
  vec2 uv=xy*(.937+sin(song*.31)*.013-rush*.056-pulse*.006)+vec2(.50+.019*sin(song*.32),.50+.012*cos(song*.44));
+ uv.y=(uv.y-.5)*crop_y+.5;
  float cs=cos(bank),sn=sin(bank);
  uv=mat2(vec2(cs,sn*1.7778),vec2(-sn*.5625,cs))*(uv-.5)*(1.-air*.21-abs(sn)*1.22)+.5;
  uv+=parallax;

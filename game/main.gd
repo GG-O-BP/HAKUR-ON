@@ -2,6 +2,8 @@
 extends Node
 const Board = preload("res://game/board.gd")
 const Overlay = preload("res://game/ink.gd")
+const MobileInk = preload("res://game/mobile_ink.gd")
+const TouchReplay = preload("res://game/touch_replay.gd")
 const BG = preload("res://game/shaders/landscape.gdshader")
 const PAINT = [preload("res://art/pine.png"),preload("res://art/storm.png"),preload("res://art/cranes.png"),preload("res://art/moon.png")]
 const TONES = [preload("res://assets/stage/hit0.wav"),preload("res://assets/stage/hit1.wav"),preload("res://assets/stage/hit2.wav")]
@@ -54,6 +56,35 @@ var swipe_paths:={}
 var target_history:={}
 var live_offset:=0
 var live_strict:=false
+var mobile:=false
+var canvas:=Vector2i(1600,900)
+var margin:=0.
+var phone_scale:=1.
+var replay
+
+# Keep the authored board coordinates. Wide devices see additional space on
+# both sides and use it for the HUD. The same transform handles input.
+func to_screen(p:Vector2)->Vector2:
+	return (p+Vector2(margin,0.))*phone_scale
+
+func from_screen(p:Vector2)->Vector2:
+	return p/phone_scale-Vector2(margin,0.)
+
+func configure_screen():
+	var args:=OS.get_cmdline_user_args()
+	mobile=OS.has_feature("android") or "--phone" in args or "--touch-window" in args
+	if not mobile:return
+	var window:=get_window()
+	var ratio:=maxf(16./9.,float(window.size.x)/window.size.y)
+	if "--phone" in args:ratio=20./9.
+	var h:=1080 if "--phone" in args else mini(1080,window.size.y)
+	canvas=Vector2i(roundi(h*ratio),h)
+	phone_scale=h/900.
+	margin=(canvas.x/phone_scale-1600.)*.5
+	window.content_scale_size=canvas
+	window.content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT
+	print("Touch canvas ",canvas," logical margin ",margin)
+
 
 func _ready():
 	notes=JSON.parse_string(FileAccess.get_file_as_string("res://assets/stage/chart.json"))
@@ -63,14 +94,16 @@ func _ready():
 		get_tree().quit(2)
 		return
 	load_preferences()
+	configure_screen()
 	art=TextureRect.new()
 	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	art.size=Vector2(1600,900)
+	art.size=canvas
 	art.material=ShaderMaterial.new()
 	art.material.shader=BG
+	art.material.set_shader_parameter("crop_y",1600./(1600.+2.*margin))
 	add_child(art)
 	var stage:=SubViewport.new()
-	stage.size=Vector2i(1600,900)
+	stage.size=canvas
 	stage.transparent_bg=true
 	stage.own_world_3d=true
 	stage.render_target_update_mode=SubViewport.UPDATE_ALWAYS
@@ -79,14 +112,18 @@ func _ready():
 	table=Board.new()
 	stage.add_child(table)
 	table.setup(notes,kernel)
+	table.screen_scale=phone_scale
+	table.screen_margin=margin
 	var surface:=TextureRect.new()
 	surface.texture=stage.get_texture()
 	echo=ShaderMaterial.new()
 	echo.shader=ECHO
 	surface.material=echo
-	surface.size=Vector2(1600,900)
+	surface.size=canvas
 	add_child(surface)
-	ink=Overlay.new()
+	ink=MobileInk.new() if mobile else Overlay.new()
+	ink.position=to_screen(Vector2.ZERO)
+	ink.scale=Vector2.ONE*phone_scale
 	ink.game=self
 	add_child(ink)
 	music.stream=TRACK
@@ -121,7 +158,9 @@ func _ready():
 				return
 			print("Movie writer connected at ",fps," fps")
 		RenderingServer.frame_post_draw.connect(save_frame)
-		start(true)
+		if mobile and (capture!="" or diagnostic):
+			replay=TouchReplay.new()
+		start(replay==null)
 	elif auto:start(true)
 	refresh()
 
@@ -253,7 +292,7 @@ func refresh():
 	bass=(band(0)+band(1)+band(2))/3. if animate else 0.
 	var point:Vector2=table.point(maxi(0,count-1)).clamp(Vector2.ZERO,Vector2(1600,900)) if count else Vector2(800,450)
 	echo.set_shader_parameter("bass",bass)
-	echo.set_shader_parameter("center",point/Vector2(1600,900))
+	echo.set_shader_parameter("center",to_screen(point)/Vector2(canvas))
 	echo.set_shader_parameter("rush",minf(table.shock*1.35,.89) if animate else 0.)
 	echo.set_shader_parameter("spin",minf(1.,table.age*1.8) if animate and count and notes[count-1].cue!="" else 1.)
 	echo.set_shader_parameter("wash",.25*table.focus)
@@ -279,7 +318,7 @@ func band(i:int)->float:
 func finish():
 	mode=RESULT
 	wall=0.
-	if not auto and training<0:
+	if not auto and training<0 and replay==null:
 		scores[int(live_strict)]=maxi(scores[int(live_strict)],score())
 		save_preferences()
 
@@ -312,6 +351,7 @@ func _process(delta):
 			t=maxf(t,music.get_playback_position()+AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency()+live_offset*.001)
 		elif t>=127.:t=128.
 		else:return
+		if replay:replay.feed(self,t)
 		for ev in kernel.advance(t):hit(ev)
 		if t>=128.:finish()
 	refresh()
@@ -339,12 +379,14 @@ func save_frame():
 		if frame>=131*fps+3-jump:
 			output.disconnect_from_host()
 			capture=""
+			if replay:replay.report(self)
 			print("CAPTURE FINISHED ",stats," ",score())
 			get_tree().quit()
 	elif diagnostic:
 		frame+=1
 		if mode==RESULT:
 			diagnostic=false
+			if replay:replay.report(self)
 			print("REPLAY ",stats," ",score())
 			get_tree().quit()
 
@@ -465,7 +507,7 @@ func _notification(what):
 		if mode in [PLAY,PAUSE]:pause_game()
 		elif mode==MENU:get_tree().quit()
 		else:action("back")
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and mode==PLAY and not auto and stills.is_empty():
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and mode==PLAY and not auto and stills.is_empty() and replay==null:
 		pause_game()
 
 func _input(e):
@@ -498,12 +540,16 @@ func _input(e):
 		elif key==KEY_ENTER and mode==RESULT:action("home")
 		elif key==KEY_ENTER and mode==GUIDE:start(false)
 	elif e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT:
-		if e.pressed:on_press(10,e.position)
+		if e.pressed:on_press(10,from_screen(e.position))
 		else:on_up(10)
 	elif e is InputEventMouseMotion:
-		mouse=e.position
+		mouse=from_screen(e.position)
 		on_move(10,mouse)
-	elif e is InputEventScreenTouch:
-		if e.pressed:on_press(100+e.index,e.position)
+	elif e is InputEventScreenTouch or e is InputEventScreenDrag:
+		dispatch_touch(e)
+
+func dispatch_touch(e:InputEvent):
+	if e is InputEventScreenTouch:
+		if e.pressed:on_press(100+e.index,from_screen(e.position))
 		else:on_up(100+e.index)
-	elif e is InputEventScreenDrag:on_move(100+e.index,e.position)
+	elif e is InputEventScreenDrag:on_move(100+e.index,from_screen(e.position))

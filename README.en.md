@@ -2,18 +2,24 @@
 
 **Play all 180 moves of Lee Sedol and AlphaGo’s fourth game as a rhythm game.**
 
-[Linux](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip) · [Android](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk) · [28-second highlights ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Highlights.mp4) · [Full playthrough ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4) · [한국어](README.md)
+[Full mobile playthrough ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4) · [28-second preview ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile-Highlights.mp4) · [Android APK](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk) · [Linux](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip) · [한국어](README.md)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/shots/flight-eclipse.jpg">
-  <img width="100%" src="docs/shots/wedge.gif" alt="The board tilts against a red eclipse as Lee plays White 78 at L11. The grid fractures on Black 79.">
-</picture>
+<a href="https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/shots/touch.jpg">
+    <img width="100%" src="docs/shots/touch.gif" alt="Two fingers tap N4 and Q5, a slide lands on E11, and White 78 hits L11 on a landscape phone screen">
+  </picture>
+</a>
 
 After Black 77, the accompaniment falls silent. At exactly **01:00**, Lee wedges a white stone into L11. A high D rings out. Eleven seconds later, AlphaGo takes that stone. Watch the empty intersection.
 
 Seoul, March 13, 2016. AlphaGo plays Black and Lee Sedol plays White. You play both sides. The notes appear on the exact intersections recorded in the game. No knowledge of Go is required.
 
-## 1.1 · Flight over the board
+## 1.2 · Play with two fingers
+
+Hold your phone in landscape and tap **연주 시작**. Orange means Black and mint means White. At 00:13, tap N4 and Q5 together. At 00:25, follow the arrow to E11. In the [mobile playthrough](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4), white dots mark finger positions and gold rings show how long to hold. The video uses simulated touches in Godot’s 20:9 phone layout. [Recording and verification in Korean](docs/production.md#mobile)
+
+## Flight over the board
 
 Skim the left flank at 00:25, bank through the storm on the right at 00:40, then fly from F17 to L11 in the four beats before White 78. Watch the gold paths rise one by one as White 176 takes eight stones. The new arrangement layers a 3+3+2 drum pattern, broken beats, a half-time bass passage and a double-time sprint over the original YuE2 take.
 
@@ -29,7 +35,8 @@ The mint outline on the miniature board tracks your field of view. During a slid
 
 - **Linux x86-64** — Extract the ZIP and keep `librhythm.so` beside the executable.
 - **Android ARM64** — Install the debug-signed APK and play in landscape. The signature and native library have been checked. Performance and touch feel on a physical Android device are untested.
-- **[Full playthrough](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4)** — A 2:11 in-engine autoplay recording at 1600×900, 60 fps. [File checksums](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/SHA256SUMS)
+- **[Mobile playthrough](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4)** — All 180 moves in 2:11 at 2400×1080, 60 fps. [28-second preview](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile-Highlights.mp4)
+- **[Desktop playthrough](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4)** — A 2:11 in-engine autoplay recording at 1600×900, 60 fps. [28-second preview](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Highlights.mp4) · [File checksums](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/SHA256SUMS)
 
 ```bash
 unzip HAKUR-ON-Linux.zip

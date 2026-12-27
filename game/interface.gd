@@ -60,7 +60,7 @@ func rule(a:Vector2,b:Vector2,col:Color,width:float=1.):
 	draw_line(a,b,col,width,true)
 
 func rhombus(p:Vector2,r:float,c:Color,ratio:float=1.):
-	if r<.4 or not Rect2(-r,-r*ratio,1600.+r*2.,900.+2.*r*ratio).has_point(p):return
+	if r<.4 or not Rect2(-r-game.margin,-r*ratio,1600.+game.margin*2.+r*2.,900.+2.*r*ratio).has_point(p):return
 	draw_colored_polygon(PackedVector2Array([p+Vector2(-r,0),p-Vector2(0,r*ratio),p+Vector2(r,0),p+Vector2(0,r*ratio)]),c)
 
 func arc(p:Vector2,r:float,col:Color,w:float=1.,start:float=0.,extent:float=TAU):
@@ -68,7 +68,7 @@ func arc(p:Vector2,r:float,col:Color,w:float=1.,start:float=0.,extent:float=TAU)
 		draw_arc(p,r,start,start+extent,clampi(roundi(r*extent*.58),10,128),col,w,true)
 
 func star(p:Vector2,r:float,c:Color,turn:float=.0):
-	if r<.65 or not Rect2(-r,-r,1600.+r*2.,900.+2.*r).has_point(p):return
+	if r<.65 or not Rect2(-r-game.margin,-r,1600.+game.margin*2.+r*2.,900.+2.*r).has_point(p):return
 	var v:=PackedVector2Array()
 	for j in 8:
 		v.append(p+Vector2.from_angle(turn+j*PI*.25)*(r if j%2==0 else r*.19))
@@ -112,6 +112,7 @@ func brush(p:Vector2,width:float,height:float,c:Color,slant:float=-.03):
 		rule(pt-Vector2(.05*width,0),pt+Vector2(l*(1.-absf(u)),height*.04*cos(j*1.7)),Color(c,c.a*.77),1.+absf(cos(j*.33))*3.)
 
 func button(key:String,rect:Rect2,text:String,hint:String="",primary:bool=false,size:int=23):
+	if game.mobile:hint=""
 	buttons[key]=rect
 	var selected:bool=rect.has_point(game.mouse)
 	var color:=RED if primary else Color("0e2529eb")
@@ -165,7 +166,7 @@ func menu():
 	button("quit",Rect2(1444,814,96,46),"종료","",false,18)
 
 func panel(title:String,eng:String):
-	draw_rect(Rect2(0,0,1600,900),Color(BLACK,.41))
+	draw_rect(Rect2(-game.margin,0,1600+2*game.margin,900),Color(BLACK,.41))
 	var r:=Rect2(331,99,938,700)
 	draw_rect(r,Color("07191bf5"))
 	draw_rect(r,Color(GOLD,.76),false,1.5)
@@ -181,7 +182,7 @@ func help():
 	panel("조작법","HOW TO PLAY")
 	var lines=[
 		["탭","고리가 돌에 닿을 때 그 교차점을 터치합니다."],
-		["동시","두 점을 함께 누릅니다. 마우스는 우클릭한 채 한 점을 클릭합니다."],
+		["동시","이어진 두 점을 두 손가락으로 동시에 누릅니다." if game.mobile else "두 점을 함께 누릅니다. 마우스는 우클릭한 채 한 점을 클릭합니다."],
 		["홀드","고리가 닿을 때 누르고 금빛 테두리가 다 찰 때까지 유지합니다."],
 		["슬라이드","화살표 꼬리에서 시작해 박자에 맞춰 끝의 돌까지 끕니다."]]
 	for i in 4:
@@ -190,6 +191,10 @@ func help():
 		label(lines[i][0],483,y,23,SERIF,GOLD)
 		label(lines[i][1],600,y,20,KR,LITE)
 	rule(Vector2(400,600),Vector2(1199,600),Color(GOLD,.33))
+	if game.mobile:
+		label("주황 고리는 흑돌, 민트 고리는 백돌입니다. 두 점이 이어지면 두 손가락을 사용하세요.",400,648,21,KR,GOLD)
+		button("play",Rect2(959,690,239,64),"연주 시작","",true,22)
+		return
 	label("키보드   흑 D  ·  백 K  ·  동시 D + K  ·  슬라이드는 해당 키를 누른 채 끝에서 SPACE",400,648,20,KR,PALE)
 	label("일시정지  ESC       다시 시작  R       전체 화면  F11",400,729,19,KR,PALE)
 	button("play",Rect2(959,690,239,64),"연주 시작","ENTER",true,22)
@@ -234,7 +239,7 @@ func settings():
 	label("보정값이 커지면 노트가 먼저 옵니다. 난이도와 보정은 새 연주부터 적용됩니다.",402,729,20,KR,PALE)
 
 func pause():
-	draw_rect(Rect2(0,0,1600,900),Color(BLACK,.69))
+	draw_rect(Rect2(-game.margin,0,1600+2*game.margin,900),Color(BLACK,.69))
 	label("P A U S E",800,219,23,EN,GOLD,-1)
 	label("일시정지",800,330,105,BRUSH,LITE,-1)
 	for i in 4:
@@ -245,6 +250,7 @@ func result():
 	label("제 4 국     /     백 불계승",83,175,27,SERIF,GOLD)
 	label("신의 한 수",67,286,120,BRUSH,LITE)
 	var status:String="자동 연주" if game.auto else "구간 연습" if game.training>=0 else "정밀" if game.live_strict else "일반"
+	if game.replay:status="터치 시연"
 	label(status+"    ·    "+("풀 콤보" if game.stats[3]==0 else "연주 종료"),88,331,21,KR,PALE)
 	label(game.rank_name(),76,501,174,NUM,GOLD)
 	label("%07d"%game.score(),298,448,84,NUM,LITE)

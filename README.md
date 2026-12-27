@@ -2,18 +2,26 @@
 
 **이세돌과 알파고의 제4국, 180수를 한 곡으로 연주하세요.**
 
-[Linux 다운로드](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip)　·　[Android APK](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk)　·　[28초 하이라이트 ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Highlights.mp4)　·　[전체 플레이 영상 ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4)　·　[English](README.en.md)
+[모바일 전곡 영상 ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4) · [28초 미리보기 ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile-Highlights.mp4) · [Android APK](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk) · [Linux 다운로드](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip) · [English](README.en.md)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/shots/flight-eclipse.jpg">
-  <img width="100%" src="docs/shots/wedge.gif" alt="흑 77수 뒤의 고요한 나무판이 백 78수 L11에서 붉은 일식으로 바뀌고 흑 79수에 격자가 갈라지는 실제 플레이 장면">
-</picture>
+<a href="https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/shots/touch.jpg">
+    <img width="100%" src="docs/shots/touch.gif" alt="가로형 스마트폰 화면에서 두 점을 동시에 누르고 E11까지 끈 뒤 백 78수를 두는 모습">
+  </picture>
+</a>
 
 흑 77수 뒤에 반주가 멎습니다. **1분 정각, 백 78수.** 가운데를 가르는 한 점에 높은 레가 울리고, 붉은 해를 등진 바둑판 위로 금빛 원이 퍼집니다. 11초 뒤 그 백돌은 잡힙니다. 돌이 사라진 자리에 무엇이 남는지 눈여겨보세요.
 
 2016년 3월 13일 서울에서 알파고가 흑, 이세돌 9단이 백으로 둔 제4국입니다. 19×19 바둑판에서 **실제로 돌을 둔 교차점이 노트**가 됩니다. 바둑을 몰라도 고리가 닿는 순간에 맞춰 양쪽을 모두 연주할 수 있습니다.
 
-## 1.1 〈판 위의 비행〉
+## 1.2 〈두 손가락으로 두는 바둑〉
+
+스마트폰을 가로로 들고 **연주 시작**을 누르세요. 주황 고리는 흑돌, 민트 고리는 백돌입니다. 13초에 N4와 Q5가 금색 선으로 이어지면 두 손가락으로 동시에 누르세요. 25초에는 화살표를 따라 E11까지 미끄러지듯 끌어 보세요.
+
+[전곡 영상](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4)의 흰 점은 손가락이 닿는 곳을, 금색 테두리는 누르고 있을 시간을 보여 줍니다. Godot에서 20:9 모바일 화면으로 모의 터치를 재생했습니다. [촬영 방식과 검증](docs/production.md#mobile)
+
+## 판 위의 비행
 
 25초에는 좌변의 흑돌 사이를 통과하고 40초에는 우변의 싸움을 낮은 각도로 훑습니다. 흑 77수의 홀드를 마치면 화면에서 점수와 콤보가 사라집니다. 네 박 동안 F17에서 L11로 날아가세요. 백 78수에 카메라가 크게 돌아 판 전체를 다시 보여 줍니다.
 
@@ -31,7 +39,8 @@
 | --- | --- |
 | [Linux x86-64 ZIP](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip) | 압축을 풀고 `HAKUR-ON.x86_64`를 실행하세요. `librhythm.so`는 실행 파일과 같은 폴더에 두세요. |
 | [Android ARM64 APK](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk) | 가로 화면용 디버그 서명 빌드입니다. 서명과 ARM64 라이브러리를 확인했습니다. 실기기에서의 성능과 터치 감도는 아직 검증하지 못했습니다. |
-| [전체 플레이 MP4](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4) | 게임 엔진에서 자동 연주로 녹화했습니다. 2분 11초 · 1600×900 · 60fps |
+| [모바일 전곡 MP4](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4) | 2분 11초 · 2400×1080 · 60fps · 터치 시연. [28초 미리보기](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile-Highlights.mp4) |
+| [데스크톱 전곡 MP4](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4) | 게임 엔진에서 자동 연주로 녹화했습니다. 2분 11초 · 1600×900 · 60fps. [28초 미리보기](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Highlights.mp4) |
 | [소스와 악보 ZIP](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-source.zip) | Godot 프로젝트와 네이티브 코드, MIDI, 착수별 CSV, 생성 전후의 음원이 들어 있습니다. [SHA-256 체크섬](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/SHA256SUMS) |
 
 Linux 터미널에서는 내려받은 ZIP이 있는 폴더에서 실행합니다.
@@ -43,9 +52,9 @@ chmod +x HAKUR-ON.x86_64
 ./HAKUR-ON.x86_64
 ```
 
-**첫 판**은 `Enter`로 시작합니다. 흑은 주황색 고리에 `D`, 백은 민트색 고리에 `K`를 누르세요. **백 78수부터** 쳐 보고 싶다면 `P`를 누른 뒤 **05 신의 한 수**를 고르세요. 네 박을 세고 시작합니다.
+**키보드로 연주할 때**는 `Enter`로 시작합니다. 흑은 주황색 고리에 `D`, 백은 민트색 고리에 `K`를 누르세요. **백 78수부터** 쳐 보고 싶다면 `P`를 누른 뒤 **05 신의 한 수**를 고르세요. 네 박을 세고 시작합니다.
 
-> 화면이 크게 움직이고 밝기가 빠르게 변하는 구간이 있습니다. `S` → **화면 움직임** → **최소화**를 선택하면 판이 정면에 고정되고 진동과 입자 효과가 줄어듭니다.
+> 화면이 크게 움직이고 밝기가 빠르게 변하는 구간이 있습니다. **설정** → **화면 움직임** → **최소화**를 선택하면 판이 정면에 고정되고 진동과 입자 효과가 줄어듭니다.
 
 ## 네 가지 노트
 

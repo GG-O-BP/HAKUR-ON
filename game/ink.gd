@@ -77,6 +77,7 @@ func target(i:int,t:float,active:bool):
 	var alpha:=smoothstep(.0,.23,u)*(.97 if active else .40)
 	if alpha<=.01:return
 	var scale_factor:float=(1. if active else .72)*(1.+.38*smoothstep(1.6,4.8,game.table.scale_now))
+	if game.mobile:scale_factor*=1.24
 	if i==77 and active and not game.reduced:scale_factor*=1.42
 	var radius:=scale_factor*24.
 	var head:=p
@@ -117,7 +118,12 @@ func target(i:int,t:float,active:bool):
 	draw_circle(head,radius+3.,Color(BLACK,alpha),true,-1.,true)
 	draw_circle(head,radius,Color(c,alpha),true,-1.,true)
 	draw_circle(head,radius-4.,Color(BLACK if i%2==0 else LITE,alpha),true,-1.,true)
-	label("D" if i%2==0 else "K",head.x,head.y+9.*scale_factor,int(26*scale_factor),EN,Color(LITE if i%2==0 else BLACK,alpha),-1)
+	if game.mobile:
+		var dot:=head+Vector2(-.23,-.31)*radius
+		draw_circle(dot,radius*.27,Color(Color.WHITE,alpha*.17),true,-1.,true)
+		arc(head,radius*.68,Color(LITE if i%2==0 else BLACK,.28*alpha),1.8,3.57,1.)
+	else:
+		label("D" if i%2==0 else "K",head.x,head.y+9.*scale_factor,int(26*scale_factor),EN,Color(LITE if i%2==0 else BLACK,alpha),-1)
 	if n.kind=="hold":
 		for signum in [-1.,1.]:
 			var v:=Vector2(signum*radius,0)
@@ -129,7 +135,13 @@ func target(i:int,t:float,active:bool):
 		var title:String={"slide":"SLIDE","chord":"DUAL","hold":"HOLD"}[n.kind]
 		if n.kind=="slide" and active and pressed and not game.auto and game.pointers.has(20+i%2):
 			title="SPACE"
+		if game.mobile:title=ACTIONS[n.kind]
 		var anchor:=head+Vector2(0,(radius+23.)*(1. if head.y<134 else -1.))
+		if game.mobile:
+			var half_width:=46 if n.kind=="slide" else 28
+			draw_rect(Rect2(anchor-Vector2(half_width,14),Vector2(half_width*2,28)),Color(BLACK,alpha))
+			label(title,anchor.x,anchor.y+7,19,KR,Color(GOLD,alpha),-1)
+			return
 		draw_rect(Rect2(anchor-Vector2(31,13),Vector2(62,26)),Color(BLACK,alpha))
 		label(title,anchor.x,anchor.y+7,20,EN,Color(GOLD,alpha),-1)
 
@@ -273,7 +285,7 @@ func banner(t:float,count:int):
 func locator(t:float,count:int):
 	var fade:=smoothstep(1.42,2.1,game.table.scale_now)*(1.-smoothstep(125.7,126.,t))
 	if fade<.02 or t>126. or t<3.3:return
-	var center:=Vector2(1440,246)
+	var center:=Vector2(1440+game.margin*.51,249)
 	var pitch:=8.1
 	var r:=pitch*9.
 	var edge:=Vector2.ONE*r
@@ -288,7 +300,8 @@ func locator(t:float,count:int):
 	# Clip the four edges of the actual viewport against the board in world space.
 	var visible:=PackedVector2Array()
 	var eye:Camera3D=game.table.lens
-	for px in [Vector2(0,0),Vector2(1600,0),Vector2(1600,900),Vector2(0,900)]:
+	var bounds_px:=Vector2(game.canvas)
+	for px in [Vector2(0,0),Vector2(bounds_px.x,0),bounds_px,Vector2(0,bounds_px.y)]:
 		var ray:=eye.project_ray_normal(px)
 		var pos:=eye.global_position+ray*(eye.global_position.z/maxf(.012,-ray.z))
 		visible.append(center+Vector2(pos.x,-pos.y)*pitch)
@@ -316,8 +329,8 @@ func stillness(t:float):
 	var amt:=smoothstep(57.93,58.28,t)
 	var fade:=amt*(1.-smoothstep(59.72,60.,t))
 	for j in 2:
-		draw_rect(Rect2(0,(900.-47.*amt)*j,1600,47.*amt),Color(BLACK,amt))
-	var x:=158.-65.*(1.-amt)
+		draw_rect(Rect2(-game.margin,(900.-47.*amt)*j,1600.+2*game.margin,47.*amt),Color(BLACK,amt))
+	var x:float=158.-game.margin*.5-65.*(1.-amt)
 	glow(Vector2(x,414),301.,Color(BLACK,.86*amt),.86)
 	label("흑  77",x,322,34,SERIF,Color(GOLD,fade),-1)
 	label("숨",x,515,185,BRUSH,Color(LITE,fade),-1)
@@ -325,12 +338,12 @@ func stillness(t:float):
 	if not game.recent.is_empty() and game.recent[-1].index==76:
 		var grade:int=game.recent[-1].grade
 		label(MARKS[grade],x,619,35,NUM,Color(GRADES[grade],fade),-1,.56)
-	var right:=1432.
+	var right:float=1432.+game.margin*.5
 	glow(Vector2(right,442.),261.,Color(BLACK,.84*amt))
 	label("백",right,325,53,SERIF,Color(LITE,amt),-1)
 	label("78",right,517,197,NUM,Color(GOLD,amt),-1,.35)
 	rule(Vector2(right-87,558),Vector2(right+87,558),Color(GOLD,.84*amt),1.65)
-	label("L11   /   K",right,619,37,EN,Color(LITE,amt),-1)
+	label("L11" if game.mobile else "L11   /   K",right,619,37,EN,Color(LITE,amt),-1)
 	for j in 4:
 		var k:=1.-smoothstep(58.+j*.5,58.5+j*.5,t)
-		rhombus(Vector2(1384.+j*32.,679.),5.+3.*k,Color(GOLD,(.24+.76*k)*amt),1.44)
+		rhombus(Vector2(right-48.+j*32.,679.),5.+3.*k,Color(GOLD,(.24+.76*k)*amt),1.44)

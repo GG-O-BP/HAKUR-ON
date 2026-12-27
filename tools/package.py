@@ -30,9 +30,9 @@ D 흑돌    K 백돌    D + K 동시    Esc 일시정지    R 재시작    F11 �
 움직임에 민감하면 설정에서 화면 움직임을 최소화하세요.
 기록과 설정은 사용자 데이터 폴더에 저장됩니다.
 
-HAKUR:ON 1.1.0 • Mozilla Public License 2.0
+HAKUR:ON 1.2.0 • Mozilla Public License 2.0
 이 버전의 소스와 편집 가능한 악보는 다음 주소에서 받을 수 있습니다.
-https://github.com/GG-O-BP/HAKUR-ON/tree/v1.1.0
+https://github.com/GG-O-BP/HAKUR-ON/tree/v1.2.0
 자세한 이용 조건과 출처는 LICENSE 및 NOTICE.txt에 있습니다.
 
 원 기보 Go4Go.net / https://baduk.com.br/leesedol-alphago/
@@ -63,7 +63,8 @@ else:
 assert Path('LICENSE') in src and Path('project.godot') in src
 pack('HAKUR-ON-source.zip','HAKUR-ON',src,Path('.'))
 with (dist/'SHA256SUMS').open('w') as out:
-    for name in ('HAKUR-ON-Linux.zip','HAKUR-ON-arm64.apk','HAKUR-ON-source.zip','HAKUR-ON_Game4.mp4','HAKUR-ON-Highlights.mp4'):
+    for name in ('HAKUR-ON-Linux.zip','HAKUR-ON-arm64.apk','HAKUR-ON-source.zip','HAKUR-ON_Game4.mp4','HAKUR-ON-Highlights.mp4',
+                 'HAKUR-ON-Mobile.mp4','HAKUR-ON-Mobile-Highlights.mp4'):
         path=dist/name
         if path.is_file():
             with path.open('rb') as f:

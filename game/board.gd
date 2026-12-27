@@ -16,6 +16,8 @@ var altitude:=49.
 var speed:=0.
 var wind:=Vector2.ZERO
 var distance_now:=49.
+var screen_scale:=1.
+var screen_margin:=0.
 var lens:Camera3D
 var pivot:Node3D
 var face:ShaderMaterial
@@ -99,7 +101,7 @@ func project(p:Vector3)->Vector2:
 	# Clamp projections of retired, off-camera stones before drawing ink trails.
 	var v:Vector3=lens.global_transform.affine_inverse()*world
 	if v.z>-.12:return Vector2(-3000,-3000)
-	return lens.unproject_position(world).clamp(Vector2(-3200,-1900),Vector2(4800,2800))
+	return (lens.unproject_position(world)/screen_scale-Vector2(screen_margin,0.)).clamp(Vector2(-3200,-1900),Vector2(4800,2800))
 
 func point(i:int)->Vector2:
 	return project(location(i,.08))

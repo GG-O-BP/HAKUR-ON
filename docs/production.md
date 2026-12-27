@@ -70,7 +70,7 @@ tools/export.sh
 
 Android 빌드는 JDK 21, Android SDK Build Tools 35·36, NDK 27.3.13750724에서 확인했습니다. `ANDROID_HOME` 기본값은 `$HOME/Android/Sdk`입니다. 서명용 테스트 키는 로컬에서 생성하며 소스 배포본에 들어 있지 않습니다. 프로젝트를 다른 컴퓨터에서 새로 빌드하면 APK 서명 키가 달라질 수 있습니다.
 
-`tools/check.sh`는 v1.1.0의 기보와 음원에 대한 회귀 검사입니다. 원본 FLAC의 해시와 입력 악보를 확인합니다. `tests/camera.py`는 렌즈와 착점 사이의 정지한 돌을 검사합니다. `tests/play.gd`는 실제 게임 입력 경로에 합성 이벤트를 보냅니다. `tests/projection.gd`는 60fps로 노트의 화면 위치를 검사합니다. 전체 영상 녹화에는 Linux X11, OpenGL과 로컬 FFmpeg를 사용합니다.
+`tools/check.sh`는 기보와 음원, 카메라와 터치 판정을 확인하는 회귀 검사입니다. 원본 FLAC의 해시와 입력 악보를 확인합니다. `tests/camera.py`는 렌즈와 착점 사이의 정지한 돌을 검사합니다. `tests/play.gd`는 실제 게임 입력 경로에 합성 이벤트를 보냅니다. `tests/projection.gd`는 60fps로 노트의 화면 위치를 검사합니다. 전체 영상 녹화에는 Linux X11, OpenGL과 로컬 FFmpeg를 사용합니다.
 
 ```bash
 .tools/venv/bin/python tools/mix.py
@@ -79,4 +79,40 @@ tools/movie.sh
 tools/highlights.sh
 .tools/venv/bin/python tools/package.py
 tools/shots.sh review 3.8,12.7,40.2,60.83,62.4,122.17,127.2,result
+```
+
+<a id="mobile"></a>
+## 모바일 전곡 영상
+
+[전곡](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4)은 20:9 가로 화면에서 제4국 180수를 처음부터 끝까지 연주합니다. 2분 8초의 음악이 끝나면 3초 동안 결과가 나옵니다. [28초 미리보기](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile-Highlights.mp4)는 이 영상에서 일곱 구간을 골라 박자에 맞춰 이었습니다.
+
+Android에서는 창의 가로세로 비율에 맞춰 보이는 영역을 늘리고, 바둑판과 터치 좌표에 같은 배율을 적용합니다. 영상은 Linux의 Godot에서 이 화면을 2400×1080으로 렌더링했습니다. 실기기 성능, 터치 지연이나 음향 지연은 측정하지 않았습니다.
+
+[터치 시연 코드](../game/touch_replay.gd)가 매 프레임 카메라로 착점을 투영하고, 두 손가락에 서로 다른 번호를 부여합니다. 탭과 동시타에는 짧은 터치를, 홀드와 슬라이드에는 이동과 해제를 보냅니다. [일반 플레이와 같은 입력 처리](../game/main.gd)를 거쳐 [GDExtension](../native/rhythm_kernel.cpp)이 판정합니다. 시연 점수는 저장되지 않습니다. 영상에만 보이는 하얀 원이 손가락 위치입니다.
+
+| 전곡 시각 | 동작 |
+| --- | --- |
+| 00:13 | 흑 11수 N4와 백 12수 Q5에 두 접점이 동시에 생깁니다. |
+| 00:25.25–00:26 | 카메라가 좌변을 날 때 백 30수 E11로 끕니다. |
+| 00:39.25–00:40 | 흑 51수 O11의 금색 고리가 찰 때까지 누릅니다. |
+| 01:00 | 네 박의 비행이 끝나면서 백 78수 L11을 한 번 누릅니다. |
+| 02:02 | 백 176수 T10이 흑 여덟 점을 잡습니다. |
+
+Linux X11에서 위의 개발 도구를 준비한 뒤 아래 순서로 실행합니다. 화면에 표시되는 미리보기 창 크기와 무관하게 Godot의 원본 프레임을 FFmpeg에 전달합니다. 기존 데스크톱 녹화와 파일명이 다릅니다.
+
+```bash
+.tools/venv/bin/python tools/mix.py
+tools/check.sh
+PHONE=1 tools/movie.sh
+.tools/venv/bin/python tests/verify_movie.py dist/HAKUR-ON-Mobile.mp4
+PHONE=1 tools/highlights.sh
+tools/mobile_preview.sh
+```
+
+[입력 검사](../tests/phone.gd)는 180번의 누름과 해제, 동시타 21쌍, 2,925번의 이동을 재생해 위치를 `checks/phone-contacts.csv`에 기록합니다. [영상 검사](../tests/verify_movie.py)는 MP4의 7,860프레임을 디코딩하며 해당 3,105개 접점의 밝은 중심과 어두운 테두리를 확인합니다. 음악은 2초씩 나눠 원본과 비교합니다.
+
+창 크기를 바꾸어 터치 배치를 확인하려면 다음과 같이 실행합니다.
+
+```bash
+.tools/godot --resolution 1560x720 -- --touch-window
 ```

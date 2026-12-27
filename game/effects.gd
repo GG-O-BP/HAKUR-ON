@@ -19,7 +19,7 @@ func paper(t:float,act:int):
 		var d:=fposmod(n*.5763,1.)
 		var s:=sin(n)*.4+.6
 		var v:=t*(.45+d)*spd
-		var xx:=fposmod(n*690.4+(v*55. if not rain else -v*162.)+sin(n+v)*45.,1660.)-30.
+		var xx:float=fposmod(n*690.4+(v*55. if not rain else -v*162.)+sin(n+v)*45.,1660.+2.*game.margin)-30.-game.margin
 		var yy:=fposmod(n*93.22+v*(420. if rain else -95. if fire else 56.)+26.*cos(v*.77+n),970.)-35.
 		var p:=Vector2(xx,yy)
 		var a:float=(.41+.38*cos(n+v))*smoothstep(255.,518.,absf(xx-800.))
@@ -191,7 +191,7 @@ func prelude(t:float):
 			arc(p,25.+a*(11.+j*9.),Color(GOLD,.8-a*.13),1.85,t+j*2.1,1.9)
 	if t<3.45:
 		var amount:=smoothstep(.0,.58,t)*(1.-smoothstep(2.31,3.44,t))
-		draw_rect(Rect2(0,0,1600,900),Color(BLACK,.43*amount))
+		draw_rect(Rect2(-game.margin,0,1600+2*game.margin,900),Color(BLACK,.43*amount))
 		brush(Vector2(497,451),565,157,Color(BLACK,.72*amount))
 		label("이세돌   ×   알파고",800,365,31,SERIF,Color(GOLD,amount),-1)
 		label("신의 한 수",800,505,144,BRUSH,Color(LITE,amount),-1)
@@ -204,15 +204,15 @@ func wedge(a:float):
 	# A two-second camera break between W78 and B79.
 	for j in 2:
 		var bar:=47.*(1.-smoothstep(1.47,1.85,a))
-		draw_rect(Rect2(0,(900.-bar)*j,1600,bar),Color(BLACK,k))
-	var x:=158.-65.*(1.-k)
+		draw_rect(Rect2(-game.margin,(900.-bar)*j,1600+2*game.margin,bar),Color(BLACK,k))
+	var x:float=158.-game.margin*.5-65.*(1.-k)
 	glow(Vector2(x,408.),331.,Color(BLACK,.84*k),.83)
 	for i in 4:
 		var strength:=smoothstep(i*.086,i*.086+.21,a)*(1.-smoothstep(1.56,1.85,a))
 		var y:=256.+i*125.+(40. if i>1 else 0.)+23.*(1.-strength)
 		label(["신","의","한","수"][i],x,y,150,BRUSH,Color(LITE,strength),-1,.22)
 	if a>.3 and a<1.68:seal(Vector2(x+63,610),"妙",55)
-	var right:=1432.
+	var right:float=1432.+game.margin*.5
 	var reveal:=1.-smoothstep(1.47,1.85,a)
 	glow(Vector2(right,442.),240.,Color(BLACK,.78*reveal))
 	label("백",right,324,61,SERIF,Color(LITE,reveal),-1)
@@ -241,7 +241,7 @@ func sound_lines(t:float):
 		var band:float=game.band(i)
 		var width:=2.+band
 		for mirror in [-1.,1.]:
-			var p:=Vector2(800.+mirror*(530.+i*9.),559.)
+			var p:=Vector2(800.+mirror*(530.+game.margin*.51+i*9.),559.)
 			var h:float=1.+band*24.
 			rule(p,p-Vector2(0,h),Color(GOLD,.23+.72*band),width)
 			rule(p,p+Vector2(0,h*.44),Color(shade,.14+.44*band),width)
