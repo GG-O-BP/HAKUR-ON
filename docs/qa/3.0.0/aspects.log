@@ -1,0 +1,15 @@
+Game 1 (1280, 720) reduced false 30 Hz [186, 0, 0, 0] min_px 130.78 errors 0
+Game 1 (2340, 1080) reduced true 30 Hz [186, 0, 0, 0] min_px 139.05 errors 0
+Game 1 (2520, 1080) reduced false 30 Hz [186, 0, 0, 0] min_px 196.17 errors 0
+Game 2 (1280, 720) reduced false 30 Hz [211, 0, 0, 0] min_px 102.16 errors 0
+Game 2 (2340, 1080) reduced true 30 Hz [211, 0, 0, 0] min_px 139.05 errors 0
+Game 2 (2520, 1080) reduced false 30 Hz [211, 0, 0, 0] min_px 153.24 errors 0
+Game 3 (1280, 720) reduced false 30 Hz [176, 0, 0, 0] min_px 101.29 errors 0
+Game 3 (2340, 1080) reduced true 30 Hz [176, 0, 0, 0] min_px 139.05 errors 0
+Game 3 (2520, 1080) reduced false 30 Hz [176, 0, 0, 0] min_px 151.94 errors 0
+Game 4 (1280, 720) reduced false 30 Hz [180, 0, 0, 0] min_px 102.14 errors 0
+Game 4 (2340, 1080) reduced true 30 Hz [180, 0, 0, 0] min_px 139.05 errors 0
+Game 4 (2520, 1080) reduced false 30 Hz [180, 0, 0, 0] min_px 153.21 errors 0
+Game 5 (1280, 720) reduced false 30 Hz [280, 0, 0, 0] min_px 100.02 errors 0
+Game 5 (2340, 1080) reduced true 30 Hz [280, 0, 0, 0] min_px 139.05 errors 0
+Game 5 (2520, 1080) reduced false 30 Hz [280, 0, 0, 0] min_px 150.04 errors 0

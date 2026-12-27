@@ -1,0 +1,5 @@
+Game 1 move 102 R10 | peak -2.80 dBFS | attack RMS -12.0 dBFS | rise 23.4 dB | mono change -0.3 dB | mono midband -14.5 dBFS
+Game 2 move 37 P10 | peak -0.94 dBFS | attack RMS -11.7 dBFS | rise 43.8 dB | mono change -0.8 dB | mono midband -16.6 dBFS
+Game 3 move 151 D3 | peak -1.80 dBFS | attack RMS -11.2 dBFS | rise 30.4 dB | mono change -0.7 dB | mono midband -14.0 dBFS
+Game 4 move 78 L11 | peak -0.98 dBFS | attack RMS -11.2 dBFS | rise 24.9 dB | mono change -0.9 dB | mono midband -15.9 dBFS
+Game 5 move 180 F2 | peak -0.97 dBFS | attack RMS -11.9 dBFS | rise 14.2 dB | mono change -0.6 dB | mono midband -17.2 dBFS

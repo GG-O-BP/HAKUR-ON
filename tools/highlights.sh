@@ -42,3 +42,4 @@ with av.open(sys.argv[1]) as clip:
     assert abs(float(sound.duration*sound.time_base)-seconds)<.03
     print(f'Highlights verified at {stream.codec_context.width}x720, 60fps, {seconds} seconds')
 PY
+.tools/venv/bin/python tests/cuts.py "$out" "${cuts[@]}"

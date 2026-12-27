@@ -1,0 +1,53 @@
+Planned zoom 6.35x, above 2x 66.97s, above 3x 25.73s
+Clearance 0.53 grid spacings, tested 14923 sight lines, blocked moves []
+Kernel checks passed: 1467
+Sampled 138419 endpoints. Outside: {  } margins: {  }
+Input events 2813 failures 0
+Flick count 120 checks 31690 failures 0
+Selected 1 청람의 밤 with 9 practice points
+Selected 2 다섯 번째 선 with 9 practice points
+Selected 3 패의 회랑 with 9 practice points
+Selected 4 신의 한 수 with 9 practice points
+Selected 5 최후의 화산 with 9 practice points
+Selected 1 청람의 밤 with 9 practice points
+Game 1 projected swipes 200 failures 0
+Game 2 projected swipes 350 failures 0
+Game 3 projected swipes 140 failures 0
+Game 4 projected swipes 230 failures 0
+Game 5 projected swipes 280 failures 0
+Game 1 curves 19 path trials 226 closest edge 129.586303710938 failures 0
+Game 2 curves 8 path trials 108 closest edge 152.999984741211 failures 0
+Game 3 curves 22 path trials 284 closest edge 115.875 failures 0
+Game 4 curves 20 path trials 264 closest edge 133.279556274414 failures 0
+Game 5 curves 16 path trials 176 closest edge 125.017684936523 failures 0
+TOUCH REPLAY down=186 up=186 drag=2173 pairs=27 min_edge_px=196.173278808594
+FLICKS 20
+Trace 2359 airborne 281 nearest edge 163.96321105957 errors 0
+Touch grades [186, 0, 0, 0] score 1000000
+TOUCH REPLAY down=211 up=211 drag=1590 pairs=27 min_edge_px=152.735458374023
+FLICKS 35
+Trace 1801 airborne 642 nearest edge 113.81990814209 errors 0
+Touch grades [211, 0, 0, 0] score 1000000
+TOUCH REPLAY down=176 up=176 drag=2712 pairs=19 min_edge_px=151.922897338867
+FLICKS 14
+Trace 2888 airborne 294 nearest edge 172.31884765625 errors 0
+Touch grades [176, 0, 0, 0] score 1000000
+TOUCH REPLAY down=180 up=180 drag=2508 pairs=21 min_edge_px=149.998626708984
+FLICKS 23
+Trace 2688 airborne 419 nearest edge 181.573059082031 errors 0
+Touch grades [180, 0, 0, 0] score 1000000
+TOUCH REPLAY down=280 up=280 drag=1847 pairs=36 min_edge_px=149.879241943359
+FLICKS 28
+Trace 2127 airborne 531 nearest edge 149.082534790039 errors 0
+Touch grades [280, 0, 0, 0] score 1000000
+Game 1: 223 special MIDI attacks, slide paths {'line': 9, 'weave': 4, 'dodge': 4, 'bridge': 4, 'glissando': 1, 'cut': 6}
+Game 1: 186 moves, 7 captures, 27 chords, 20 flicks, 102 R10 OK
+Game 2: 339 special MIDI attacks, slide paths {'arc': 2, 'cut': 3, 'dodge': 2, 'line': 7, 'bridge': 1}
+Game 2: 211 moves, 8 captures, 27 chords, 35 flicks, 37 P10 OK
+Game 3: 212 special MIDI attacks, slide paths {'line': 16, 'weave': 3, 'dodge': 5, 'bridge': 7, 'cut': 6, 'coil': 1}
+Game 3: 176 moves, 10 captures, 19 chords, 14 flicks, 151 D3 OK
+Game 4: 229 special MIDI attacks, slide paths {'line': 16, 'dodge': 7, 'weave': 5, 'cut': 5, 'bridge': 2, 'hook': 1}
+Game 4: 180 moves, 13 captures, 21 chords, 23 flicks, 78 L11 OK
+Game 5: 300 special MIDI attacks, slide paths {'line': 4, 'dodge': 2, 'bridge': 4, 'weave': 2, 'cut': 5, 'hook': 3}
+Game 5: 280 moves, 32 captures, 36 chords, 28 flicks, 180 F2 OK
+No shared eight-move interval and onset-gap sequence in ten pairwise comparisons.

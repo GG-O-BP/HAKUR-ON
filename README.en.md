@@ -2,25 +2,29 @@
 
 **Five games of Go. Five scores. Play all 1,033 moves on a touchscreen.**
 
-[Android APK][apk] · [30-second preview][cut] · [Release and source][release] · [한국어](README.md)
+[Android APK][apk] · [70-second preview][cut] · [Release and source][release] · [한국어](README.md)
 
-[![Select one of the five games on a phone](docs/shots/select.jpg)][cut]
+[![Cranes rise over the board as White 78 lands](docs/shots/touch.jpg)][cut]
 
-On the first night, brass voices stack up as White invades on the right. A day later the bass drops away and five synth notes mark Black 37. In the final game, five guitar attacks answer the five stones captured by White 180.
+**Game 4, 59 seconds in.** Hold the crane seal as the strings and choir rise. A breath of silence, then the brass enters as White 78 cuts between two black stones. Cranes scatter over the red board. Flick Black 79 into the gap.
 
 Every note belongs to an intersection in the Lee Sedol–AlphaGo match. Even when the camera dives between stones, the target stays on that point. Two consecutive moves can share a beat. Hit both with separate fingers and the engine will resolve them in record order. A missed beat affects the score, while the board follows the historical game.
 
 ## Choose a game
 
-Click a title for a full mobile replay with visible touches. Times indicate the featured move.
+**Full replays**　[Game 1][v1] · [Game 2][v2] · [Game 3][v3] · [Game 4][v4] · [Game 5][v5]
+
+[![Select one of the five games on a phone](docs/shots/select.jpg)][release]
+
+Click a title for a full mobile replay with visible touches. Times indicate the featured move. Each “Parts” link opens a separate MIDI arrangement for that scene.
 
 | Game | Full video | Pulse | Moves | Listen for | Score |
 |---|---|---|---:|---|---|
-| 1 | [Blue Night][v1] · brass swing | 4/4 · 90 BPM | 186 | White 102, R10 · 1:09.33 | [CSV](score/g1/moves.csv) · [MIDI](score/g1/moves.mid) |
-| 2 | [The Fifth Line][v2] · acid trance | 4/4 · 150 BPM | 211 | Black 37, P10 · 0:24 | [CSV](score/g2/moves.csv) · [MIDI](score/g2/moves.mid) |
-| 3 | [Corridor of Ko][v3] · chamber waltz | 3/4 · 100 BPM | 176 | Black 151, D3 · 1:48 | [CSV](score/g3/moves.csv) · [MIDI](score/g3/moves.mid) |
-| 4 | [The Divine Move][v4] · gayageum and breaks | 4/4 · 120 BPM | 180 | White 78, L11 · 1:00 | [CSV](score/moves.csv) · [MIDI](score/moves.mid) |
-| 5 | [The Last Volcano][v5] · progressive metal | 4/4 · 180 BPM | 280 | White 180, F2 · 1:32 | [CSV](score/g5/moves.csv) · [MIDI](score/g5/moves.mid) |
+| 1 | [Blue Night][v1] · brass swing | 4/4 · 90 BPM | 186 | White 102, R10 · 1:09.33 | [CSV](score/g1/moves.csv) · [MIDI](score/g1/moves.mid) · [Parts](score/g1/spotlight.mid) |
+| 2 | [The Fifth Line][v2] · acid trance | 4/4 · 150 BPM | 211 | Black 37, P10 · 0:24 | [CSV](score/g2/moves.csv) · [MIDI](score/g2/moves.mid) · [Parts](score/g2/spotlight.mid) |
+| 3 | [Corridor of Ko][v3] · chamber waltz | 3/4 · 100 BPM | 176 | Black 151, D3 · 1:48 | [CSV](score/g3/moves.csv) · [MIDI](score/g3/moves.mid) · [Parts](score/g3/spotlight.mid) |
+| 4 | [The Divine Move][v4] · gayageum and breaks | 4/4 · 120 BPM | 180 | White 78, L11 · 1:00 | [CSV](score/moves.csv) · [MIDI](score/moves.mid) · [Parts](score/spotlight.mid) |
+| 5 | [The Last Volcano][v5] · progressive metal | 4/4 · 180 BPM | 280 | White 180, F2 · 1:32 | [CSV](score/g5/moves.csv) · [MIDI](score/g5/moves.mid) · [Parts](score/g5/spotlight.mid) |
 
 | [Game 1 · Invasion][v1] | [Game 2 · Shoulder hit][v2] |
 |---|---|
@@ -33,8 +37,14 @@ Click a title for a full mobile replay with visible touches. Times indicate the 
 
 [![Game 4 touch replay](docs/shots/touch.gif)][v4]
 
-[Watch the 28-second cut][short4]
+[Watch the 36-second cut][short4]
 </details>
+
+## Follow the seals
+
+Sweep across the keys at White 102 in Game 1. Launch Black 37 into five opening orbits in Game 2. Trace the spiral of a ko fight at Black 151 in Game 3. Hold White 180 in Game 5 and listen for the five tom strokes that answer the loss of five black stones.
+
+Each game changes its instrumentation and scenery across nine chapters. The impact ripples through the stones and their shadows. Even when a stone comes to rest slightly off center, the next target stays on its recorded intersection.
 
 ## Playing on Android
 
@@ -45,8 +55,14 @@ Pick a numbered game, then 연주 시작 (play), 자동 연주 (watch), 조작�
 - **Tap** the intersection when the ring closes. Orange marks Black and mint marks White.
 - **Pair** two fingers on points joined by a gold line. Either finger can land first.
 - **Hold** until the gold edge fills.
-- **Slide** along the arrow to the star. You can follow the path you first saw or track the moving star.
-- **Flick** from the launch ring along the gold arrow and release within 180 ms. The stone skims the board, takes off, and strikes the recorded point on the beat. There are 96 flicks across Games 1, 2, 3 and 5. Game 4 keeps its original chart.
+- **Slide** along the path to its intersection. Of 137 slides, 85 curve. Trace the shape you saw at first contact or follow its movement. Skipping a bend will cost you the note.
+- **Flick** from the launch ring along the gold arrow and release within 180 ms. The stone skims the board, takes off, and strikes the recorded point on the beat. There are 120 flicks across all five games, including 23 in Game 4.
+
+<details>
+<summary>Watch Game 1’s glissando and Game 3’s ko spiral at full speed</summary>
+
+[![Follow White 102 and Black 151](docs/shots/slide.gif)][cut]
+</details>
 
 <details>
 <summary>Watch the first flick in Game 1 at half speed</summary>
@@ -58,9 +74,9 @@ The direction locks when you touch down. Normal angle thresholds for PERFECT, GR
 
 ## Production and credits
 
-[LoGos-7B](https://huggingface.co/YichuanMa/LoGos-7B) evaluated the actual next move from each position. Those scores and the locations inform the two MIDI voices. [YuE2](https://github.com/multimodal-art-projection/YuE) rendered each original composition. Additional instrumental lines, impacts and motion cues follow the playable chart. A C++ GDExtension runs the board and timing logic in Godot 4.6.1.
+[LoGos-7B](https://huggingface.co/YichuanMa/LoGos-7B) evaluated the actual next move from each position. Those scores and the locations inform the two MIDI voices. [YuE2](https://github.com/multimodal-art-projection/YuE) rendered each original composition. New MIDI arrangements for the five featured moves layer over those takes. Instrumental lines, impacts and motion cues follow the playable chart. A C++ GDExtension runs the board and timing logic in Godot 4.6.1.
 
-[Build and score editing guide](docs/production.md) · [Verification notes](docs/cycle.md) · [Judgment code](native/rhythm_kernel.cpp) · [Checksums][sums]
+[Build and score editing guide](docs/production.md) · [Scene design and verification](docs/encore.md) · [Judgment code](native/rhythm_kernel.cpp) · [Checksums][sums]
 
 The full replays were rendered in-engine at 2400×1080, 20:9, 60 fps. Scripted touches pass through the game input handlers. Performance and input latency on physical phones remain unmeasured.
 
