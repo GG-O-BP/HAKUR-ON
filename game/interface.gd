@@ -193,7 +193,7 @@ func help():
 		["탭","고리가 돌에 닿으면 그 교차점을 터치하세요."],
 		["동시","금색 선으로 이어진 두 점을 동시에 누르세요."],
 		["홀드","금빛 테두리가 다 찰 때까지 누르고 계세요."],
-		["슬라이드","화살표를 따라 별까지 길게 끌어 주세요."],
+		["슬라이드","굽은 길도 선을 따라 별까지 그어 주세요."],
 		["플릭","화살표 방향으로 짧고 빠르게 튕겨 돌을 날리세요."]]
 	for i in 5:
 		var y:=333+i*63
@@ -202,7 +202,7 @@ func help():
 		label(lines[i][1],603,y,23,KR,LITE)
 	rule(Vector2(400,622),Vector2(1199,622),Color(GOLD,.33))
 	label("플릭   180 ms 이내  ·  일반 ±22°  ·  정밀 ±14.7°",400,673,24,KR,GOLD)
-	label("주황은 흑돌, 민트는 백돌입니다.",400,729,22,KR,PALE)
+	label("특수 문양은 위에 적힌 동작으로 연주하세요.",400,729,20,KR,PALE)
 	button("play",Rect2(959,686,239,70),"연주 시작","",true,24)
 
 func gesture_icon(i:int,p:Vector2):
@@ -214,9 +214,11 @@ func gesture_icon(i:int,p:Vector2):
 		for off in [-1.,1.]:rule(p+Vector2(-5,off*13),p+Vector2(20,0),GOLD,4.)
 		p.x+=-26.+63.*minf(1.,phase*3.)
 	if i==3:
-		rule(p-Vector2(28,0),p+Vector2(28,0),GOLD,3.)
-		for dy in [-8.,8.]:rule(p+Vector2(19,dy),p+Vector2(28,0),GOLD,3.)
-		p.x+=-28.+56.*phase
+		var trail:=PackedVector2Array()
+		for j in 21:trail.append(p+Vector2(j*3.5-35.,sin(j*PI*.10)*-17.))
+		draw_polyline(trail,GOLD,3.,true)
+		star(trail[-1],10.,GOLD)
+		p=trail[roundi(phase*20.)]
 	if i==1:
 		draw_circle(p-Vector2(19,0),13.,BLACK,true,-1.,true)
 		arc(p-Vector2(19,0),15.,RED,3.)

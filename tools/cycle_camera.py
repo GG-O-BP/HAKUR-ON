@@ -49,7 +49,7 @@ def solve(k):
     for i,m in enumerate(chart):
         p=np.array([m['x']-9,9-m['y'],.08])
         targets=[p]
-        if m['kind']=='slide':
+        if m['kind']=='slide' and m['n']!=meta['hero']:
             d=np.array([1. if p[0]<0 else -1.,.72 if p[1]<0 else -.72,0.])
             if i%3==0:d[0]*=.2
             if i%3==1:d[1]=0

@@ -5,10 +5,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 width=1600
 out=dist/HAKUR-ON-Five-Mobile.mp4
-cuts=(1:6:6 2:21:6 3:105:6 4:57:6 5:90:6)
+cuts=(1:63:14 2:18:14 3:102:14 4:54:14 5:86:14)
 if [[ ${1:-} == 4 ]];then
     out=dist/HAKUR-ON-Mobile-Highlights.mp4
-    cuts=(4:12:2 4:23:4 4:38:4 4:57:6 4:70:2 4:100:3 4:121:7)
+    cuts=(4:12:2 4:23:4 4:38:4 4:54:14 4:70:2 4:100:3 4:121:7)
 fi
 seconds=0
 parts=()
@@ -22,13 +22,13 @@ for cut in "${cuts[@]}"; do
     seconds=$((seconds+duration))
     parts+=(-threads 2 -ss "$start" -t "$duration" -i "$input")
     filters+="[$i:v]trim=end_frame=$((duration*60)),setpts=PTS-STARTPTS[v$i];"
-    filters+="[$i:a]atrim=end_sample=$((duration*48000)),asetpts=PTS-STARTPTS,afade=t=in:ss=0:ns=576,afade=t=out:ss=$((duration*48000-960)):ns=960[a$i];"
+    filters+="[$i:a]atrim=end_sample=$((duration*48000)),asetpts=PTS-STARTPTS,afade=t=in:ss=0:ns=2880,afade=t=out:ss=$((duration*48000-4800)):ns=4800[a$i];"
     join+="[v$i][a$i]"
     i=$((i+1))
 done
 .tools/ffmpeg -nostdin -y -loglevel error "${parts[@]}" \
   -filter_complex_threads 3 -filter_complex "$filters${join}concat=n=$i:v=1:a=1[v][sound];[v]scale=${width}:720:flags=lanczos[picture]" \
-  -map '[picture]' -map '[sound]' -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -threads 6 \
+  -map '[picture]' -map '[sound]' -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -threads 6 \
   -c:a aac -b:a 224k -movflags +faststart -metadata title='HAKUR:ON • 판 위의 비행' "$out"
 .tools/venv/bin/python - "$out" "$width" "$seconds" <<'PY'
 import av,sys

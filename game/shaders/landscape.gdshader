@@ -2,6 +2,11 @@
 shader_type canvas_item;
 render_mode unshaded;
 uniform sampler2D other : source_color,filter_linear_mipmap;
+uniform vec2 tile;
+uniform vec2 atlas;
+uniform float act;
+uniform float theme;
+uniform float gain;
 uniform float crop_y = 1.;
 uniform float crossfade;
 uniform float song;
@@ -33,20 +38,31 @@ void fragment(){
  float cut=sin(uv.y*48.+uv.x*4.)*.03+sin(uv.y*9.-uv.x*13.)*.092+sin(uv.y*156.+uv.x*20.)*.009;
  float front=1.-smoothstep(crossfade*1.62-.46,crossfade*1.62-.12,uv.x+cut);
  float s=split*.012*(.8+rand(vec2(0.,floor(uv.y*65.))));
- vec3 a=texture(TEXTURE,uv).rgb;
- vec3 b=texture(other,uv).rgb;
- vec3 c=mix(a,b,front);
+ // Quadrants are separate hand-selected scenes with a gutter inside the cell.
+ vec2 coord=clamp(uv,vec2(.02),vec2(.98));
+ vec2 atlas_uv=(tile+coord)*.5;
+ vec2 old_uv=mix(coord,atlas_uv,atlas.x);
+ vec2 new_uv=mix(coord,atlas_uv,atlas.y);
+ float reveal=4.*crossfade*(1.-crossfade)*gain;
+ float spokes=sin(atan(xy.y,xy.x)*8.+song*1.4)*.052;
+ if(theme==2. || theme==5.)front=1.-smoothstep(crossfade-.11,crossfade+.11,r*1.14+spokes+.09);
+ if(theme==3.)front=1.-smoothstep(crossfade-.16,crossfade+.16,abs(uv.y-.5)*1.28+cut*.4+.16);
+ if(crossfade>=.999)front=1.;
+ if(crossfade<=.001)front=0.;
+ vec3 c=mix(texture(TEXTURE,old_uv).rgb,texture(other,new_uv).rgb,front);
  if(split>.01){
-   c.r=mix(texture(TEXTURE,uv+vec2(s,0.)).r,texture(other,uv+vec2(s,0.)).r,front);
-   c.b=mix(texture(TEXTURE,uv-vec2(s,0.)).b,texture(other,uv-vec2(s,0.)).b,front);
+   c.r=mix(texture(TEXTURE,old_uv+vec2(s*.38,0.)).r,texture(other,new_uv+vec2(s*.38,0.)).r,front);
+   c.b=mix(texture(TEXTURE,old_uv-vec2(s*.38,0.)).b,texture(other,new_uv-vec2(s*.38,0.)).b,front);
  }
+ c*=1.+.37*gain;
+ c+=reveal*vec3(.94,.53,.18)*max(0.,1.-abs(front-.5)*2.);
  vec3 night=vec3(.011,.049,.061);
  float v=smoothstep(.24,.74,r);
  float grad=smoothstep(.18,.54,abs(xy.x));
  float shade=clamp(.1+.18*v+.08*grad+serenity*.31+eclipse*.55+ink*.32,0.,1.);
  shade+=.48*smoothstep(.72,1.,UV.y)+.52*smoothstep(.24,-.02,UV.y);
  shade+=cover*(1.-smoothstep(.08,.62,UV.x))*.68;
- shade+=.37*grad*(1.-cover)*(.6+.4*cos(xy.y*11.));
+ shade+=.09*grad*(1.-cover)*(.6+.4*cos(xy.y*11.));
  vec3 luma=vec3(dot(c,vec3(.28,.55,.17)));
  c=mix(c,luma*vec3(.55,.80,.91),shift);
  c=mix(c,night,clamp(shade,0.,.94));

@@ -32,8 +32,8 @@ func sample():
 			var n=chart[i]
 			if t>n.time+.16 or t<n.start-.8:continue
 			var p:Vector2=table.point(i)
-			var tail:Vector2=table.tail(i) if n.kind=="slide" else p
-			for q in [p,tail]:
+			var points:=table.route(i) if n.kind=="slide" else PackedVector2Array([p,table.launch_pad(i) if n.kind=="flick" else p])
+			for q in points:
 				var risk:=not Rect2(305,66,990,712).has_point(q)
 				if risk:near[i+1]=q.round()
 				if not Rect2(75,42,1450,747).has_point(q):unsafe[i+1]=q.round()

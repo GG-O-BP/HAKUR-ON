@@ -28,6 +28,8 @@ func _initialize():
 			check(judge.press(i+1,8,n.start),"Second of chord first")
 			check(judge.advance(n.time).is_empty(),"Wait for first input")
 		check(judge.press(i,2,n.start),"Down %d"%i)
+		if n.kind=="flick":
+			check(judge.flick(2,78.,0.,n.start+.10)==0,"Aim %d"%i)
 		if n.kind=="slide":
 			judge.drag(2,.55,.07,n.time-.19)
 			judge.drag(2,.94,.05,n.time)

@@ -49,15 +49,15 @@
   "captures": 0,
   "act": 1,
   "beat": 12.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 1,
   "midi": 65,
   "length": 1.5,
   "velocity": 108,
   "weight": 0.9385,
   "cue": "",
   "time": 6.0,
-  "start": 6.0
+  "start": 5.5
  },
  {
   "n": 4,
@@ -97,7 +97,9 @@
   "weight": 0.7709,
   "cue": "",
   "time": 8.0,
-  "start": 7.25
+  "start": 7.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 6,
@@ -137,7 +139,9 @@
   "weight": 0.2067,
   "cue": "",
   "time": 9.5,
-  "start": 8.75
+  "start": 8.75,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 8,
@@ -149,15 +153,15 @@
   "captures": 0,
   "act": 1,
   "beat": 20.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 64,
   "length": 1.5,
   "velocity": 83,
   "weight": 0.0894,
   "cue": "",
   "time": 10.0,
-  "start": 10.0
+  "start": 9.666666666666666
  },
  {
   "n": 9,
@@ -177,7 +181,9 @@
   "weight": 0.9609,
   "cue": "",
   "time": 11.0,
-  "start": 10.25
+  "start": 10.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 10,
@@ -249,15 +255,15 @@
   "captures": 0,
   "act": 1,
   "beat": 28.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 1,
   "midi": 72,
   "length": 1.0,
   "velocity": 86,
   "weight": 0.1732,
   "cue": "",
   "time": 14.0,
-  "start": 13.25
+  "start": 13.5
  },
  {
   "n": 14,
@@ -317,7 +323,9 @@
   "weight": 0.6704,
   "cue": "",
   "time": 16.0,
-  "start": 15.5
+  "start": 15.5,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 17,
@@ -357,7 +365,9 @@
   "weight": 0.9274,
   "cue": "",
   "time": 18.0,
-  "start": 17.25
+  "start": 17.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 19,
@@ -417,7 +427,9 @@
   "weight": 0.6089,
   "cue": "",
   "time": 20.0,
-  "start": 19.25
+  "start": 19.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 22,
@@ -469,15 +481,15 @@
   "captures": 0,
   "act": 2,
   "beat": 44.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 64,
   "length": 1.0,
   "velocity": 90,
   "weight": 0.3352,
   "cue": "",
   "time": 22.0,
-  "start": 22.0
+  "start": 21.666666666666668
  },
  {
   "n": 25,
@@ -557,7 +569,9 @@
   "weight": 0.1844,
   "cue": "",
   "time": 24.0,
-  "start": 23.25
+  "start": 23.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 29,
@@ -569,15 +583,15 @@
   "captures": 0,
   "act": 2,
   "beat": 50.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 1,
   "midi": 70,
   "length": 1.5,
   "velocity": 82,
   "weight": 0.3855,
   "cue": "",
   "time": 25.0,
-  "start": 24.25
+  "start": 24.5
  },
  {
   "n": 30,
@@ -597,7 +611,9 @@
   "weight": 0.2458,
   "cue": "",
   "time": 26.0,
-  "start": 25.25
+  "start": 25.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 31,
@@ -749,15 +765,15 @@
   "captures": 0,
   "act": 2,
   "beat": 62.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 76,
   "length": 1.5,
   "velocity": 87,
   "weight": 0.5754,
   "cue": "",
   "time": 31.0,
-  "start": 30.25
+  "start": 30.666666666666668
  },
  {
   "n": 39,
@@ -777,7 +793,9 @@
   "weight": 0.3631,
   "cue": "",
   "time": 32.0,
-  "start": 31.25
+  "start": 31.25,
+  "route": "dodge",
+  "bend": -1
  },
  {
   "n": 40,
@@ -817,7 +835,9 @@
   "weight": 0.5363,
   "cue": "",
   "time": 33.5,
-  "start": 33.0
+  "start": 33.0,
+  "route": "dodge",
+  "bend": -1
  },
  {
   "n": 42,
@@ -909,15 +929,15 @@
   "captures": 0,
   "act": 3,
   "beat": 72.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 72,
   "length": 1.0,
   "velocity": 107,
   "weight": 0.9218,
   "cue": "",
   "time": 36.0,
-  "start": 36.0
+  "start": 35.666666666666664
  },
  {
   "n": 47,
@@ -957,7 +977,9 @@
   "weight": 0.2737,
   "cue": "",
   "time": 37.5,
-  "start": 36.75
+  "start": 36.75,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 49,
@@ -997,7 +1019,9 @@
   "weight": 0.4302,
   "cue": "",
   "time": 39.0,
-  "start": 38.25
+  "start": 38.25,
+  "route": "dodge",
+  "bend": 1
  },
  {
   "n": 51,
@@ -1077,7 +1101,9 @@
   "weight": 0.5084,
   "cue": "",
   "time": 42.0,
-  "start": 41.25
+  "start": 41.25,
+  "route": "weave",
+  "bend": -1
  },
  {
   "n": 55,
@@ -1089,15 +1115,15 @@
   "captures": 0,
   "act": 3,
   "beat": 86.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 1,
   "midi": 57,
   "length": 1.5,
   "velocity": 87,
   "weight": 0.581,
   "cue": "",
   "time": 43.0,
-  "start": 42.25
+  "start": 42.5
  },
  {
   "n": 56,
@@ -1117,7 +1143,9 @@
   "weight": 0.6425,
   "cue": "",
   "time": 44.0,
-  "start": 43.25
+  "start": 43.25,
+  "route": "cut",
+  "bend": -1
  },
  {
   "n": 57,
@@ -1217,7 +1245,9 @@
   "weight": 0.1508,
   "cue": "",
   "time": 47.0,
-  "start": 46.25
+  "start": 46.25,
+  "route": "bridge",
+  "bend": 1
  },
  {
   "n": 62,
@@ -1229,15 +1259,15 @@
   "captures": 0,
   "act": 3,
   "beat": 96.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 74,
   "length": 1.5,
   "velocity": 107,
   "weight": 0.905,
   "cue": "",
   "time": 48.0,
-  "start": 47.25
+  "start": 47.666666666666664
  },
  {
   "n": 63,
@@ -1429,15 +1459,15 @@
   "captures": 0,
   "act": 4,
   "beat": 106.5,
-  "kind": "hold",
-  "lead": 1.0,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 58,
   "length": 1.5,
   "velocity": 91,
   "weight": 0.6983,
   "cue": "",
   "time": 53.25,
-  "start": 52.75
+  "start": 52.916666666666664
  },
  {
   "n": 73,
@@ -1457,7 +1487,9 @@
   "weight": 0.7039,
   "cue": "",
   "time": 54.0,
-  "start": 53.5
+  "start": 53.5,
+  "route": "weave",
+  "bend": -1
  },
  {
   "n": 74,
@@ -1497,7 +1529,9 @@
   "weight": 0.162,
   "cue": "",
   "time": 56.0,
-  "start": 55.25
+  "start": 55.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 76,
@@ -1549,15 +1583,15 @@
   "captures": 0,
   "act": 5,
   "beat": 120.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "hold",
+  "lead": 2.0,
   "midi": 86,
   "length": 3.0,
   "velocity": 123,
   "weight": 0.9944,
   "cue": "신의 한 수",
   "time": 60.0,
-  "start": 60.0
+  "start": 59.0
  },
  {
   "n": 79,
@@ -1569,15 +1603,15 @@
   "captures": 0,
   "act": 5,
   "beat": 124.5,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 1,
   "midi": 63,
   "length": 1.0,
   "velocity": 102,
   "weight": 0.6034,
   "cue": "균열",
   "time": 62.25,
-  "start": 62.25
+  "start": 61.75
  },
  {
   "n": 80,
@@ -1617,7 +1651,9 @@
   "weight": 0.067,
   "cue": "",
   "time": 63.5,
-  "start": 63.0
+  "start": 63.0,
+  "route": "cut",
+  "bend": -1
  },
  {
   "n": 82,
@@ -1697,7 +1733,9 @@
   "weight": 0.5307,
   "cue": "",
   "time": 66.0,
-  "start": 65.25
+  "start": 65.25,
+  "route": "weave",
+  "bend": -1
  },
  {
   "n": 86,
@@ -1709,15 +1747,15 @@
   "captures": 0,
   "act": 5,
   "beat": 134.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 60,
   "length": 1.5,
   "velocity": 93,
   "weight": 0.7598,
   "cue": "",
   "time": 67.0,
-  "start": 66.25
+  "start": 66.66666666666667
  },
  {
   "n": 87,
@@ -1737,7 +1775,9 @@
   "weight": 0.2291,
   "cue": "전환",
   "time": 68.0,
-  "start": 67.25
+  "start": 67.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 88,
@@ -1777,7 +1817,9 @@
   "weight": 0.0335,
   "cue": "",
   "time": 69.5,
-  "start": 68.75
+  "start": 68.75,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 90,
@@ -1817,7 +1859,9 @@
   "weight": 0.8492,
   "cue": "첫 따냄",
   "time": 71.0,
-  "start": 70.25
+  "start": 70.25,
+  "route": "hook",
+  "bend": -1
  },
  {
   "n": 92,
@@ -1829,15 +1873,15 @@
   "captures": 0,
   "act": 5,
   "beat": 144.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 77,
   "length": 1.0,
   "velocity": 105,
   "weight": 0.8603,
   "cue": "",
   "time": 72.0,
-  "start": 71.25
+  "start": 71.66666666666667
  },
  {
   "n": 93,
@@ -1937,7 +1981,9 @@
   "weight": 0.9777,
   "cue": "",
   "time": 74.0,
-  "start": 73.25
+  "start": 73.25,
+  "route": "cut",
+  "bend": -1
  },
  {
   "n": 98,
@@ -1949,15 +1995,15 @@
   "captures": 0,
   "act": 5,
   "beat": 150.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 1,
   "midi": 64,
   "length": 1.0,
   "velocity": 75,
   "weight": 0.1397,
   "cue": "",
   "time": 75.0,
-  "start": 74.25
+  "start": 74.5
  },
  {
   "n": 99,
@@ -2169,15 +2215,15 @@
   "captures": 0,
   "act": 6,
   "beat": 160.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 69,
   "length": 1.5,
   "velocity": 86,
   "weight": 0.1899,
   "cue": "",
   "time": 80.0,
-  "start": 79.25
+  "start": 79.66666666666667
  },
  {
   "n": 110,
@@ -2197,7 +2243,9 @@
   "weight": 0.8101,
   "cue": "",
   "time": 81.0,
-  "start": 80.25
+  "start": 80.25,
+  "route": "weave",
+  "bend": 1
  },
  {
   "n": 111,
@@ -2237,7 +2285,9 @@
   "weight": 0.2905,
   "cue": "",
   "time": 82.75,
-  "start": 82.25
+  "start": 82.25,
+  "route": "weave",
+  "bend": 1
  },
  {
   "n": 113,
@@ -2337,7 +2387,9 @@
   "weight": 0.4693,
   "cue": "",
   "time": 85.5,
-  "start": 84.75
+  "start": 84.75,
+  "route": "dodge",
+  "bend": -1
  },
  {
   "n": 118,
@@ -2349,15 +2401,15 @@
   "captures": 0,
   "act": 6,
   "beat": 172.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 67,
   "length": 1.0,
   "velocity": 90,
   "weight": 0.3184,
   "cue": "",
   "time": 86.0,
-  "start": 86.0
+  "start": 85.66666666666667
  },
  {
   "n": 119,
@@ -2417,7 +2469,9 @@
   "weight": 0.2235,
   "cue": "",
   "time": 88.0,
-  "start": 87.25
+  "start": 87.25,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 122,
@@ -2509,15 +2563,15 @@
   "captures": 0,
   "act": 6,
   "beat": 183.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 73,
   "length": 1.0,
   "velocity": 76,
   "weight": 0.2011,
   "cue": "",
   "time": 91.5,
-  "start": 90.75
+  "start": 91.16666666666667
  },
  {
   "n": 127,
@@ -2637,7 +2691,9 @@
   "weight": 0.2514,
   "cue": "",
   "time": 95.0,
-  "start": 94.25
+  "start": 94.25,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 133,
@@ -2649,15 +2705,15 @@
   "captures": 0,
   "act": 7,
   "beat": 192.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 1,
   "midi": 65,
   "length": 1.5,
   "velocity": 105,
   "weight": 0.838,
   "cue": "",
   "time": 96.0,
-  "start": 95.25
+  "start": 95.5
  },
  {
   "n": 134,
@@ -2677,7 +2733,9 @@
   "weight": 0.6592,
   "cue": "",
   "time": 96.75,
-  "start": 96.25
+  "start": 96.25,
+  "route": "dodge",
+  "bend": -1
  },
  {
   "n": 135,
@@ -2777,7 +2835,9 @@
   "weight": 0.6369,
   "cue": "",
   "time": 99.5,
-  "start": 98.75
+  "start": 98.75,
+  "route": "dodge",
+  "bend": -1
  },
  {
   "n": 140,
@@ -2857,7 +2917,9 @@
   "weight": 0.1061,
   "cue": "",
   "time": 102.0,
-  "start": 101.25
+  "start": 101.25,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 144,
@@ -2917,7 +2979,9 @@
   "weight": 0.5475,
   "cue": "",
   "time": 104.0,
-  "start": 103.25
+  "start": 103.25,
+  "route": "dodge",
+  "bend": -1
  },
  {
   "n": 147,
@@ -2929,15 +2993,15 @@
   "captures": 0,
   "act": 7,
   "beat": 209.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 67,
   "length": 1.5,
   "velocity": 80,
   "weight": 0.3296,
   "cue": "",
   "time": 104.5,
-  "start": 104.5
+  "start": 104.16666666666667
  },
  {
   "n": 148,
@@ -2957,7 +3021,9 @@
   "weight": 0.2179,
   "cue": "",
   "time": 105.5,
-  "start": 104.75
+  "start": 104.75,
+  "route": "bridge",
+  "bend": -1
  },
  {
   "n": 149,
@@ -3017,7 +3083,9 @@
   "weight": 0.2626,
   "cue": "",
   "time": 107.0,
-  "start": 106.25
+  "start": 106.25,
+  "route": "cut",
+  "bend": 1
  },
  {
   "n": 152,
@@ -3129,15 +3197,15 @@
   "captures": 0,
   "act": 8,
   "beat": 220.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 1,
   "midi": 67,
   "length": 1.0,
   "velocity": 108,
   "weight": 0.933,
   "cue": "",
   "time": 110.0,
-  "start": 109.25
+  "start": 109.5
  },
  {
   "n": 158,
@@ -3237,7 +3305,9 @@
   "weight": 0.0168,
   "cue": "",
   "time": 113.5,
-  "start": 113.0
+  "start": 113.0,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 163,
@@ -3249,15 +3319,15 @@
   "captures": 0,
   "act": 8,
   "beat": 228.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 0.6666666666666666,
   "midi": 69,
   "length": 1.0,
   "velocity": 101,
   "weight": 0.7151,
   "cue": "",
   "time": 114.0,
-  "start": 114.0
+  "start": 113.66666666666667
  },
  {
   "n": 164,
@@ -3377,7 +3447,9 @@
   "weight": 0.5419,
   "cue": "",
   "time": 118.0,
-  "start": 117.25
+  "start": 117.25,
+  "route": "cut",
+  "bend": 1
  },
  {
   "n": 170,
@@ -3389,15 +3461,15 @@
   "captures": 0,
   "act": 8,
   "beat": 238.0,
-  "kind": "hold",
-  "lead": 1.5,
+  "kind": "flick",
+  "lead": 1,
   "midi": 69,
   "length": 1.0,
   "velocity": 73,
   "weight": 0.095,
   "cue": "",
   "time": 119.0,
-  "start": 118.25
+  "start": 118.5
  },
  {
   "n": 171,
@@ -3549,15 +3621,15 @@
   "captures": 1,
   "act": 8,
   "beat": 247.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 1,
   "midi": 81,
   "length": 1.0,
   "velocity": 92,
   "weight": 0.0279,
   "cue": "되따냄",
   "time": 123.5,
-  "start": 123.5
+  "start": 123.0
  },
  {
   "n": 179,

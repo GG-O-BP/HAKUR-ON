@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 extends Node3D
 ## One camera and one projection feed the meshes, hit testing and the ink overlay.
+const Routes=preload("res://game/routes.gd")
 const FACE = preload("res://game/shaders/board.gdshader")
 const STONE = preload("res://game/shaders/stone.gdshader")
 const SHADOW = preload("res://game/shaders/shadow.gdshader")
@@ -30,6 +31,11 @@ var face:ShaderMaterial
 var colors:Array[ShaderMaterial]=[]
 var stones:Array[MeshInstance3D]=[]
 var shadows:Array[MeshInstance3D]=[]
+var offsets:=PackedVector2Array()
+var impacts:=PackedFloat32Array()
+var ripple:=-10.
+var wave_origin:=Vector2.ZERO
+var wave_energy:=0.
 var gone:Array[float]=[]
 var delay:Array[float]=[]
 var notes:Array
@@ -94,7 +100,14 @@ func setup(chart:Array, kernel):
 		shadows.append(mesh(patch,shade_mat,location(i,.016)+Vector3(.06,-.07,0)))
 		gone.append(1e6)
 		delay.append(0.)
+		# Keep each stone's resting eccentricity deterministic through seek and replay.
+		var pressure:=0
+		for j in i:
+			if gone[j]>notes[i].time and location(i).distance_squared_to(location(j))<1.01:pressure+=1
+		var scatter:=.012+.056*absf(sin((i+number)*74.342)) if pressure==0 else .013
+		offsets.append(Vector2.from_angle(i*91.451+number)*scatter)
 		var removed:PackedInt32Array=kernel.captures(i)
+		impacts.append(1. if i==hero else .86 if removed.size()>=2 else .58 if notes[i].cue!="" else .33 if notes[i].kind=="flick" else .15)
 		for j in removed.size():
 			gone[removed[j]]=notes[i].time
 			delay[removed[j]]=.0625*(j+1)
@@ -121,6 +134,12 @@ func tail(i:int)->Vector2:
 
 # The launch marker and the target share a screen-space arrow. The projectile
 # then travels in world space, following the board even during a camera roll.
+func route(i:int)->PackedVector2Array:
+	return Routes.line(self,i)
+
+func sliding_point(i:int,u:float)->Vector2:
+	return Routes.sample(route(i),u)
+
 func launch_pad(i:int)->Vector2:
 	var point_px:=point(i)
 	var dir:=point_px.direction_to(tail(i))
@@ -261,12 +280,26 @@ func update(t:float,count:int,act:int,blend:float,reduced:bool,menu:bool,finishe
 	black_count=0
 	if automatic and count<notes.size() and note.kind=="flick" and not fixed and t>=note.start+.1 and not launched.has(count):
 		launch(count,launch_pad(count).move_toward(point(count),78.),note.start+.1,0.,78.)
+	# Follow the moving front until its damped oscillation has died away, even
+	# after another note lands. Only visible pieces move, never the SGF anchors.
+	ripple=10.
+	wave_energy=0.
+	if not fixed and not reduced:
+		for j in range(count-1,maxi(-1,count-15),-1):
+			var dt:float=game_t-notes[j].time
+			if dt>1.84:break
+			var e:=impacts[j]*exp(-1.23*dt)
+			if e>wave_energy:
+				ripple=dt
+				wave_energy=e
+				wave_origin=Vector2(notes[j].x-9,9-notes[j].y)
 	for i in notes.size():
 		var fx_age:float=game_t-gone[i]-delay[i]
 		if i==count and not fixed and launched.has(i) and game_t<=notes[i].time:
 			var flying:=projectile(i,game_t)
 			stones[i].visible=true
 			shadows[i].visible=true
+			stones[i].rotation=Vector3.ZERO
 			stones[i].position=flying
 			stones[i].scale=Vector3(.96,.96,.4)
 			shadows[i].position=Vector3(flying.x+.1,flying.y-.08,.016)
@@ -280,12 +313,33 @@ func update(t:float,count:int,act:int,blend:float,reduced:bool,menu:bool,finishe
 		var fall:=pow(1.-smoothstep(0.,.118,passed),2.) if not reduced else 0.
 		if notes[i].kind=="flick":fall=0.
 		var lift:=smoothstep(-.035,.28,fx_age) if not reduced else 0.
-		shadows[i].position=location(i,.016)+Vector3(.06,-.07,0)
-		var radius:float=(.965+fall*.14)*(1.-lift)
-		stones[i].position=location(i,.195+(.74-.31*flight)*fall+lift*1.66)
+		var anchor:=location(i)
+		var offset:=Vector2.ZERO if fixed or reduced else offsets[i]*smoothstep(.02,.26,passed)
+		var jump:=0.
+		var tilt:=0.
+		var radial:=Vector2(anchor.x,anchor.y)-wave_origin
+		var distance:=radial.length()
+		if wave_energy>.022 and distance>.15 and passed>ripple-.001:
+			var dt:=ripple-distance*.043
+			if dt>0.:
+				var e:=wave_energy*exp(-dt*5.1-.094*distance)
+				var phase:=dt*21.
+				var side:=radial/distance
+				var impulse:=e*sin(phase)
+				offset+=side*impulse*.32+side.orthogonal()*impulse*.14*sin(i*56.4)
+				tilt=impulse*.69
+				jump=maxf(0.,e*sin(phase*.72))*(.29+wave_energy*1.42)
+		if lift>0. and not reduced:
+			offset+=Vector2.from_angle(i*2.4+lift*.92)*lift*.84
+			tilt+=lift*1.5
+		var radius:float=(.952+fall*.14)*(1.-lift)
+		var air_height:float=(.74-.31*flight)*fall+lift*2.46+jump
+		stones[i].rotation=Vector3(tilt*.68,tilt,0.)
+		stones[i].position=anchor+Vector3(offset.x,offset.y,.195+air_height+absf(tilt)*.138)
+		shadows[i].position=anchor+Vector3(offset.x+.06+.043*air_height,offset.y-.07-.06*air_height,.016)
 		var impulse:=.19*exp(-passed*31.) if notes[i].kind=="flick" and not reduced else 0.
 		stones[i].scale=Vector3(radius*(1.+impulse),radius*(1.+impulse),radius*(.26 if flat else .40)*(1.-impulse))
-		shadows[i].scale=Vector3(1.17,1.11,1.)*maxf(.001,1.-lift)
+		shadows[i].scale=Vector3(1.17,1.11,1.)*maxf(.001,(1.-lift)/(1.+air_height*.41))
 		if gone[i]>game_t:
 			if i%2==0:black_count+=1
 			else:white_count+=1

@@ -217,7 +217,9 @@
   "weight": 0.981,
   "cue": "",
   "time": 10.4,
-  "start": 9.8
+  "start": 9.8,
+  "route": "arc",
+  "bend": 1
  },
  {
   "n": 12,
@@ -729,15 +731,15 @@
   "captures": 0,
   "act": 3,
   "beat": 60.0,
-  "kind": "tap",
-  "lead": 0.0,
+  "kind": "flick",
+  "lead": 1.5,
   "midi": 90,
   "length": 3.0,
   "velocity": 111,
   "weight": 0.819,
   "cue": "오선 어깨짚기",
   "time": 24.0,
-  "start": 24.0
+  "start": 23.4
  },
  {
   "n": 38,
@@ -957,7 +959,9 @@
   "weight": 0.919,
   "cue": "",
   "time": 32.6,
-  "start": 32.0
+  "start": 32.0,
+  "route": "cut",
+  "bend": 1
  },
  {
   "n": 49,
@@ -1057,7 +1061,9 @@
   "weight": 0.1333,
   "cue": "",
   "time": 35.6,
-  "start": 35.0
+  "start": 35.0,
+  "route": "cut",
+  "bend": 1
  },
  {
   "n": 54,
@@ -1097,7 +1103,9 @@
   "weight": 0.6762,
   "cue": "",
   "time": 37.6,
-  "start": 37.0
+  "start": 37.0,
+  "route": "dodge",
+  "bend": 1
  },
  {
   "n": 56,
@@ -1217,7 +1225,9 @@
   "weight": 0.8333,
   "cue": "",
   "time": 41.8,
-  "start": 41.2
+  "start": 41.2,
+  "route": "arc",
+  "bend": -1
  },
  {
   "n": 62,
@@ -1497,7 +1507,9 @@
   "weight": 0.8,
   "cue": "",
   "time": 49.8,
-  "start": 49.2
+  "start": 49.2,
+  "route": "dodge",
+  "bend": -1
  },
  {
   "n": 76,
@@ -1537,7 +1549,9 @@
   "weight": 0.8476,
   "cue": "",
   "time": 51.0,
-  "start": 50.6
+  "start": 50.6,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 78,
@@ -1757,7 +1771,9 @@
   "weight": 0.2333,
   "cue": "",
   "time": 56.8,
-  "start": 56.4
+  "start": 56.4,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 89,
@@ -1917,7 +1933,9 @@
   "weight": 0.2714,
   "cue": "",
   "time": 61.0,
-  "start": 60.6
+  "start": 60.6,
+  "route": "bridge",
+  "bend": -1
  },
  {
   "n": 97,
@@ -2177,7 +2195,9 @@
   "weight": 0.7381,
   "cue": "",
   "time": 68.0,
-  "start": 67.6
+  "start": 67.6,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 110,
@@ -2657,7 +2677,9 @@
   "weight": 0.3667,
   "cue": "",
   "time": 81.6,
-  "start": 81.2
+  "start": 81.2,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 134,
@@ -3157,7 +3179,9 @@
   "weight": 0.0905,
   "cue": "",
   "time": 95.2,
-  "start": 94.6
+  "start": 94.6,
+  "route": "cut",
+  "bend": -1
  },
  {
   "n": 159,
@@ -3417,7 +3441,9 @@
   "weight": 0.1667,
   "cue": "",
   "time": 103.2,
-  "start": 102.8
+  "start": 102.8,
+  "route": "line",
+  "bend": -1
  },
  {
   "n": 172,
@@ -3697,7 +3723,9 @@
   "weight": 0.1714,
   "cue": "",
   "time": 111.2,
-  "start": 110.6
+  "start": 110.6,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 186,
@@ -4137,7 +4165,9 @@
   "weight": 0.0524,
   "cue": "",
   "time": 123.4,
-  "start": 123.0
+  "start": 123.0,
+  "route": "line",
+  "bend": 1
  },
  {
   "n": 208,

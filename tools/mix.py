@@ -96,6 +96,8 @@ for m in rows:
     put(foley,at,clip,[.255,.23,.305][i])
 from arrange import arrange
 arrange(base,lead,put,rows)
+from scenes import arrange as chapters
+chapters(4,rows,base,lead,lead)
 reverb=np.random.randn(R*2,2)*np.exp(-np.arange(R*2)[:,None]/(R*.43))
 reverb[:1200]=0
 reverb/=np.sqrt((reverb**2).sum(0))

@@ -48,7 +48,7 @@ func feed(game,t:float):
 			var p:Vector2=game.table.point(i)
 			if n.kind=="slide":
 				var amount:=clampf((t-n.start)/(n.time-n.start),0.,1.)
-				p=game.table.tail(i).lerp(p,amount)
+				p=game.table.sliding_point(i,amount)
 			if n.kind=="flick":
 				var u:=clampf((t-c.start)/.1,0.,1.)
 				p=points[0]+c.direction*78.*u*u

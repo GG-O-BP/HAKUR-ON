@@ -12,6 +12,9 @@ with ZipFile('dist/HAKUR-ON-arm64.apk') as apk:
     assert 'lib/arm64-v8a/librhythm.android.so' in files
     assert not any(p.startswith(('assets/analysis/', 'assets/score/', 'assets/tests/', 'assets/docs/'))
                    or p.endswith(('.keystore', '.flac', '.mp4')) for p in files)
+    for image in ["world1", "world2", "world3", "talisman"]:
+        atlas, = [p for p in files if f"/{image}.png-" in p and p.endswith(".ctex")]
+        assert apk.read(atlas) == Path(atlas[7:]).read_bytes()
     for k in range(1, 6):
         s = '' if k == 4 else str(k)
         for name in [f'game{k}.sgf', f'match{k}.json', f'chart{s}.json', f'bands{s}.dat', f'camera{s}.dat']:

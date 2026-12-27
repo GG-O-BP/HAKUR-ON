@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-extends "res://game/effects.gd"
+extends "res://game/ornaments.gd"
 
 func _draw():
 	buttons.clear()
@@ -18,10 +18,12 @@ func _draw():
 			trails(t)
 			variations(t,game.kernel.next())
 			prelude(t)
+			fragments(t)
 			notes(t)
 			if t>2.6 or game.reduced:
 				if game.number==4 and t>=57.93 and t<60. and not game.reduced:stillness(t)
 				elif game.number==4 and t>=60. and t<61.85 and not game.reduced:wedge(t-60.)
+				elif game.number!=4 and t>=game.peak and t<game.peak+.97 and not game.reduced:tableau(t)
 				else:hud(t)
 			if game.training>0:
 				var until:float=game.notes[game.begin].start-t
@@ -35,6 +37,8 @@ func _draw():
 func notes(t:float):
 	var first:int=game.kernel.next()
 	if first>=game.total:return
+	# Briefly expose the landed stone. Preserve at least 680 ms of preview.
+	if first==game.hero+1 and not game.reduced and t<minf(game.notes[first].start-.68,game.peak+(.78 if game.number==4 else .31)):return
 	var n=game.notes[first]
 	var next:=first+1
 	var point:Vector2=game.table.point(first)
@@ -75,6 +79,9 @@ func target(i:int,t:float,active:bool):
 	var advance:float=clampf((t-n.start)/maxf(.001,n.time-n.start),0.,1.)
 	var pressed:bool=game.kernel.status(i)>0
 	var alpha:=smoothstep(.0,.23,u)*(.97 if active else .40)
+	if i==game.hero+1 and not game.reduced:
+		var show_at:=minf(n.start-.68,game.peak+(.78 if game.number==4 else .31))
+		alpha*=smoothstep(show_at,show_at+.09,t)
 	if alpha<=.01:return
 	var scale_factor:float=(1. if active else .72)*(1.+.38*smoothstep(1.6,4.8,game.table.scale_now))
 	if game.mobile:scale_factor*=1.24
@@ -85,27 +92,10 @@ func target(i:int,t:float,active:bool):
 		return
 	var head:=p
 	if n.kind=="slide":
-		var from:Vector2=game.table.tail(i)
-		var length:=p.distance_to(from)
-		var dir:=from.direction_to(p)
-		rule(from,p,Color(BLACK,.87*alpha),31.*scale_factor)
-		rule(from,p,Color(c,.85*alpha),24.*scale_factor)
-		rule(from,p,Color(BLACK,.8*alpha),18.*scale_factor)
-		var v:=dir.orthogonal()*6.
-		for j in range(1,4):
-			var at:=from.lerp(p,j*.22+fposmod(t*1.85,.11))
-			rule(at-dir*6.+v,at,Color(LITE,alpha),2.5)
-			rule(at-dir*6.-v,at,Color(LITE,alpha),2.5)
-		head=from.lerp(p,advance)
-		if advance>.01:rule(from,head,Color(LITE,alpha),6.)
-		if active:
-			arc(p,23.,Color(c,alpha),2.,t*2.,4.3)
-			for j in [-1.,1.]:
-				rule(p-dir*24.,p-dir*35.+dir.orthogonal()*j*9.,Color(GOLD,alpha),4.)
-		draw_circle(p,radius*.82,Color(BLACK,alpha),true,-1.,true)
-		arc(p,radius*.72,Color(c,alpha),3.)
-		star(p,radius*.5,Color(LITE,alpha),PI/4.)
-		arc(from,10.,Color(c,alpha),2.)
+		head=path_ink(i,t,p,c,alpha,advance,active,scale_factor)
+	if n.cue!="":
+		jewel(i,t,head,c,alpha,u,advance,active)
+		return
 	if active:
 		glow(head,79.,Color(c,.55*alpha))
 		var ring:=radius+3.+50.*(1.-u)
@@ -239,7 +229,7 @@ func stillness(t:float):
 	label("백",right,325,53,SERIF,Color(LITE,amt),-1)
 	label("78",right,517,197,NUM,Color(GOLD,amt),-1,.35)
 	rule(Vector2(right-87,558),Vector2(right+87,558),Color(GOLD,.84*amt),1.65)
-	label("L11" if game.mobile else "L11   /   K",right,619,37,EN,Color(LITE,amt),-1)
+	label("L11   ·   홀드",right,619,34,KR,Color(LITE,amt),-1)
 	for j in 4:
 		var k:=1.-smoothstep(58.+j*.5,58.5+j*.5,t)
 		rhombus(Vector2(right-48.+j*32.,679.),5.+3.*k,Color(GOLD,(.24+.76*k)*amt),1.44)
@@ -271,7 +261,7 @@ func flick_guide(i:int,t:float,p:Vector2,c:Color,alpha:float,active:bool,u:float
 		return
 	for contact in game.flicks.values():
 		if contact.pad.distance_to(origin)<100.:origin=contact.to
-	var ax:=origin+dir*33.
+	var ax:=origin+dir*(58. if i==game.hero else 33.)
 	var tip:=p-dir*37.
 	rule(ax,tip,dark,29.)
 	rule(ax,tip,rim,3.)
@@ -281,6 +271,9 @@ func flick_guide(i:int,t:float,p:Vector2,c:Color,alpha:float,active:bool,u:float
 	for j in 3:
 		var v:=ax.lerp(tip,.05+fposmod(t*2.1+j*.29,.89))
 		for a in [-1.,1.]:rule(v-dir*10.+norm*a*9.,v,rim,4.)
+	if game.notes[i].cue!="":
+		jewel(i,t,origin,c,alpha,u,0.,active)
+		return
 	glow(origin,73.,Color(c,alpha*.72))
 	draw_circle(origin,36.,dark,true,-1.,true)
 	draw_circle(origin,29.,Color(LITE if i%2 else BLACK,alpha),true,-1.,true)

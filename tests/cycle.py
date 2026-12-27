@@ -15,9 +15,9 @@ STAGE = Path('assets/stage')
 EXPECTED = [
     # date, moves, pairs, flicks, stones captured, featured move, coordinate
     ('09', 186, 27, 20, 7, 102, 'R10'),
-    ('10', 211, 27, 34, 8, 37, 'P10'),
+    ('10', 211, 27, 35, 8, 37, 'P10'),
     ('12', 176, 19, 14, 10, 151, 'D3'),
-    ('13', 180, 21, 0, 13, 78, 'L11'),
+    ('13', 180, 21, 23, 13, 78, 'L11'),
     ('15', 280, 36, 28, 32, 180, 'F2'),
 ]
 
@@ -71,6 +71,18 @@ for k, (day, total, pairs, flicks, captured, hero, location) in enumerate(EXPECT
     genres.add(meta['genre'])
     score_file = mido.MidiFile(score / 'moves.mid')
     assert len(score_file.tracks) == 2
+    solo = mido.MidiFile(score / 'spotlight.mid')
+    tick = 0
+    accents = []
+    for event in mido.merge_tracks(solo.tracks):
+        tick += event.time
+        if event.type == 'note_on' and event.velocity:
+            accents.append(tick/solo.ticks_per_beat)
+    assert notes[hero-1]['beat'] in accents
+    assert min(accents) < notes[hero-1]['beat'] < max(accents)
+    routes = Counter(n['route'] for n in notes if n['kind']=='slide')
+    assert routes['line'] and len(routes) >= 4
+    print(f'Game {k}: {len(accents)} special MIDI attacks, slide paths {dict(routes)}')
     tracks = [[], []]
     for c, track in enumerate(score_file.tracks):
         tick = 0

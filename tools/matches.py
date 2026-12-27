@@ -118,6 +118,8 @@ def compose(k):
             if w>.86 and not pair and pitch<72:pitch+=12
             if k==1 and j%6==5:pitch-=1
             vel=min(125,int(66+25*w+9*(q%b==0)+16*(n in cfg['cues'])+7*bool(m['captures'])+5*(k==5)))
+            from phrasing import GESTURES
+            kind,span=GESTURES[k].get(n,(kind,span))
             m.update(act=a+1,beat=q,kind=kind,lead=span,midi=pitch,length=min(ahead,(b*.75 if n==cfg['hero'] or n==len(rows) else (1.5 if kind=='hold' else {1:.75,2:.5,3:1,5:.75}[k]))),velocity=vel,weight=round(w,4),cue=cfg['cues'].get(n,''))
     with (path/'moves.csv').open('w',newline='') as f:
         wr=csv.DictWriter(f,fieldnames=rows[0]);wr.writeheader();wr.writerows(rows)
@@ -156,7 +158,9 @@ def emit(k):
     dest=path/'prepared'
     if dest.exists():shutil.rmtree(dest)
     subprocess.run([sys.executable,entry,'prepare','--events',str(path/'events.json'),'--id',f'hakuron-0{k}','--style',cfg['style']+('' if k==2 else ', no vocals'),'--seed',str(cfg['seed']),'--output',str(dest)],check=True,stdout=subprocess.DEVNULL)
-    starts=[0.]+[chart[n-1]['start'] for n in cfg['first'][1:]]
+    from phrasing import decorate
+    decorate(k,chart)
+    starts=[0.]+[chart[n-1]['time' if n==cfg['hero'] else 'start'] for n in cfg['first'][1:]]
     meta={key:cfg[key] for key in ('name','genre','bpm','meter','hero','colors')}
     meta.update(duration=duration,starts=starts,names=cfg['chapters'].split(),total=len(chart),winner='흑' if k==2 else '백')
     for name,thing in [('match',meta),('chart',chart)]:

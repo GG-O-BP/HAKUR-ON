@@ -172,6 +172,8 @@ def render(k):
         for x in [43.,115.8,139.75]:dip(base,x-.3,x-.16,x+1.95,x+2.1,.17)
     dip(base,last-.74,last-.31,last+.06,last+.48,.18)
     dip(base,last+.2,last+.85,length-.03,length,0.)
+    from scenes import arrange
+    arrange(k,chart,base,lead,accent)
     master=.91*base+lead+accent
     master[:3200]*=np.linspace(0,1,3200)[:,None]
     master[-28800:]*=np.linspace(1,0,28800)[:,None]

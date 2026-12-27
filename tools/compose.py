@@ -81,6 +81,8 @@ def compose():
             if n in (77,180):kind='hold'
             span=0 if kind in ('tap','chord') else min(1.5, gap-.5)
             if n==77 and gap<1.5:kind,span='tap',0
+            from phrasing import GESTURES
+            kind,span=GESTURES[4].get(i,(kind,span))
             chord=CHORDS[int(q//4)]
             # Each colour has a register. Phrase contour is moved by locality and surprise.
             motif=[1,2,4,3,2,0,1,2, 1,3,2,4,2,1,3,2]
@@ -117,7 +119,7 @@ def emit():
         for k in ['n','x','y','act','midi','velocity','captures']:m[k]=int(m[k])
         for k in ['beat','lead','length','weight']:m[k]=float(m[k])
         assert i==0 or m['beat']>=chart[-1]['beat']
-        assert m['lead']>=0 and (m['lead']>0)==(m['kind'] in ('slide','hold'))
+        assert m['lead']>=0 and (m['lead']>0)==(m['kind'] in ('slide','hold','flick'))
         m['time']=m['beat']/2;m['start']=m['time']-m['lead']/2
         chart.append(m)
         # Monophonic Ins carries the top line. Both attacks survive in MIDI and game audio.
@@ -128,7 +130,8 @@ def emit():
         assert len(simultaneous)==(2 if m['kind']=='chord' else 1)
         if i:assert chart[i-1]['time']<=m['start']
     assert len(chart)==180
-    Path('assets/stage/chart.json').write_text(json.dumps(chart,ensure_ascii=False,indent=1))
+    from phrasing import decorate
+    decorate(4,chart)
     marks={0:'intro',2:'verse',10:'pre-chorus',18:'chorus',26:'interlude',30:'chorus',38:'bridge',46:'pre-chorus',54:'chorus',62:'outro'}
     events=dict(bpm=120,key='Dm',bars=[dict(section=marks[b]) if b in marks else {} for b in range(64)],
                 notes=notes,chords=[[i*4,c] for i,c in enumerate(ch)])

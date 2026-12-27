@@ -106,7 +106,7 @@ func trails(t:float):
 					var d:=Vector2.from_angle(j*TAU/14.+i)
 					var r:=34.+(1.-ring)*(66.+23.*sin(j*4.8))
 					rule(p+d*r,p+d*(r+ring*49.),Color(GOLD,ring),4.*ring)
-		if hero and not bad:
+		if hero and not bad and (i!=game.hero or a<.21):
 			if game.number==4:flourish(n.n,p,a,c)
 			else:signature(n.n,p,a,c)
 
@@ -525,7 +525,7 @@ func signature(n:int,p:Vector2,a:float,c:Color):
 					var v:=Vector2(sin(j*3.71)*140.*a,390.*a*a-(410.+j*24.)*a)
 					rule(q+v,q+v+Vector2(0,22.*life),Color(GOLD,life*.8),3.)
 	arc(p,radius,Color(color,life*.45),1.6)
-	if major and a<1.4:
+	if major and a<1.4 and game.reduced:
 		var x:float=game.margin*.65
 		var alpha:=smoothstep(0.,.17,a)*(1.-smoothstep(.86,1.4,a))
 		var hero=game.notes[game.hero]

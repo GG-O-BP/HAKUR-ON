@@ -11,8 +11,8 @@ func check(ok:bool,context:String):
 
 func _initialize():
 	var count:=0
-	for k in [1,2,3,5]:
-		var chart:Array=JSON.parse_string(FileAccess.get_file_as_string("res://assets/stage/chart%d.json"%k))
+	for k in [1,2,3,4,5]:
+		var chart:Array=JSON.parse_string(FileAccess.get_file_as_string("res://assets/stage/chart%s.json"%("" if k==4 else str(k))))
 		var src:=FileAccess.get_file_as_string("res://assets/stage/game%d.sgf"%k)
 		check(kernel.load_record(src,chart)=="","Cannot load stage %d"%k)
 		for i in chart.size():

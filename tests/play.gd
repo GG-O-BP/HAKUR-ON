@@ -42,7 +42,7 @@ func run():
 	key(KEY_ENTER,true)
 	check(g.mode==g.PLAY and not g.music.stream_paused,"Resume")
 	g.go_menu()
-	for method in ["keys","touch","straight","reduced"]:
+	for method in ["touch","frozen","reduced"]:
 		g.reduced=method=="reduced"
 		g.start(false)
 		g.music.stop()
@@ -52,28 +52,25 @@ func run():
 			frame_at(n.start)
 			var order=[i+1,i] if n.kind=="chord" else [i]
 			for j in order:
-				if method!="keys":
-					var at:Vector2=g.table.tail(j) if n.kind=="slide" else g.table.point(j)
-					contact(j%2,at,true)
-				else:key(KEY_D if j%2==0 else KEY_K,true)
+				contact(j%2,g.contact_point(j),true)
 				check(g.kernel.status(j)>0,method+" down "+str(j+1))
+			if n.kind=="flick":
+				var pad:Vector2=g.contact_point(i)
+				frame_at(n.start+.1)
+				contact(i%2,pad+g.flicks[100+i%2].unit*78.,false)
 			if n.kind=="slide":
-				var drawn:Vector2=g.table.tail(i)
-				var original:Vector2=g.table.point(i)
-				for k in range(1,9):
-					var u:=k/8.
+				var original:PackedVector2Array=g.table.route(i)
+				for k in range(1,17):
+					var u:=k/16.
 					frame_at(lerpf(n.start,n.time,u))
-					if method!="keys":
-						var e:=InputEventScreenDrag.new()
-						e.index=i%2
-						e.position=g.table.tail(i).lerp(g.table.point(i),u*.92)
-						if method=="straight":e.position=drawn.lerp(original,u*.92)
-						send(e)
-				if method=="keys":key(KEY_SPACE,true);key(KEY_SPACE,false)
+					var e:=InputEventScreenDrag.new()
+					e.index=i%2
+					e.position=g.table.sliding_point(i,u)
+					if method=="frozen":e.position=g.Routes.sample(original,u)
+					send(e)
 			frame_at(n.time+.002)
 			for j in order:
-				if method!="keys":contact(j%2,g.table.point(j),false)
-				else:key(KEY_D if j%2==0 else KEY_K,false)
+				if n.kind!="flick":contact(j%2,g.table.point(j),false)
 			check(g.kernel.next()==i+order.size(),method+" place "+str(i+1))
 		check(g.stats==[180,0,0,0],method+" "+str(g.stats))
 		check(g.table.black_count+g.table.white_count==167,method+" final position")
@@ -81,16 +78,15 @@ func run():
 		g.go_menu()
 	g.reduced=false
 	g.start(false,4)
-	check(g.begin==77 and g.t==58.,"Practice start")
+	check(g.begin==77 and g.t==57.,"Practice start")
 	g.music.stop()
-	frame_at(60.04)
-	var click:=InputEventMouseButton.new()
-	click.button_index=MOUSE_BUTTON_LEFT
-	click.pressed=true
-	click.position=g.table.point(77)
-	send(click)
-	frame_at(60.05)
-	check(g.stats[0]==1,"Mouse tap at L11")
+	frame_at(59.)
+	contact(1,g.table.point(77),true)
+	frame_at(59.93)
+	check(g.stats[0]==0,"Charge before landing")
+	frame_at(60.01)
+	contact(1,g.table.point(77),false)
+	check(g.stats[0]==1,"Seal at L11")
 	g.go_menu()
 	g.start(false)
 	frame_at(128.)

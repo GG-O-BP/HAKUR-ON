@@ -1,12 +1,18 @@
 # SPDX-License-Identifier: MPL-2.0
 extends Node
+const Routes=preload("res://game/routes.gd")
 const Board = preload("res://game/board.gd")
 const Overlay = preload("res://game/ink.gd")
 const MobileInk = preload("res://game/mobile_ink.gd")
 const TouchReplay = preload("res://game/touch_replay.gd")
 const BG = preload("res://game/shaders/landscape.gdshader")
 const PAINT = [preload("res://art/pine.png"),preload("res://art/storm.png"),preload("res://art/cranes.png"),preload("res://art/moon.png")]
+const WORLD=[preload("res://art/world1.png"),preload("res://art/world2.png"),preload("res://art/world3.png")]
 const TONES = [preload("res://assets/stage/hit0.wav"),preload("res://assets/stage/hit1.wav"),preload("res://assets/stage/hit2.wav")]
+const ENCORE=preload("res://game/shaders/encore.gdshader")
+var screen_fx:ColorRect
+var impact_fx:ShaderMaterial
+var cue_list:=PackedInt32Array()
 const ECHO=preload("res://game/shaders/echo.gdshader")
 const ROOT="res://assets/stage/"
 static var chosen:=0
@@ -27,11 +33,16 @@ func asset(stem:String,ext:String)->String:
 
 func contact_point(i:int)->Vector2:
 	match notes[i].kind:
-		"slide":return table.tail(i)
+		"slide":return table.route(i)[0]
 		"flick":return table.launch_pad(i)
 	return table.point(i)
 
-const SCENES = [0,0,1,1,2,2,1,3,3]
+const SCENES=[
+	[0,1,2,1,2,1,0,2,3], [0,1,2,1,3,0,2,1,3], [0,1,3,1,2,3,0,2,3],
+	[0,1,0,3,2,1,0,2,3], [0,1,0,2,1,2,0,1,3]]
+func scene_art(index:int)->Texture2D:
+	if number==4:return PAINT[index]
+	return artwork if index==0 else WORLD[index-1]
 enum {MENU, PLAY, PAUSE, RESULT, GUIDE, SETTINGS, PRACTICE}
 var mode:=MENU
 var notes:Array
@@ -163,6 +174,19 @@ func _ready():
 	surface.material=echo
 	surface.size=canvas
 	add_child(surface)
+	impact_fx=ShaderMaterial.new()
+	impact_fx.shader=ENCORE
+	impact_fx.set_shader_parameter("aspect",float(canvas.x)/canvas.y)
+	impact_fx.set_shader_parameter("theme",float(number))
+	impact_fx.set_shader_parameter("tint",Color(["ffb037","41eaff","fa5989","f6cc72","ff5720"][number-1]))
+	screen_fx=ColorRect.new()
+	screen_fx.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	screen_fx.material=impact_fx
+	screen_fx.size=canvas
+	screen_fx.visible=false
+	add_child(screen_fx)
+	for i in notes.size():
+		if notes[i].cue!="" or notes[i].captures>=2:cue_list.append(i)
 	ink=MobileInk.new() if mobile else Overlay.new()
 	ink.position=to_screen(Vector2.ZERO)
 	ink.scale=Vector2.ONE*phone_scale
@@ -309,17 +333,24 @@ func refresh():
 			var trace:Array=target_history[j]
 			trace.append(Vector3(p.x,p.y,t))
 			while trace.size()>16 or t-trace[0].z>.078:trace.pop_front()
-	var scene:int=SCENES[act]
-	var from:int=SCENES[maxi(act-1,0)]
+	var scene:int=SCENES[number-1][act]
+	var from:int=SCENES[number-1][maxi(act-1,0)]
 	var k:=blend
 	if front:
 		scene=0;from=0
-	elif act==4:
-		k=smoothstep(60.,60.35,t)
-	art.texture=PAINT[from] if number==4 else artwork
+	elif act>0 and not reduced:
+		k=smoothstep(STARTS[act],STARTS[act]+(.35 if absf(STARTS[act]-peak)<.15 else .82),t)
+	elif reduced:k=1.
+	art.texture=scene_art(from)
 	var bg:=art.material as ShaderMaterial
-	bg.set_shader_parameter("other",PAINT[scene] if number==4 else artwork)
-	bg.set_shader_parameter("crossfade",k if number==4 else 0.)
+	bg.set_shader_parameter("other",scene_art(scene))
+	bg.set_shader_parameter("crossfade",k)
+	var tile:=Vector2(1. if number in [2,5] else 0.,1. if number in [3,5] else 0.)
+	bg.set_shader_parameter("tile",tile)
+	bg.set_shader_parameter("atlas",Vector2(1. if number!=4 and from>0 else 0.,1. if number!=4 and scene>0 else 0.))
+	bg.set_shader_parameter("act",float(act))
+	bg.set_shader_parameter("theme",float(number))
+	bg.set_shader_parameter("gain",0. if reduced or front or mode==RESULT else 1.)
 	bg.set_shader_parameter("song",clock if not reduced else 0.)
 	bg.set_shader_parameter("pulse",table.shock)
 	bg.set_shader_parameter("cover",1. if front or mode==RESULT else 0.)
@@ -331,7 +362,7 @@ func refresh():
 	bg.set_shader_parameter("parallax",Vector2(table.aim.x*.007,-table.aim.y*.006-.043)*table.flight)
 	bg.set_shader_parameter("split",0. if reduced or front else exp(-absf(t-peak-2.31)*4.))
 	bg.set_shader_parameter("shift",.65 if act==3 else .22 if act==6 else .0)
-	bg.set_shader_parameter("serenity",.16 if front else .42)
+	bg.set_shader_parameter("serenity",.16 if front else .125)
 	bg.set_shader_parameter("ink",.86 if mode in [PAUSE,SETTINGS,GUIDE,PRACTICE] else 0.)
 	var animate:bool=not front and mode!=RESULT and not reduced
 	bass=(band(0)+band(1)+band(2))/3. if animate else 0.
@@ -356,6 +387,27 @@ func refresh():
 	echo.set_shader_parameter("print_ink",smoothstep(STARTS[6]-.33,STARTS[6]+.2,t)*(1.-smoothstep(STARTS[6]+7.59,STARTS[6]+8.,t)) if animate else 0.)
 	echo.set_shader_parameter("storm",smoothstep(STARTS[6]+7.8,STARTS[6]+8.,t)*(1.-smoothstep(STARTS[7]-.24,STARTS[7]+.19,t)) if animate else 0.)
 	echo.set_shader_parameter("cinders",smoothstep(end_at-5.,end_at-4.12,t)*(1.-smoothstep(end_at-3.45,end_at-2.5,t)) if animate else 0.)
+	screen_fx.visible=false
+	if animate:
+		var at:=-1
+		if t>peak-1.25 and t<peak+(1.95 if number==4 else 1.56):at=hero
+		else:
+			for i in cue_list:
+				if i>=count:break
+				if t-notes[i].time<.61:at=i
+		if at>=0:
+			var age:float=t-notes[at].time
+			var anchor:Vector2=to_screen(table.point(at))/Vector2(canvas)
+			if Rect2(-.12,-.12,1.24,1.24).has_point(anchor):
+				screen_fx.visible=true
+				impact_fx.set_shader_parameter("origin",anchor)
+				impact_fx.set_shader_parameter("age",age)
+				impact_fx.set_shader_parameter("kind",2. if at==hero else 1.)
+				impact_fx.set_shader_parameter("variant",float(at%13))
+				var success:=true
+				for ev in recent:
+					if ev.index==at:success=ev.grade!=3
+				impact_fx.set_shader_parameter("power",1. if age<=0. or (success and at<count) else .20)
 	ink.queue_redraw()
 
 func band(i:int)->float:
@@ -523,7 +575,7 @@ func on_press(id:int,pos:Vector2,side:int=-1):
 			var origin:Vector2=table.launch_pad(i)
 			flicks[id]={"from":pos,"to":pos,"pad":origin,"unit":origin.direction_to(table.point(i))}
 		if side<0 and notes[i].kind=="slide":
-			swipe_paths[id]=[table.tail(i),table.point(i)]
+			swipe_paths[id]={"path":table.route(i)}
 		# One mouse can hit a linked pair with its secondary button held.
 		if id==10 and notes[i].kind=="chord" and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 			var partner:=i-1 if i>0 and notes[i-1].time==notes[i].time else i+1
@@ -536,22 +588,11 @@ func on_move(id:int,pos:Vector2):
 		flicks[id].to=pos
 		return
 	if notes[i].kind!="slide":return
-	var a:Vector2=table.tail(i)
-	var v:Vector2=table.point(i)-a
-	var f:float=(pos-a).dot(v)/maxf(.001,v.length_squared())
-	var off:float=absf(v.cross(pos-a))/maxf(.001,v.length_squared())
-	# Honour the path offered on touch-down as well as its moving projection.
-	if swipe_paths.has(id):
-		var line:Array=swipe_paths[id]
-		var orig:Vector2=line[1]-line[0]
-		var delta:Vector2=pos-line[0]
-		var length2:=maxf(.001,orig.length_squared())
-		var progress:=delta.dot(orig)/length2
-		var deviation:=absf(orig.cross(delta))/length2
-		if deviation<=.55 and progress<=1.45 and (off>.55 or f>1.45 or progress>f):
-			f=progress
-			off=deviation
-	kernel.drag(id,f,off,t)
+	if not swipe_paths.has(id):return
+	var n=notes[i]
+	var u:=clampf((t-n.start)/(n.time-n.start),0.,1.)
+	var r:=Routes.follow(swipe_paths[id],table.route(i),pos,u,n.route=="line")
+	kernel.drag(id,r.x,r.y,t)
 
 func on_up(id:int):
 	if pointers.has(id):

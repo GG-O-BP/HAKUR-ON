@@ -16,7 +16,7 @@ port=$(.tools/venv/bin/python -c 'import socket; s=socket.socket();s.bind(("127.
 cleanup() { if [[ -n ${encoder_pid:-} ]];then kill "$encoder_pid" 2>/dev/null || true;fi; }
 trap cleanup EXIT
 .tools/ffmpeg -nostdin -loglevel warning -stats -y -f rawvideo -pix_fmt rgba -video_size 2400x1080 -framerate 60 -i "tcp://127.0.0.1:$port?listen=1" \
-  -i "$stem" -af 'apad=pad_dur=3' -c:a aac -b:a 256k -c:v libx264 -threads 6 -preset veryfast -crf 18 \
+  -i "$stem" -af 'apad=pad_dur=3' -c:a aac -b:a 256k -c:v libx264 -threads 6 -preset superfast -crf 18 \
   -vf 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p' -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -metadata title="HAKUR:ON  •  제${k}국  •  모바일 터치 시연" -movflags +faststart "$out" >"$log.encoder" 2>&1 &
 encoder_pid=$!
