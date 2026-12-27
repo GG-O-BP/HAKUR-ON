@@ -16,7 +16,7 @@ const MARKS=["PERFECT","GREAT","GOOD","MISS"]
 const GRADES=[GOLD,JADE,LITE,RED]
 const CENTER=Vector2(800,450)
 const ALIGN=HORIZONTAL_ALIGNMENT_LEFT
-const ACTIONS={"tap":"탭","slide":"슬라이드","chord":"동시","hold":"홀드"}
+const ACTIONS={"tap":"탭","slide":"슬라이드","chord":"동시","hold":"홀드","flick":"플릭"}
 var game
 var buttons:={}
 var logo_font:Font
@@ -112,7 +112,7 @@ func brush(p:Vector2,width:float,height:float,c:Color,slant:float=-.03):
 		rule(pt-Vector2(.05*width,0),pt+Vector2(l*(1.-absf(u)),height*.04*cos(j*1.7)),Color(c,c.a*.77),1.+absf(cos(j*.33))*3.)
 
 func button(key:String,rect:Rect2,text:String,hint:String="",primary:bool=false,size:int=23):
-	if game.mobile:hint=""
+	if game.mobile and not key.begins_with("act"):hint=""
 	buttons[key]=rect
 	var selected:bool=rect.has_point(game.mouse)
 	var color:=RED if primary else Color("0e2529eb")
@@ -129,41 +129,50 @@ func button(key:String,rect:Rect2,text:String,hint:String="",primary:bool=false,
 		label(hint,rect.end.x-20,center.y+7,20,EN,LITE if primary else GOLD,1)
 
 func menu():
+	var n:int=game.number
 	var w:float=game.wall
-	brand(86,68,1.14)
-	label("SEOUL    /    13 MAR 2016",1528,76,20,EN,GOLD,1,.65)
-	label("D E E P M I N D    C H A L L E N G E    M A T C H",81,227,19,EN,GOLD,0,.3)
-	rule(Vector2(83,246),Vector2(336,246),Color(GOLD,.64))
-	rhombus(Vector2(343,246),4.,GOLD)
-	label("제 4 국",360,251,18,SERIF,LITE)
-	brush(Vector2(81,422),420,15,Color(RED,.77),-.34)
-	label("신의 한 수",63,412,177,BRUSH,LITE,0,.25)
-	seal(Vector2(553,290),"白",54)
-	draw_circle(Vector2(97,488),13.,LITE,true,-1.,true)
-	label("이세돌",126,499,34,SERIF)
-	label("vs",259,496,27,NUM,GOLD)
-	draw_circle(Vector2(326,488),13.,BLACK,true,-1.,true)
-	arc(Vector2(326,488),13.,Color(GOLD,.8),1.5)
-	label("알파고",353,499,34,SERIF)
-	label("180 MOVES      /      120 BPM      /      02:08",83,560,24,EN,PALE)
-	button("play",Rect2(82,627,263,74),"연주 시작","ENTER",true,25)
-	button("listen",Rect2(359,627,230,74),"자동 연주","A",false,24)
-	button("guide",Rect2(82,716,170,55),"조작법","H",false,20)
-	button("practice",Rect2(263,716,174,55),"구간 연습","P",false,20)
-	button("settings",Rect2(448,716,141,55),"설정","S",false,20)
-	var best:int=game.scores[int(game.strict)]
-	label("BEST   %07d    /    %s"%[best,"EXPERT" if game.strict else "NORMAL"],84,843,19,EN,Color(PALE,.91))
-	var p:Vector2=game.table.point(77)
-	glow(p,112,Color(GOLD,.48))
-	arc(p,33+4*cos(w*2.),GOLD,2.)
-	for i in 4:
-		arc(p,43.,Color(LITE,.9),2.,w*.4+i*PI/2,.68)
-	star(p+Vector2.from_angle(w*.4)*43,10,LITE)
-	rule(p+Vector2(26,26),p+Vector2(65,163),GOLD,1.4)
-	rule(p+Vector2(65,163),p+Vector2(184,163),GOLD,1.4)
-	brush(p+Vector2(62,139),114,39,Color(BLACK,.94))
-	label("78   /   L11",p.x+76,p.y+147,26,EN,GOLD)
-	button("quit",Rect2(1444,814,96,46),"종료","",false,18)
+	var d=game.details
+	var pad:float=game.margin
+	var left:=77.-pad*.48
+	draw_texture_rect(streak,Rect2(-pad,0,1130.+pad,900),false,Color(BLACK,.89))
+	brand(left+8.,72.,1.25)
+	label("SEOUL    /    13:00    /    MAR  %02d   2016"%[9,10,12,13,15][n-1],1560.+pad*.45,72,22,EN,GOLD,1,.78)
+	for i in range(1,6):
+		var x:=left+(i-1)*130.
+		var selected:=i==n
+		var r:=Rect2(x,129,118,75)
+		buttons["select%d"%i]=r
+		draw_rect(r,RED if selected else Color(BLACK,.65))
+		draw_rect(r,Color(GOLD,.47),false,1.5)
+		label("%02d"%i,x+18,181,43,NUM,LITE)
+		label("국",x+70,178,25,KR,LITE if selected else GOLD)
+		if selected:rhombus(r.get_center()+Vector2(0,37.),7.,GOLD)
+	label(d.genre,left+3.,280,32,EN,GOLD,0,.6)
+	brush(Vector2(left,393),583,15,Color(RED,.8),-.18)
+	label(d.name,left-13.,431,143 if n==2 else 158,BRUSH,LITE,0,.23)
+	var white:String="이세돌" if n in [2,4] else "알파고"
+	var black:String="알파고" if n in [2,4] else "이세돌"
+	draw_circle(Vector2(left+21.,498.),17.,BLACK,true,-1.,true)
+	arc(Vector2(left+21.,498.),17.,Color(GOLD,.88),2.)
+	label(black,left+54.,511,34,SERIF)
+	label("×",left+188.,510,30,SERIF,GOLD)
+	draw_circle(Vector2(left+255.,498.),17.,LITE,true,-1.,true)
+	label(white,left+289.,511,34,SERIF)
+	label("%d  MOVES     /     %d  BPM     /     %d/4     /     %s"%[game.total,int(d.bpm),int(d.meter),clock(game.duration)],left+3.,571,27,EN,PALE)
+	button("play",Rect2(left,625,333,85),"연주 시작","",true,31)
+	button("listen",Rect2(left+347,625,290,85),"자동 연주","",false,28)
+	button("guide",Rect2(left,725,203,70),"조작법","",false,25)
+	button("practice",Rect2(left+217,725,203,70),"구간 연습","",false,25)
+	button("settings",Rect2(left+434,725,203,70),"설정","",false,25)
+	label("BEST   %07d    /    %s"%[game.scores[int(game.strict)],"EXPERT" if game.strict else "NORMAL"],left,852,23,EN,PALE)
+	var p:Vector2=game.table.point(game.hero)
+	glow(p,105,Color(GOLD,.6))
+	arc(p,34+3*cos(w*2.),GOLD,2.)
+	for i in 4:arc(p,43.,Color(LITE,.9),2.,w*.4+i*PI/2,.68)
+	var at:=Vector2(clampf(p.x+60.,944.,1390.),clampf(p.y+122.,180.,712.))
+	rule(p+Vector2(24,24),at,GOLD,1.6)
+	brush(at-Vector2(10,0),175,46,Color(BLACK,.97))
+	label("%03d    /    %s"%[game.hero+1,game.notes[game.hero].gtp],at.x+8.,at.y+10,30,EN,GOLD)
 
 func panel(title:String,eng:String):
 	draw_rect(Rect2(-game.margin,0,1600+2*game.margin,900),Color(BLACK,.41))
@@ -181,29 +190,29 @@ func panel(title:String,eng:String):
 func help():
 	panel("조작법","HOW TO PLAY")
 	var lines=[
-		["탭","고리가 돌에 닿을 때 그 교차점을 터치합니다."],
-		["동시","이어진 두 점을 두 손가락으로 동시에 누릅니다." if game.mobile else "두 점을 함께 누릅니다. 마우스는 우클릭한 채 한 점을 클릭합니다."],
-		["홀드","고리가 닿을 때 누르고 금빛 테두리가 다 찰 때까지 유지합니다."],
-		["슬라이드","화살표 꼬리에서 시작해 박자에 맞춰 끝의 돌까지 끕니다."]]
-	for i in 4:
-		var y:=342+i*70
-		gesture_icon(i,Vector2(429,y-9))
-		label(lines[i][0],483,y,23,SERIF,GOLD)
-		label(lines[i][1],600,y,20,KR,LITE)
-	rule(Vector2(400,600),Vector2(1199,600),Color(GOLD,.33))
-	if game.mobile:
-		label("주황 고리는 흑돌, 민트 고리는 백돌입니다. 두 점이 이어지면 두 손가락을 사용하세요.",400,648,21,KR,GOLD)
-		button("play",Rect2(959,690,239,64),"연주 시작","",true,22)
-		return
-	label("키보드   흑 D  ·  백 K  ·  동시 D + K  ·  슬라이드는 해당 키를 누른 채 끝에서 SPACE",400,648,20,KR,PALE)
-	label("일시정지  ESC       다시 시작  R       전체 화면  F11",400,729,19,KR,PALE)
-	button("play",Rect2(959,690,239,64),"연주 시작","ENTER",true,22)
+		["탭","고리가 돌에 닿으면 그 교차점을 터치하세요."],
+		["동시","금색 선으로 이어진 두 점을 동시에 누르세요."],
+		["홀드","금빛 테두리가 다 찰 때까지 누르고 계세요."],
+		["슬라이드","화살표를 따라 별까지 길게 끌어 주세요."],
+		["플릭","화살표 방향으로 짧고 빠르게 튕겨 돌을 날리세요."]]
+	for i in 5:
+		var y:=333+i*63
+		gesture_icon(i,Vector2(428,y-8))
+		label(lines[i][0],482,y,23,SERIF,GOLD)
+		label(lines[i][1],603,y,23,KR,LITE)
+	rule(Vector2(400,622),Vector2(1199,622),Color(GOLD,.33))
+	label("플릭   180 ms 이내  ·  일반 ±22°  ·  정밀 ±14.7°",400,673,24,KR,GOLD)
+	label("주황은 흑돌, 민트는 백돌입니다.",400,729,22,KR,PALE)
+	button("play",Rect2(959,686,239,70),"연주 시작","",true,24)
 
 func gesture_icon(i:int,p:Vector2):
 	var phase:=0.5 if game.reduced else fposmod(game.wall*.8,1.)
 	var c:=JADE if i in [1,2] else RED
 	rule(p-Vector2(37,0),p+Vector2(37,0),Color(PALE,.47))
 	rule(p-Vector2(0,24),p+Vector2(0,24),Color(PALE,.47))
+	if i==4:
+		for off in [-1.,1.]:rule(p+Vector2(-5,off*13),p+Vector2(20,0),GOLD,4.)
+		p.x+=-26.+63.*minf(1.,phase*3.)
 	if i==3:
 		rule(p-Vector2(28,0),p+Vector2(28,0),GOLD,3.)
 		for dy in [-8.,8.]:rule(p+Vector2(19,dy),p+Vector2(28,0),GOLD,3.)
@@ -247,8 +256,8 @@ func pause():
 
 func result():
 	brand(85,74,1.)
-	label("제 4 국     /     백 불계승",83,175,27,SERIF,GOLD)
-	label("신의 한 수",67,286,120,BRUSH,LITE)
+	label("제 %d 국     /     %s 불계승"%[game.number,game.details.winner],83,175,27,SERIF,GOLD)
+	label(game.details.name,67,286,120,BRUSH,LITE)
 	var status:String="자동 연주" if game.auto else "구간 연습" if game.training>=0 else "정밀" if game.live_strict else "일반"
 	if game.replay:status="터치 시연"
 	label(status+"    ·    "+("풀 콤보" if game.stats[3]==0 else "연주 종료"),88,331,21,KR,PALE)
@@ -262,7 +271,7 @@ func result():
 		label(str(game.stats[i]),x,645,48,NUM,LITE)
 	button("retry",Rect2(86,724,255,69),"다시 연주","R",true)
 	button("home",Rect2(356,724,255,69),"첫 화면","ENTER")
-	label("180수   ·   이세돌 9단 승",1513,81,22,SERIF,GOLD,1,.68)
+	label("%d수   ·   %s 승"%[game.total,"이세돌 9단" if game.number==4 else "알파고"],1513,81,22,SERIF,GOLD,1,.68)
 
 func clock(t:float)->String:
 	return "%02d:%02d"%[floori(t/60.),floori(fmod(t,60.))]

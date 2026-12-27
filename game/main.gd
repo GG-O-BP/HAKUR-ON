@@ -8,9 +8,29 @@ const BG = preload("res://game/shaders/landscape.gdshader")
 const PAINT = [preload("res://art/pine.png"),preload("res://art/storm.png"),preload("res://art/cranes.png"),preload("res://art/moon.png")]
 const TONES = [preload("res://assets/stage/hit0.wav"),preload("res://assets/stage/hit1.wav"),preload("res://assets/stage/hit2.wav")]
 const ECHO=preload("res://game/shaders/echo.gdshader")
-const TRACK = preload("res://assets/stage/score.ogg")
-const STARTS = [0.,20.,36.,52.,60.,76.,92.,108.,124.]
-const NAMES = ["포석","접전","포위","숨 고르기","신의 한 수","역전","버티기","끝내기","종국"]
+const ROOT="res://assets/stage/"
+static var chosen:=0
+var number:=4
+var details:Dictionary
+var total:=180
+var duration:=128.
+var hero:=77
+var peak:=60.
+var end_at:=126.
+var STARTS:Array
+var NAMES:Array
+var artwork:Texture2D
+var flicks:={}
+var score_key:="scores"
+func asset(stem:String,ext:String)->String:
+	return ROOT+stem+("" if number==4 else str(number))+"."+ext
+
+func contact_point(i:int)->Vector2:
+	match notes[i].kind:
+		"slide":return table.tail(i)
+		"flick":return table.launch_pad(i)
+	return table.point(i)
+
 const SCENES = [0,0,1,1,2,2,1,3,3]
 enum {MENU, PLAY, PAUSE, RESULT, GUIDE, SETTINGS, PRACTICE}
 var mode:=MENU
@@ -20,7 +40,7 @@ var table
 var art:TextureRect
 var ink
 var echo:ShaderMaterial
-var spectrum:=FileAccess.get_file_as_bytes("res://assets/stage/bands.dat")
+var spectrum:PackedByteArray
 var bass:=0.
 var music:=AudioStreamPlayer.new()
 var players:Array[AudioStreamPlayer]=[]
@@ -72,8 +92,8 @@ func from_screen(p:Vector2)->Vector2:
 
 func configure_screen():
 	var args:=OS.get_cmdline_user_args()
-	mobile=OS.has_feature("android") or "--phone" in args or "--touch-window" in args
-	if not mobile:return
+	mobile=true
+	if not OS.has_feature("android") and "--phone" not in args and "--touch-window" not in args:return
 	var window:=get_window()
 	var ratio:=maxf(16./9.,float(window.size.x)/window.size.y)
 	if "--phone" in args:ratio=20./9.
@@ -87,8 +107,25 @@ func configure_screen():
 
 
 func _ready():
-	notes=JSON.parse_string(FileAccess.get_file_as_string("res://assets/stage/chart.json"))
-	var problem:String=kernel.load_record(FileAccess.get_file_as_string("res://assets/stage/game4.sgf"),notes)
+	if chosen==0:
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--match="):chosen=clampi(int(arg.trim_prefix("--match=")),1,5)
+		if chosen==0:chosen=4 if DisplayServer.get_name()=="headless" else 1
+	number=chosen
+	details=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"match%d.json"%number))
+	total=int(details.total)
+	duration=details.duration
+	hero=int(details.hero)-1
+	STARTS=details.starts
+	NAMES=details.names
+	if number!=4:
+		artwork=load("res://art/act%d.png"%number)
+		score_key="scores_%d"%number
+	spectrum=FileAccess.get_file_as_bytes(asset("bands","dat"))
+	notes=JSON.parse_string(FileAccess.get_file_as_string(asset("chart","json")))
+	peak=notes[hero].time
+	end_at=notes[-1].time
+	var problem:String=kernel.load_record(FileAccess.get_file_as_string(ROOT+"game%d.sgf"%number),notes)
 	if not problem.is_empty():
 		push_error(problem)
 		get_tree().quit(2)
@@ -111,6 +148,11 @@ func _ready():
 	add_child(stage)
 	table=Board.new()
 	stage.add_child(table)
+	table.path=FileAccess.get_file_as_bytes(asset("camera","dat")).to_float32_array()
+	table.hero=hero
+	table.peak=peak
+	table.number=number
+	if number!=4:table.palette=details.colors.split(" ")
 	table.setup(notes,kernel)
 	table.screen_scale=phone_scale
 	table.screen_margin=margin
@@ -126,7 +168,7 @@ func _ready():
 	ink.scale=Vector2.ONE*phone_scale
 	ink.game=self
 	add_child(ink)
-	music.stream=TRACK
+	music.stream=load(asset("score","ogg"))
 	add_child(music)
 	for j in 12:
 		var p:=AudioStreamPlayer.new()
@@ -171,7 +213,7 @@ func load_preferences():
 		volume=clampi(cfg.get_value("stage","volume",85),0,100)
 		reduced=cfg.get_value("stage","reduced",false)
 		strict=cfg.get_value("stage","strict",false)
-		scores=cfg.get_value("stage","scores",[0,0])
+		scores=cfg.get_value("stage",score_key,[0,0])
 	apply_volume()
 
 func apply_volume():
@@ -181,7 +223,7 @@ func apply_volume():
 func save_preferences():
 	var cfg:=ConfigFile.new()
 	for prop in ["offset","volume","reduced","strict","scores"]:
-		cfg.set_value("stage",prop,get(prop))
+		cfg.set_value("stage",score_key if prop=="scores" else prop,get(prop))
 	cfg.save("user://game.cfg")
 	apply_volume()
 
@@ -191,7 +233,7 @@ func accuracy()->float:
 	return (stats[0]+stats[1]*.75+stats[2]*.4)/total
 
 func score()->int:
-	return roundi((stats[0]+stats[1]*.75+stats[2]*.4)*1000000./(180-begin))
+	return roundi((stats[0]+stats[1]*.75+stats[2]*.4)*1000000./(total-begin))
 
 func rank_name()->String:
 	var a:=accuracy()
@@ -205,10 +247,11 @@ func rank_name()->String:
 func start(automatic:bool,practice:int=-1):
 	mode=PLAY
 	auto=automatic
+	table.automatic=automatic
 	training=practice
 	begin=0
 	if practice>0:
-		while begin<179 and int(notes[begin].act)<practice+1:begin+=1
+		while begin<total-1 and int(notes[begin].act)<practice+1:begin+=1
 	live_offset=offset
 	live_strict=strict
 	kernel.restart(begin,auto,live_strict)
@@ -218,6 +261,8 @@ func start(automatic:bool,practice:int=-1):
 	recent.clear()
 	pointers.clear()
 	swipe_paths.clear()
+	flicks.clear()
+	table.launched.clear()
 	target_history.clear()
 	t=maxf(0.,float(notes[begin].start)-2.) if practice>0 else 0.
 	if capture=="" and stills.is_empty() and not diagnostic:
@@ -248,7 +293,7 @@ func is_front()->bool:
 func refresh():
 	var front:=is_front()
 	var clock:=wall if front or mode==RESULT else t
-	var count:=78 if front else int(kernel.next())
+	var count:=hero+1 if front else int(kernel.next())
 	act=0
 	if not front:
 		while act<8 and t>=STARTS[act+1]:act+=1
@@ -257,10 +302,10 @@ func refresh():
 	if mode==PLAY and not auto:
 		for j in target_history.keys():
 			if j<count:target_history.erase(j)
-		for j in range(count,mini(count+4,180)):
+		for j in range(count,mini(count+4,total)):
 			if absf(notes[j].start-t)>.29:continue
 			if not target_history.has(j):target_history[j]=[]
-			var p:Vector2=table.tail(j) if notes[j].kind=="slide" else table.point(j)
+			var p:Vector2=contact_point(j)
 			var trace:Array=target_history[j]
 			trace.append(Vector3(p.x,p.y,t))
 			while trace.size()>16 or t-trace[0].z>.078:trace.pop_front()
@@ -271,20 +316,20 @@ func refresh():
 		scene=0;from=0
 	elif act==4:
 		k=smoothstep(60.,60.35,t)
-	art.texture=PAINT[from]
+	art.texture=PAINT[from] if number==4 else artwork
 	var bg:=art.material as ShaderMaterial
-	bg.set_shader_parameter("other",PAINT[scene])
-	bg.set_shader_parameter("crossfade",k)
+	bg.set_shader_parameter("other",PAINT[scene] if number==4 else artwork)
+	bg.set_shader_parameter("crossfade",k if number==4 else 0.)
 	bg.set_shader_parameter("song",clock if not reduced else 0.)
 	bg.set_shader_parameter("pulse",table.shock)
 	bg.set_shader_parameter("cover",1. if front or mode==RESULT else 0.)
 	bg.set_shader_parameter("rush",.0 if reduced else table.focus)
-	bg.set_shader_parameter("flash",.0 if reduced or front else .58*exp(-absf(t-60.08)*7.)+.18*table.shock)
+	bg.set_shader_parameter("flash",.0 if reduced or front else .58*exp(-absf(t-peak-.08)*7.)+.18*table.shock)
 	bg.set_shader_parameter("eclipse",table.focus)
 	bg.set_shader_parameter("air",table.flight)
 	bg.set_shader_parameter("bank",deg_to_rad(table.bank)*table.flight*.39)
 	bg.set_shader_parameter("parallax",Vector2(table.aim.x*.007,-table.aim.y*.006-.043)*table.flight)
-	bg.set_shader_parameter("split",0. if reduced or front else exp(-absf(t-62.31)*4.))
+	bg.set_shader_parameter("split",0. if reduced or front else exp(-absf(t-peak-2.31)*4.))
 	bg.set_shader_parameter("shift",.65 if act==3 else .22 if act==6 else .0)
 	bg.set_shader_parameter("serenity",.16 if front else .42)
 	bg.set_shader_parameter("ink",.86 if mode in [PAUSE,SETTINGS,GUIDE,PRACTICE] else 0.)
@@ -302,18 +347,20 @@ func refresh():
 	echo.set_shader_parameter("velocity",table.wind.limit_length(1.))
 	echo.set_shader_parameter("focus",table.focus if animate else 0.)
 	var fracture:=0.
-	if animate:
+	if animate and number!=4:
+		fracture=table.shock*.82 if number in [2,5] and count>0 and notes[count-1].cue!="" else 0.
+	elif animate:
 		for at in [35.25,35.50,62.25,62.375,62.5,90.75,91.0,102.5,102.75,105.75,105.875]:
 			fracture=maxf(fracture,exp(-absf(t-at)*25.))
 	echo.set_shader_parameter("cut",fracture)
-	echo.set_shader_parameter("print_ink",smoothstep(91.67,92.2,t)*(1.-smoothstep(99.59,100.,t)) if animate else 0.)
-	echo.set_shader_parameter("storm",smoothstep(99.8,100.,t)*(1.-smoothstep(107.76,108.19,t)) if animate else 0.)
-	echo.set_shader_parameter("cinders",smoothstep(121.,121.88,t)*(1.-smoothstep(122.55,123.5,t)) if animate else 0.)
+	echo.set_shader_parameter("print_ink",smoothstep(STARTS[6]-.33,STARTS[6]+.2,t)*(1.-smoothstep(STARTS[6]+7.59,STARTS[6]+8.,t)) if animate else 0.)
+	echo.set_shader_parameter("storm",smoothstep(STARTS[6]+7.8,STARTS[6]+8.,t)*(1.-smoothstep(STARTS[7]-.24,STARTS[7]+.19,t)) if animate else 0.)
+	echo.set_shader_parameter("cinders",smoothstep(end_at-5.,end_at-4.12,t)*(1.-smoothstep(end_at-3.45,end_at-2.5,t)) if animate else 0.)
 	ink.queue_redraw()
 
 func band(i:int)->float:
 	if spectrum.is_empty():return 0.
-	return float(spectrum[clampi(int(t*60.),0,7679)*20+i])/255.
+	return float(spectrum[clampi(int(t*60.),0,spectrum.size()/20-1)*20+i])/255.
 
 func finish():
 	mode=RESULT
@@ -329,7 +376,7 @@ func _process(delta):
 		var label:String=stills[still_step]
 		if frame==0:
 			start(true)
-			t=128. if label=="result" else label.to_float()
+			t=duration if label=="result" else label.to_float()
 			wall=2.
 			reduced=false
 			if label=="menu":mode=MENU
@@ -343,17 +390,17 @@ func _process(delta):
 			if label=="pause":mode=PAUSE;t=40.2
 		if mode in [PLAY,PAUSE]:
 			for ev in kernel.advance(t):hit(ev)
-			if t>=128.:finish()
+			if t>=duration:finish()
 	elif mode==PLAY:
 		if capture!="" or diagnostic:
 			t=float(maxi(frame-3,0)+jump)/fps
 		elif music.playing:
 			t=maxf(t,music.get_playback_position()+AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency()+live_offset*.001)
-		elif t>=127.:t=128.
+		elif t>=duration-1.:t=duration
 		else:return
 		if replay:replay.feed(self,t)
 		for ev in kernel.advance(t):hit(ev)
-		if t>=128.:finish()
+		if t>=duration:finish()
 	refresh()
 
 func save_frame():
@@ -376,7 +423,7 @@ func save_frame():
 				return
 			if (frame-3)%(fps*10)==0:print("MOVIE ",frame-3," ",im.get_size()," / ",kernel.next())
 		frame+=1
-		if frame>=131*fps+3-jump:
+		if frame>=roundi((duration+3.)*fps)+3-jump:
 			output.disconnect_from_host()
 			capture=""
 			if replay:replay.report(self)
@@ -431,6 +478,10 @@ func action(a:String):
 		"down":volume=maxi(0,volume-5)
 		"quit":get_tree().quit()
 		_:
+			if a.begins_with("select"):
+				chosen=int(a.substr(6))
+				if number!=chosen:get_tree().call_deferred("reload_current_scene")
+				return
 			if a.begins_with("act"):start(false,int(a.substr(3)))
 	if mode==SETTINGS:save_preferences()
 	refresh()
@@ -438,13 +489,13 @@ func action(a:String):
 func eligible(side:int,pos:Vector2,keyboard:bool)->int:
 	var pick:=-1
 	var best:=10000.
-	for i in range(kernel.next(),mini(180,kernel.next()+5)):
+	for i in range(kernel.next(),mini(total,kernel.next()+5)):
 		if kernel.status(i)!=0:continue
 		if side>=0 and i%2!=side:continue
 		var n=notes[i]
 		var delta:=absf(t-float(n.start))
 		if delta>(.105 if live_strict else .16):continue
-		var p:Vector2=table.tail(i) if n.kind=="slide" else table.point(i)
+		var p:Vector2=contact_point(i)
 		var d:=0. if keyboard else pos.distance_to(p)
 		if not keyboard:
 			# The finger may still be approaching the place the moving ring just left.
@@ -468,6 +519,9 @@ func on_press(id:int,pos:Vector2,side:int=-1):
 	if i<0:return
 	if kernel.press(i,id,t):
 		pointers[id]=i
+		if notes[i].kind=="flick":
+			var origin:Vector2=table.launch_pad(i)
+			flicks[id]={"from":pos,"to":pos,"pad":origin,"unit":origin.direction_to(table.point(i))}
 		if side<0 and notes[i].kind=="slide":
 			swipe_paths[id]=[table.tail(i),table.point(i)]
 		# One mouse can hit a linked pair with its secondary button held.
@@ -478,6 +532,9 @@ func on_press(id:int,pos:Vector2,side:int=-1):
 func on_move(id:int,pos:Vector2):
 	if mode!=PLAY or not pointers.has(id):return
 	var i:int=pointers[id]
+	if flicks.has(id):
+		flicks[id].to=pos
+		return
 	if notes[i].kind!="slide":return
 	var a:Vector2=table.tail(i)
 	var v:Vector2=table.point(i)-a
@@ -498,6 +555,15 @@ func on_move(id:int,pos:Vector2):
 
 func on_up(id:int):
 	if pointers.has(id):
+		if flicks.has(id):
+			var data:Dictionary=flicks[id]
+			var swipe:Vector2=data.to-data.from
+			var along:float=data.unit.dot(swipe)
+			var across:float=data.unit.cross(swipe)
+			var grade:int=kernel.flick(id,along,across,t)
+			if grade in [0,1,2]:
+				table.launch(pointers[id],data.to,t,atan2(across,along),swipe.length())
+			flicks.erase(id)
 		if mode==PLAY or mode==PAUSE:kernel.release(id,t)
 		pointers.erase(id)
 		swipe_paths.erase(id)
@@ -551,5 +617,7 @@ func _input(e):
 func dispatch_touch(e:InputEvent):
 	if e is InputEventScreenTouch:
 		if e.pressed:on_press(100+e.index,from_screen(e.position))
-		else:on_up(100+e.index)
+		else:
+			if flicks.has(100+e.index):on_move(100+e.index,from_screen(e.position))
+			on_up(100+e.index)
 	elif e is InputEventScreenDrag:on_move(100+e.index,from_screen(e.position))

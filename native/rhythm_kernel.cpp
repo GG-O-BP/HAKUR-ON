@@ -12,14 +12,14 @@ using namespace godot;
 namespace {
 constexpr int N=19;
 using Position = std::array<int,N*N>;
-enum Gesture { TAP, BOTH, HOLD, DRAG };
+enum Gesture { TAP, BOTH, HOLD, DRAG, FLICK };
 struct Note {
     int sq, color;
     Gesture type;
     double begin, beat;
     PackedInt32Array removed; // indices of stones, not squares: ko can reuse a point
     int state=0, finger=-1, grade=3;
-    double error=0, trace=0;
+    double error=0, trace=0, angle=0, speed=0;
 };
 std::vector<int> neighbors(int p) {
     std::vector<int> ns;
@@ -67,6 +67,7 @@ protected:
         ClassDB::bind_method(D_METHOD("restart","first","automatic","strict"),&RhythmKernel::restart);
         ClassDB::bind_method(D_METHOD("press","index","pointer","time"),&RhythmKernel::press);
         ClassDB::bind_method(D_METHOD("drag","pointer","progress","deviation","time"),&RhythmKernel::drag);
+        ClassDB::bind_method(D_METHOD("flick","pointer","forward","lateral","time"),&RhythmKernel::flick);
         ClassDB::bind_method(D_METHOD("release","pointer","time"),&RhythmKernel::release);
         ClassDB::bind_method(D_METHOD("advance","time"),&RhythmKernel::advance);
         ClassDB::bind_method(D_METHOD("status","index"),&RhythmKernel::status);
@@ -95,8 +96,8 @@ public:
                x!=int(row["x"])||y!=int(row["y"])||int(row["n"])!=i+1||
                String(row["side"])!=(c==1?"B":"W")) return "Record mismatch "+String::num_int64(i+1);
             String kind=row["kind"];
-            if(kind!="slide"&&kind!="tap"&&kind!="chord"&&kind!="hold")return "Unknown note";
-            Gesture type=kind=="slide"?DRAG:kind=="hold"?HOLD:kind=="chord"?BOTH:TAP;
+            if(kind!="flick"&&kind!="slide"&&kind!="tap"&&kind!="chord"&&kind!="hold")return "Unknown note";
+            Gesture type=kind=="flick"?FLICK:kind=="slide"?DRAG:kind=="hold"?HOLD:kind=="chord"?BOTH:TAP;
             Note m{sq,c,type,double(row["start"]),double(row["time"]),{}};
             if(!std::isfinite(m.begin)||!std::isfinite(m.beat)||m.begin<0||m.begin>m.beat||
                (i && m.begin<notes.back().beat)||((type>=HOLD)!=(m.begin<m.beat)))return "Invalid timing";
@@ -109,9 +110,9 @@ public:
             previous=before;
             notes.push_back(m);
         }
-        if(notes.size()!=180 || chart.size()!=180 || prop || trees!=1)return "Expected 180 moves";
-        for(int i=0;i<180;i++) {
-            int peers=(i>0&&notes[i-1].beat==notes[i].beat)+(i<179&&notes[i+1].beat==notes[i].beat);
+        if(notes.empty() || int(notes.size())!=chart.size() || prop || trees!=1)return "Incomplete SGF";
+        for(int i=0;i<chart.size();i++) {
+            int peers=(i>0&&notes[i-1].beat==notes[i].beat)+(i+1<chart.size()&&notes[i+1].beat==notes[i].beat);
             if(peers!=(notes[i].type==BOTH))return "Unpaired chord";
         }
         restart(0,false,false);
@@ -120,7 +121,7 @@ public:
     void restart(int first,bool automatic,bool strict) {
         head=std::clamp(first,0,(int)notes.size());
         replay=automatic;window=strict?.105:.160;
-        for(auto &m:notes){m.state=0;m.finger=-1;m.trace=0;m.error=0;m.grade=3;}
+        for(auto &m:notes){m.state=0;m.finger=-1;m.trace=0;m.error=0;m.angle=0;m.speed=0;m.grade=3;}
     }
     // Accept input out of order within a chord, commit strictly in SGF order.
     bool press(int index,int pointer,double time){
@@ -144,11 +145,31 @@ public:
             if(progress>=.80 && time>=m.beat)finish(m,time);
         }
     }
+    // Axes are frozen at touch-down so a camera bank cannot change the angle.
+    int flick(int pointer,double forward,double lateral,double time) {
+        for(int j=head;j<std::min(head+5,(int)notes.size());j++){
+            auto &m=notes[j];
+            if(m.state!=1||m.finger!=pointer||m.type!=FLICK)continue;
+            const double dt=time-(m.begin+m.error);
+            const double distance=std::hypot(forward,lateral);
+            m.angle=std::atan2(lateral,forward)*57.29577951308232;
+            m.speed=distance/std::max(dt,1./120.);
+            m.state=2;
+            m.grade=3;
+            if(!std::isfinite(distance)||!std::isfinite(dt)||dt<0||dt>.180001||
+               time>m.beat-.025||distance<38.0||distance>144.0||m.speed<385.) return 3;
+            double angle=std::abs(m.angle)*(window<.12?1.5:1.);
+            int aim=angle<=6.00001?0:angle<=12.00001?1:angle<=22.00001?2:3;
+            m.grade=std::max(judge(m.error),aim);
+            return m.grade;
+        }
+        return -1;
+    }
     void release(int pointer,double time){
         for(int j=head;j<std::min(head+5,(int)notes.size());j++){
             auto &m=notes[j];
             if(m.state!=1||m.finger!=pointer)continue;
-            if(time>=m.beat-.075 && time<=m.beat+window)finish(m,time);
+            if(m.type!=FLICK && time>=m.beat-.075 && time<=m.beat+window)finish(m,time);
             if(m.state==1){m.state=2;m.grade=3;}
         }
     }
@@ -163,6 +184,7 @@ public:
             if(m.state!=2 && time<=((m.state==0)?m.begin:m.beat)+window)break;
             Dictionary ev;ev["index"]=head++;ev["grade"]=m.grade;
             ev["ms"]=int(std::round(1000*m.error));ev["removed"]=m.removed;
+            if(m.type==FLICK){ev["angle"]=m.angle;ev["speed"]=m.speed;}
             out.push_back(ev);m.state=3;
         }
         return out;

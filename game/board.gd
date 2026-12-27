@@ -8,7 +8,13 @@ const PIGMENTS = ["155358","215166","173950","373153","802d28","643449","173d51"
 const INLAYS = ["e6d3a4","e6ce9e","ddd1a9","d0c6ec","fcd889","ffd686","f7d49c","f1cf84","edd29f"]
 const LIGHT = ["5aeacd","70ccf4","788ffc","d1aafb","ff9549","ff949a","63bcfb","ffcb64","a4eeb7"]
 # Seven floats per sample: aim x/y, yaw, tilt, bank, boom length, field of view.
-var path:=FileAccess.get_file_as_bytes("res://assets/stage/camera.dat").to_float32_array()
+var path:PackedFloat32Array
+var number:=4
+var hero:=77
+var peak:=60.
+var palette:=PackedStringArray(PIGMENTS)
+var launched:={}
+var automatic:=false
 var flight:=0.
 var bank:=0.
 var aim:=Vector3.ZERO
@@ -113,11 +119,49 @@ func tail(i:int)->Vector2:
 	if i%3==1:dir.y=0.
 	return project(p+dir.normalized()*3.25)
 
+# The launch marker and the target share a screen-space arrow. The projectile
+# then travels in world space, following the board even during a camera roll.
+func launch_pad(i:int)->Vector2:
+	var point_px:=point(i)
+	var dir:=point_px.direction_to(tail(i))
+	if dir.length()<.9:dir=Vector2.RIGHT
+	var limit:=Rect2(293,127,1014,606)
+	var d:=clampf(step_size*3.6,156.,234.)
+	if not limit.has_point(point_px+dir*d):
+		dir=point_px.direction_to(Vector2(800,435))
+	return point_px+dir*d
+
+func in_plane(p:Vector2)->Vector3:
+	var px:=(p+Vector2(screen_margin,0))*screen_scale
+	var v:=lens.project_ray_normal(px)
+	var o:=lens.project_ray_origin(px)
+	return o+v*((.195-o.z)/minf(-.0001,v.z))
+
+func launch(i:int,origin:Vector2,when:float,angle:float,power:float):
+	var target:=location(i,.195)
+	var offset:Vector3=(in_plane(origin)-target).limit_length(7.)
+	if offset.length()<1.:offset=Vector3.RIGHT*1.3
+	var apex:=clampf(.7+power/92.,.8,2.1)
+	# Keep the metal stage's power slides low during its steepest dives.
+	if number==5:apex=minf(apex,1.38-.46*smoothstep(1.8,3.65,scale_now))
+	launched[i]={"start":when,"offset":offset,"bend":sin(angle),"height":apex}
+
+func projectile(i:int,t:float)->Vector3:
+	var shot:Dictionary=launched[i]
+	var u:=clampf((t-shot.start)/maxf(.01,notes[i].time-shot.start),0.,1.)
+	var v:Vector3=shot.offset
+	# Constant rolling friction, a small ramp, then ballistic flight.
+	var s:=u*(1.28-.28*u)
+	var jump:=clampf((u-.18)/.82,0.,1.)
+	var height:float=shot.height*4.*jump*(1.-jump)
+	var side:Vector3=Vector3(-v.y,v.x,0)*shot.bend*s*(1.-s)
+	return location(i,.195+height)+v*(1.-s)+side
+
 func key(index:int,field:int,u:float)->float:
 	return lerpf(path[index+field],path[index+7+field],u)
 
 func camera_at(t:float,reduced:bool,menu:bool,finished:bool):
-	var frame:=clampf(t*60.,0.,7679.999)
+	var frame:=clampf(t*60.,0.,path.size()/7.-1.0001)
 	var i:=floori(frame)*7
 	var u:=frame-floorf(frame)
 	var yaw:=key(i,2,u)
@@ -172,26 +216,27 @@ func update(t:float,count:int,act:int,blend:float,reduced:bool,menu:bool,finishe
 	var hit:float=notes[last].weight
 	var loud:=not str(notes[last].cue).is_empty()
 	shock=exp(-age*9.)*(.9 if loud else .13+.23*hit) if not reduced else 0.
-	focus=smoothstep(57.6,59.81,t)*(1.-smoothstep(60.,60.85,t)) if not fixed else 0.
+	focus=smoothstep(peak-2.4,peak-.19,t)*(1.-smoothstep(peak,peak+.85,t)) if not fixed else 0.
 	camera_at(t,reduced,menu,finished)
 	var prev:=maxi(0,act-1)
 	shade=Color(LIGHT[prev]).lerp(Color(LIGHT[act]),blend)
 	var flash:=0. if reduced else exp(-age*5.)*(.31+hit*.69)
-	face.set_shader_parameter("pigment",Color(PIGMENTS[prev]).lerp(Color(PIGMENTS[act]),blend))
+	face.set_shader_parameter("pigment",Color(palette[prev]).lerp(Color(palette[act]),blend))
 	face.set_shader_parameter("inlay",Color(INLAYS[prev]).lerp(Color(INLAYS[act]),blend))
 	face.set_shader_parameter("shine",shade)
 	var paper:=smoothstep(51.5,52.3,t)*(1.-smoothstep(56.3,57.85,t))
 	paper+=smoothstep(75.7,76.52,t)*(1.-smoothstep(81.44,83.1,t))
+	if number!=4:paper=.63 if act==5 and number==3 else 0.
 	face.set_shader_parameter("paper",0. if fixed else paper)
 	face.set_shader_parameter("veil",.7 if not reduced and not fixed and act in [1,4,7] else 0.)
 	face.set_shader_parameter("song",0. if reduced else t)
 	face.set_shader_parameter("age",age)
 	face.set_shader_parameter("focus",focus)
 	face.set_shader_parameter("pulse",flash)
-	face.set_shader_parameter("rift",0. if reduced or fixed else exp(-absf(t-62.32)*4.))
+	face.set_shader_parameter("rift",0. if reduced or fixed else exp(-absf(t-peak-2.32)*4.))
 	face.set_shader_parameter("impact",Vector2(notes[last].x-9,notes[last].y-9))
-	face.set_shader_parameter("wedge",Vector2(1,-1))
-	face.set_shader_parameter("flare",.72 if menu else exp(-absf(t-60.)*2.))
+	face.set_shader_parameter("wedge",Vector2(notes[hero].x-9,notes[hero].y-9))
+	face.set_shader_parameter("flare",.72 if menu else exp(-absf(t-peak)*2.))
 	for mat in colors:
 		mat.set_shader_parameter("reflection",shade)
 		mat.set_shader_parameter("beat",flash)
@@ -200,10 +245,10 @@ func update(t:float,count:int,act:int,blend:float,reduced:bool,menu:bool,finishe
 		mat.set_shader_parameter("boom",distance_now)
 		mat.set_shader_parameter("air",flight)
 		mat.set_shader_parameter("special",focus)
-		mat.set_shader_parameter("mark",Vector2(1,1))
-	var next:=mini(179,count)
+		mat.set_shader_parameter("mark",Vector2(notes[hero].x-9,9-notes[hero].y))
+	var next:=mini(notes.size()-1,count)
 	var note=notes[next]
-	var cue:=smoothstep(1.22,.11,float(note.start)-t) if not fixed and not reduced and count<180 else 0.
+	var cue:=smoothstep(1.22,.11,float(note.start)-t) if not fixed and not reduced and count<notes.size() else 0.
 	face.set_shader_parameter("next_point",Vector2(note.x-9,note.y-9))
 	face.set_shader_parameter("target_light",Vector3(1.,.31,.06) if next%2==0 else Vector3(.03,1.,.83))
 	face.set_shader_parameter("beacon",cue*smoothstep(1.1,2.8,scale_now))
@@ -211,21 +256,35 @@ func update(t:float,count:int,act:int,blend:float,reduced:bool,menu:bool,finishe
 	face.set_shader_parameter("air",flight)
 	face.set_shader_parameter("speed",speed)
 	face.set_shader_parameter("boom",distance_now)
-	var game_t:=60. if menu else 130. if finished else t
+	var game_t:=peak if menu else float(notes[-1].time)+3. if finished else t
 	white_count=0
 	black_count=0
+	if automatic and count<notes.size() and note.kind=="flick" and not fixed and t>=note.start+.1 and not launched.has(count):
+		launch(count,launch_pad(count).move_toward(point(count),78.),note.start+.1,0.,78.)
 	for i in notes.size():
 		var fx_age:float=game_t-gone[i]-delay[i]
+		if i==count and not fixed and launched.has(i) and game_t<=notes[i].time:
+			var flying:=projectile(i,game_t)
+			stones[i].visible=true
+			shadows[i].visible=true
+			stones[i].position=flying
+			stones[i].scale=Vector3(.96,.96,.4)
+			shadows[i].position=Vector3(flying.x+.1,flying.y-.08,.016)
+			shadows[i].scale=Vector3.ONE*(1.1+.15*flying.z)
+			continue
 		var show:=i<count and (gone[i]>game_t or (not fixed and not reduced and fx_age<.28))
 		stones[i].visible=show
 		shadows[i].visible=show
 		if not show:continue
 		var passed:=maxf(0.,game_t-float(notes[i].time)) if not fixed else 10.
 		var fall:=pow(1.-smoothstep(0.,.118,passed),2.) if not reduced else 0.
+		if notes[i].kind=="flick":fall=0.
 		var lift:=smoothstep(-.035,.28,fx_age) if not reduced else 0.
+		shadows[i].position=location(i,.016)+Vector3(.06,-.07,0)
 		var radius:float=(.965+fall*.14)*(1.-lift)
 		stones[i].position=location(i,.195+(.74-.31*flight)*fall+lift*1.66)
-		stones[i].scale=Vector3(radius,radius,radius*(.26 if flat else .40))
+		var impulse:=.19*exp(-passed*31.) if notes[i].kind=="flick" and not reduced else 0.
+		stones[i].scale=Vector3(radius*(1.+impulse),radius*(1.+impulse),radius*(.26 if flat else .40)*(1.-impulse))
 		shadows[i].scale=Vector3(1.17,1.11,1.)*maxf(.001,1.-lift)
 		if gone[i]>game_t:
 			if i%2==0:black_count+=1

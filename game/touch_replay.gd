@@ -10,6 +10,7 @@ var drag:=0
 var up:=0
 var pairs:=0
 var min_edge:=INF
+var launches:=0
 
 func feed(game,t:float):
 	var chart:Array=game.notes
@@ -17,13 +18,17 @@ func feed(game,t:float):
 	game.table.camera_at(t,game.reduced,false,false)
 	while cursor<chart.size() and chart[cursor].start<=t:
 		var n=chart[cursor]
-		var p:Vector2=game.table.tail(cursor) if n.kind=="slide" else game.table.point(cursor)
+		var p:Vector2=game.contact_point(cursor)
 		var finger:=cursor%2
 		if live.has(finger):
 			push_error("Overlapping contacts at move %d"%n.n)
 			return
 		if not live.is_empty() and n.kind=="chord":pairs+=1
 		var contact:={"finger":finger,"index":cursor,"start":t,"end":maxf(n.time,t+.10),"points":[p]}
+		if n.kind=="flick":
+			contact.end=t+.10
+			contact.direction=p.direction_to(game.table.point(cursor))
+			launches+=1
 		live[finger]=contact
 		recent.append(contact)
 		var e:=InputEventScreenTouch.new()
@@ -39,11 +44,14 @@ func feed(game,t:float):
 		var i:int=c.index
 		var n=chart[i]
 		var points:Array=c.points
-		if n.kind in ["slide","hold"] and t>c.start:
+		if n.kind in ["slide","hold","flick"] and t>c.start:
 			var p:Vector2=game.table.point(i)
 			if n.kind=="slide":
 				var amount:=clampf((t-n.start)/(n.time-n.start),0.,1.)
 				p=game.table.tail(i).lerp(p,amount)
+			if n.kind=="flick":
+				var u:=clampf((t-c.start)/.1,0.,1.)
+				p=points[0]+c.direction*78.*u*u
 			points.append(p)
 			var motion:=InputEventScreenDrag.new()
 			motion.index=id
@@ -65,5 +73,6 @@ func feed(game,t:float):
 
 func report(game):
 	print("TOUCH REPLAY down=",down," up=",up," drag=",drag," pairs=",pairs," min_edge_px=",min_edge)
-	if down!=180 or up!=180 or pairs!=21 or not live.is_empty() or min_edge<42. or game.stats!=[180,0,0,0]:
+	print("FLICKS ",launches)
+	if down!=game.total or up!=game.total or pairs*2!=game.notes.filter(func(n):return n.kind=="chord").size() or not live.is_empty() or min_edge<42. or game.stats!=[game.total,0,0,0]:
 		push_error("Incomplete or unsafe touchscreen demonstration")

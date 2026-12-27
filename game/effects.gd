@@ -99,7 +99,16 @@ func trails(t:float):
 			for j in 5:
 				var v:=Vector2.from_angle(j*TAU/5.+u*2.4)
 				rhombus(q+v*u*85.,4.*alpha,Color(GOLD,alpha),2.)
-		if hero and not bad:flourish(n.n,p,a,c)
+		if n.kind=="flick" and not bad:
+			var ring:=1.-smoothstep(.0,.39,a)
+			if ring>.005:
+				for j in 14:
+					var d:=Vector2.from_angle(j*TAU/14.+i)
+					var r:=34.+(1.-ring)*(66.+23.*sin(j*4.8))
+					rule(p+d*r,p+d*(r+ring*49.),Color(GOLD,ring),4.*ring)
+		if hero and not bad:
+			if game.number==4:flourish(n.n,p,a,c)
+			else:signature(n.n,p,a,c)
 
 func flourish(n:int,p:Vector2,a:float,c:Color):
 	var k:=1.-smoothstep(.12,1.35,a)
@@ -169,7 +178,7 @@ func flourish(n:int,p:Vector2,a:float,c:Color):
 
 func prelude(t:float):
 	if game.reduced:return
-	if t>=57.85 and t<60.:
+	if game.number==4 and t>=57.85 and t<60.:
 		var q:Vector2=game.table.point(77)
 		var u:=smoothstep(57.85,59.94,t)
 		for j in 4:
@@ -178,24 +187,24 @@ func prelude(t:float):
 			var d:=Vector2.from_angle(j*2.399+u*1.03)
 			var r:=38.+fposmod(j*28.55-t*215.,455.)*(1.-u*.82)
 			rule(q+d*r,q+d*(r+16.),Color(GOLD,.54*u),1.7)
-	if t>=121.18 and t<122.:
+	if game.number==4 and t>=121.18 and t<122.:
 		var shade:=smoothstep(121.18,121.96,t)*.37
 		for j in game.kernel.captures(175):
 			var p:Vector2=game.table.point(j)
 			arc(p,21.+sin(16.*t+j)*3.,Color(GOLD,.9*shade),2.)
 			glow(p,29.,Color(RED,.57*shade))
-	if t>=126.:
-		var a:=smoothstep(126.,127.,t)
-		var p:Vector2=game.table.point(179)
+	if t>=game.end_at:
+		var a:=smoothstep(game.end_at,game.end_at+1.,t)
+		var p:Vector2=game.table.point(game.total-1)
 		for j in 3:
 			arc(p,25.+a*(11.+j*9.),Color(GOLD,.8-a*.13),1.85,t+j*2.1,1.9)
 	if t<3.45:
 		var amount:=smoothstep(.0,.58,t)*(1.-smoothstep(2.31,3.44,t))
 		draw_rect(Rect2(-game.margin,0,1600+2*game.margin,900),Color(BLACK,.43*amount))
 		brush(Vector2(497,451),565,157,Color(BLACK,.72*amount))
-		label("이세돌   ×   알파고",800,365,31,SERIF,Color(GOLD,amount),-1)
-		label("신의 한 수",800,505,144,BRUSH,Color(LITE,amount),-1)
-		label("2 0 1 6   •   0 3   •   1 3      /      S E O U L",800,583,22,EN,Color(GOLD,amount),-1)
+		label("제 %d 국     /     이세돌   ×   알파고"%game.number,800,365,31,SERIF,Color(GOLD,amount),-1)
+		label(game.details.name,800,505,144,BRUSH,Color(LITE,amount),-1)
+		label(game.details.genre+"    /    %d BPM"%int(game.details.bpm),800,583,22,EN,Color(GOLD,amount),-1)
 
 func wedge(a:float):
 	var entry:=1.-exp(-a*8.)
@@ -231,9 +240,9 @@ func wedge(a:float):
 		rule(p+d*r,p+d*(r+97.),Color(GOLD,k*.25),1.3)
 
 func sound_lines(t:float):
-	if game.reduced or (t>=57.93 and t<61.85) or t>126.25:return
+	if game.reduced or (game.number==4 and t>=57.93 and t<61.85) or t>game.end_at+.25:return
 	var a:int=game.act
-	var beat:=exp(-fposmod(2.*t,1.)*5.)
+	var beat:=exp(-fposmod(game.details.bpm/60.*t,1.)*5.)
 	var accent:float=game.bass
 	var shade:Color=game.table.shade
 	# A live spectrum under the combo and judgement, sampled from the mastered track.
@@ -245,6 +254,9 @@ func sound_lines(t:float):
 			var h:float=1.+band*24.
 			rule(p,p-Vector2(0,h),Color(GOLD,.23+.72*band),width)
 			rule(p,p+Vector2(0,h*.44),Color(shade,.14+.44*band),width)
+	if game.number!=4:
+		accompaniment(t,beat)
+		return
 	# Distinct foreground weather and resonance for each musical texture.
 	if a==0:
 		for j in 3:
@@ -345,6 +357,17 @@ const GROUPS=[
 ]
 func variations(t:float,count:int):
 	if game.reduced:return
+	if game.number!=4:
+		var gap:float=game.peak-t
+		if gap>0. and gap<1.6:
+			var at:Vector2=game.table.point(game.hero)
+			var fade:=1.-smoothstep(.96,1.6,gap)
+			for j in 4:
+				arc(at,59.+gap*(155.+j*22.),Color(GOLD,fade*.68),2.,j*PI*.5-t,.91)
+			for j in game.kernel.captures(game.hero):
+				var q:Vector2=game.table.point(j)
+				arc(q,21.+sin(19.*t)*4.,Color(RED,fade),2.)
+		return
 	var b=game.table
 	for strand in GROUPS:
 		if t<strand[0] or t>strand[1]:continue
@@ -442,3 +465,103 @@ func eight_stones(a:float):
 		if filled:glow(point,29.,Color(GOLD,.62*gate))
 		rhombus(point,7.+intensity*7.,Color(GOLD if filled else PALE,gate))
 		if not filled:rhombus(point,4.5,Color(BLACK,gate))
+
+# Every signature starts at a recorded intersection, in the current projection.
+func signature(n:int,p:Vector2,a:float,c:Color):
+	var major:bool=n==game.hero+1
+	var life:=1.-smoothstep(.09,1.68 if major else .79,a)
+	if life<.01:return
+	var radius:float=43.+(1.-exp(-a*3.7))*(360. if major else 138.)
+	var color:=Color([GOLD,AIR,Color("ffc3de"),GOLD,Color("ff6d26")][game.number-1],life)
+	match game.number:
+		1:
+			# A curving brass staff. The horn bell draws arcs across five lines.
+			for side in [-1.,1.]:
+				for line in range(-2,3):
+					var last:=p
+					for j in range(1,20):
+						var d:=j*.0526
+						var now:=p+Vector2(side*d*radius*1.63,(24.+line*11.)*sin(d*5.7+a*7.)*d+side*line*d*22.)
+						rule(last,now,Color(color,life*(1.-d)*.81),2.)
+						if j%4==0 and line==0:
+							var stem:=now+Vector2(4,-27)
+							draw_circle(now,6.,color)
+							rule(now+Vector2(4,0),stem,color,2.)
+						last=now
+		2:
+			for j in 5:
+				var angle:=a*2.+j*PI/5.
+				var axis:=Vector2.from_angle(angle)
+				var prev:=p+axis*radius
+				for l in range(1,49):
+					var phase:=l*TAU/48.
+					var pos:=p+axis*(radius*cos(phase))+axis.orthogonal()*(radius*.29*sin(phase))
+					rule(prev,pos,Color(color,life*.68),1.7)
+					prev=pos
+				var dot:=p+axis*(radius*cos(a*7.+j))+axis.orthogonal()*(radius*.29*sin(a*7.+j))
+				glow(dot,32.,color)
+				star(dot,11.,color,angle)
+		3:
+			var spin:=1. if n%2 else -1.
+			for j in 12:
+				var branch:=Vector2.from_angle(j*PI/6.+spin*a*1.4)
+				var v:=branch.orthogonal()*radius*.19
+				var outer:=p+radius*branch
+				var mid:=p+radius*.51*branch
+				draw_colored_polygon(PackedVector2Array([p,mid+v,outer,mid-v]),Color(c,.1*life))
+				draw_polyline(PackedVector2Array([p,mid+v,outer,mid-v,p]),Color(color,life*.7),1.7,true)
+				star(outer,8.*life,color,spin*a*2.)
+			arc(p,radius*.73,Color(GOLD,.65*life),2.)
+		5:
+			for j in 32:
+				var v:=Vector2.from_angle(j*2.39)
+				var spike:=p+v*radius*(.69+.38*sin(3.2*j))
+				var kink:=p.lerp(spike,.47)+v.orthogonal()*25.
+				draw_polyline(PackedVector2Array([p+v*26.,kink,kink-v.orthogonal()*25.,spike]),Color(RED,life*.81),3.4,true)
+				rule(kink,spike,Color(GOLD,life*.86),1.6)
+			for index in game.kernel.captures(n-1):
+				var q:Vector2=game.table.point(index)
+				for j in 14:
+					var v:=Vector2(sin(j*3.71)*140.*a,390.*a*a-(410.+j*24.)*a)
+					rule(q+v,q+v+Vector2(0,22.*life),Color(GOLD,life*.8),3.)
+	arc(p,radius,Color(color,life*.45),1.6)
+	if major and a<1.4:
+		var x:float=game.margin*.65
+		var alpha:=smoothstep(0.,.17,a)*(1.-smoothstep(.86,1.4,a))
+		var hero=game.notes[game.hero]
+		brush(Vector2(140.-x,207.),360.,79.,Color(BLACK,.95*alpha))
+		label("%s   /   %s"%[hero.gtp,hero.cue],320.-x,223,43,BRUSH,Color(LITE,alpha),-1)
+		arc(p,radius*1.25,Color(GOLD,alpha*.44),4.)
+
+func accompaniment(t:float,beat:float):
+	var k:int=game.number
+	var phase:float=t*game.details.bpm/60.
+	var pad:float=game.margin
+	for side in [-1.,1.]:
+		var anchor:=Vector2(800.+side*(778.+pad),454.)
+		match k:
+			1:
+				for j in 6:
+					var a:=t*.37+j*PI/3.
+					var pos:=anchor+Vector2(-side*(151.+114.*cos(a)),sin(a*1.8)*312.)
+					var v:float=game.band(j+5)
+					arc(pos,13.+v*11.,Color(GOLD,.18+beat*.16),1.3)
+					glow(pos,47.+19.*v,Color(GOLD,.31*v))
+			2:
+				for j in 18:
+					var f:=fposmod(j*.733+phase*.3,1.)
+					var p:=anchor+Vector2(-side*440.*f*f,(j%9-4)*99.)
+					rule(p,p+Vector2(-side*game.band(j)*121.,0.),Color(AIR,.43*(1.-f)),1.+beat)
+			3:
+				for j in 7:
+					var pivot:=anchor+Vector2(-side*(18.+j*52.),0.)
+					var len:float=111.+28.*cos(j*1.93)+game.band(j)*94.
+					for signum in [-1.,1.]:
+						var point:=pivot+Vector2(0,signum*(436.-len))
+						rule(pivot+Vector2(0,signum*436.),point,Color(GOLD,.22),1.2)
+						rhombus(point,3.5+beat*2.,Color(LITE,.62),2.1)
+			5:
+				for j in 43:
+					var f:=fposmod(j*.629+t*(.33+.08*sin(j)),1.)
+					var p:=anchor+Vector2(-side*(j%11*32.+82.*sin(j*2.3+f)),406.-f*865.)
+					rule(p,p+Vector2(-side*5.,-9.-beat*18.),Color(RED if j%2 else GOLD,.66*sin(f*PI)),1.3+j%4*.52)

@@ -14,6 +14,7 @@ func sample():
 	var table:=Board.new()
 	vp.add_child(table)
 	kernel.load_record(FileAccess.get_file_as_string("res://assets/stage/game4.sgf"),chart)
+	table.path=FileAccess.get_file_as_bytes("res://assets/stage/camera.dat").to_float32_array()
 	table.setup(chart,kernel)
 	var unsafe:={}
 	var near:={}

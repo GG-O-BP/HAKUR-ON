@@ -11,6 +11,8 @@ func check(ok:bool,label:String):
 		failures.append(label)
 		push_error(label)
 func send(e:InputEvent):
+	if e is InputEventScreenTouch or e is InputEventScreenDrag or e is InputEventMouseButton:
+		e.position=g.to_screen(e.position)
 	g._input(e)
 	events+=1
 func key(k:int,down:bool):

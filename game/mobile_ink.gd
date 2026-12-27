@@ -15,7 +15,7 @@ func contacts(t:float):
 		var p:Vector2=points[-1]
 		var c:=side_color(touch.index)
 		var kind:String=game.notes[touch.index].kind
-		if kind=="slide":
+		if kind in ["slide","flick"]:
 			for i in range(maxi(1,points.size()-15),points.size()):
 				var w:float=1.-(points.size()-1-i)/15.
 				if points[i].distance_to(points[i-1])<.15:continue
@@ -50,7 +50,7 @@ func hud(t:float):
 	draw_set_transform(Vector2.ZERO)
 	brand(edge+19.,65.,1.12)
 	var status:String="터치 시연" if game.replay else "자동 연주" if game.auto else "구간 연습" if game.training>=0 else "정밀" if game.live_strict else "일반"
-	label("제 4 국    /    "+status,edge,123,27,SERIF,GOLD,0,.72)
+	label("제 %d 국    /    "%game.number+status,edge,123,27,SERIF,GOLD,0,.72)
 	label("%07d"%game.score(),score_at,86,69,NUM,LITE,1,.76)
 	label("%.2f%%"%[game.accuracy()*100.],score_at,128,33,EN,GOLD,1,.66)
 	var pause_at:=Vector2(score_at+65.,70.)
@@ -63,8 +63,8 @@ func hud(t:float):
 	label("C O M B O",left,355,28,EN,GOLD,-1,.88)
 	label(str(game.combo),left-5.,487,roundi(155.+punch*11.),NUM,LITE,-1,.73)
 	rule(Vector2(left-103.,520),Vector2(left+103.,520),Color(GOLD,.65),1.5)
-	for j in 4:
-		rhombus(Vector2(left-54.+j*36.,520),6.,Color(GOLD,1. if j==floori(t*2.)%4 else .46))
+	for j in int(game.details.meter):
+		rhombus(Vector2(left-(game.details.meter-1)*18.+j*36.,520),6.,Color(GOLD,1. if j==floori(t*game.details.bpm/60.)%int(game.details.meter) else .46))
 	if count>0 and not game.recent.is_empty():
 		var ev=game.recent[-1]
 		var color:Color=GRADES[ev.grade]
@@ -72,28 +72,31 @@ func hud(t:float):
 		label(MARKS[ev.grade],right,459+punch*9.,roundi(79.+punch*7.),NUM,color,-1,.84)
 		var diff:String="ON BEAT" if abs(ev.ms)<18 else ("EARLY" if ev.ms<0 else "LATE")+"  %d ms"%abs(ev.ms)
 		if ev.grade==3:diff="BREAK"
+		if ev.has("angle") and not game.auto:
+			diff="%.1f°   /   %d px/s"%[absf(ev.angle),roundi(ev.speed)]
+			if ev.grade==3:diff="ANGLE   %.1f°"%absf(ev.angle) if absf(ev.angle)>(44./3. if game.live_strict else 22.) else "FLICK MISS"
 		label(diff,right,503,24,EN,LITE,-1,.8)
 	if not game.reduced:locator(t,count)
 	var act:int=game.act
 	label("CHAPTER   %02d   /   09"%(act+1),edge,689,26,EN,GOLD,0,.68)
 	label(game.NAMES[act],edge-6.,780,91 if act!=4 else 76,BRUSH,LITE,0,.75)
-	if count<180:
+	if count<game.total:
 		var n=game.notes[count]
 		var paired:bool=n.kind=="chord"
 		var code:String=n.gtp
-		if paired and count<179 and game.notes[count+1].time==n.time:code+=" + "+game.notes[count+1].gtp
+		if paired and count<game.total-1 and game.notes[count+1].time==n.time:code+=" + "+game.notes[count+1].gtp
 		var x:=minf(right+129.,1600.+pad-72.)
 		var action:String="두 점 동시" if paired else ("흑" if count%2==0 else "백")+"   "+ACTIONS[n.kind]
 		label("다음    %03d수"%(count+1),x,660,26,KR,GOLD,1,.77)
 		label(code,x,731,68,NUM,LITE,1,.89)
 		label(action,x,782,31,KR,GOLD if paired else side_color(count),1,.88)
-	if t>=126.14:
+	if t>=game.end_at+.14:
 		draw_set_transform(Vector2(-pad*.51,0))
-		if game.combo==180:label("FULL COMBO",161,255,38,NUM,GOLD,-1,.7)
+		if game.combo==game.total:label("FULL COMBO",161,255,38,NUM,GOLD,-1,.7)
 		draw_set_transform(Vector2.ZERO)
-		label("이세돌 9단",right,682,32,SERIF,GOLD,-1,.73)
-		label("백 불계승",right,774,84,BRUSH,LITE,-1,.82)
-		if t>126.58:seal(Vector2(right+103.,771),"勝",42)
+		label("이세돌 9단" if game.number==4 else "알파고",right,682,32,SERIF,GOLD,-1,.73)
+		label(game.details.winner+" 불계승",right,774,84,BRUSH,LITE,-1,.82)
+		if t>game.end_at+.58:seal(Vector2(right+103.,771),"勝",42)
 	else:
 		draw_set_transform(Vector2(left-161.,0))
 		banner(t,count)
@@ -104,9 +107,9 @@ func hud(t:float):
 	label(clock(t),edge,872,30,EN,LITE)
 	var start:=edge+99.
 	rule(Vector2(start,861),Vector2(start+length,861),Color(LITE,.34),3.)
-	rule(Vector2(start,861),Vector2(start+length*t/128.,861),GOLD,4.)
+	rule(Vector2(start,861),Vector2(start+length*t/game.duration,861),GOLD,4.)
 	for s in game.STARTS:
-		rhombus(Vector2(start+length*s/128.,861),5.5,GOLD if s<=t else PALE,1.27)
-	rhombus(Vector2(start+length*t/128.,861),9.,GOLD,1.18)
-	label("02:08",start+length+23.,872,30,EN,PALE)
-	label("%03d / 180"%count,end,872,33,EN,LITE,1)
+		rhombus(Vector2(start+length*s/game.duration,861),5.5,GOLD if s<=t else PALE,1.27)
+	rhombus(Vector2(start+length*t/game.duration,861),9.,GOLD,1.18)
+	label(clock(game.duration),start+length+23.,872,30,EN,PALE)
+	label("%03d / %d"%[count,game.total],end,872,33,EN,LITE,1)
