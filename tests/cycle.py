@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Independent round trip of all five games, including the two-colour scores."""
 from collections import Counter
+from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
 from zipfile import ZipFile
@@ -100,7 +101,12 @@ for k, (day, total, pairs, flicks, captured, hero, location) in enumerate(EXPECT
     opus = analysis / 'opus'
     prepared = score / 'prepared'
     assert read_json(opus/'request.json') == dict(cfg_scale=None, **read_json(prepared/'request.json'))
-    assert not any(read_json(opus/'result.json')['truncated'].values())
+    result = read_json(opus/'result.json')
+    assert result['status'] == 'complete' and not any(result['truncated'].values())
+    for name, artifact in result['artifacts'].items():
+        path = opus / name
+        assert path.stat().st_size == artifact['bytes']
+        assert sha256(path.read_bytes()).hexdigest() == artifact['sha256'], path
     assert (opus/'score.abc').read_bytes() == (prepared/'score.abc').read_bytes()
     info = sf.info(STAGE/f'score{suffix}.ogg')
     frames = round(meta['duration']*60)

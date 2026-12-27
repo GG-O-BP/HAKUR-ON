@@ -1,0 +1,37 @@
+Flick count 96 checks 25352 failures 0
+Selected 1 청람의 밤 with 9 practice points
+Selected 2 다섯 번째 선 with 9 practice points
+Selected 3 패의 회랑 with 9 practice points
+Selected 4 신의 한 수 with 9 practice points
+Selected 5 최후의 화산 with 9 practice points
+Selected 1 청람의 밤 with 9 practice points
+Game 1 projected swipes 200 failures 0
+Game 2 projected swipes 340 failures 0
+Game 3 projected swipes 140 failures 0
+Game 5 projected swipes 280 failures 0
+TOUCH REPLAY down=186 up=186 drag=2113 pairs=27 min_edge_px=196.173278808594
+Trace 2299 airborne 281 nearest edge 163.96321105957 errors 0
+Touch grades [186, 0, 0, 0] score 1000000
+TOUCH REPLAY down=211 up=211 drag=1584 pairs=27 min_edge_px=152.735458374023
+Trace 1795 airborne 612 nearest edge 113.81990814209 errors 0
+Touch grades [211, 0, 0, 0] score 1000000
+TOUCH REPLAY down=176 up=176 drag=2640 pairs=19 min_edge_px=151.922897338867
+Trace 2816 airborne 294 nearest edge 172.31884765625 errors 0
+Touch grades [176, 0, 0, 0] score 1000000
+TOUCH REPLAY down=180 up=180 drag=2925 pairs=21 min_edge_px=149.998626708984
+Trace 3105 airborne 0 nearest edge 9999.0 errors 0
+Touch grades [180, 0, 0, 0] score 1000000
+TOUCH REPLAY down=280 up=280 drag=1802 pairs=36 min_edge_px=149.879241943359
+Trace 2082 airborne 531 nearest edge 149.082534790039 errors 0
+Touch grades [280, 0, 0, 0] score 1000000
+Game 1: 186 moves, 7 captures, 27 chords, 20 flicks, 102 R10 OK
+Game 2: 211 moves, 8 captures, 27 chords, 34 flicks, 37 P10 OK
+Game 3: 176 moves, 10 captures, 19 chords, 14 flicks, 151 D3 OK
+Game 4: 180 moves, 13 captures, 21 chords, 0 flicks, 78 L11 OK
+Game 5: 280 moves, 32 captures, 36 chords, 28 flicks, 180 F2 OK
+No shared eight-move interval and onset-gap sequence in ten pairwise comparisons.
+APK verified 1 청람의 밤
+APK verified 2 다섯 번째 선
+APK verified 3 패의 회랑
+APK verified 4 신의 한 수
+APK verified 5 최후의 화산

@@ -1,0 +1,26 @@
+Game 1 h264 aac 7860 60/1 131.0
+decoded video 7860 maximum identical frame run 0
+Verified 2299 contact markers across 186 moves
+AAC alignment (samples) min 0 max 0
+Verified 131.0 seconds, 64 audio windows
+Game 2 h264 aac 7860 60/1 131.0
+decoded video 7860 maximum identical frame run 0
+Verified 1795 contact markers across 211 moves
+AAC alignment (samples) min 0 max 0
+Verified 131.0 seconds, 64 audio windows
+Game 3 h264 aac 7956 60/1 132.6
+decoded video 7956 maximum identical frame run 0
+Verified 2816 contact markers across 176 moves
+AAC alignment (samples) min 0 max 0
+Verified 132.6 seconds, 65 audio windows
+Game 4 h264 aac 7860 60/1 131.0
+decoded video 7860 maximum identical frame run 0
+Verified 3105 contact markers across 180 moves
+AAC alignment (samples) min 0 max 0
+Verified 131.0 seconds, 64 audio windows
+Game 5 h264 aac 8820 60/1 147.0
+decoded video 8820 maximum identical frame run 0
+Verified 2082 contact markers across 280 moves
+AAC alignment (samples) min 0 max 0
+Verified 147.0 seconds, 72 audio windows
+Highlights verified at 1600x720, 60fps, 30 seconds

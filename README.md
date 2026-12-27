@@ -1,130 +1,87 @@
-# HAKUR:ON 〈신의 한 수〉
+# HAKUR:ON
 
-**이세돌과 알파고의 제4국, 180수를 한 곡으로 연주하세요.**
+**이세돌과 알파고의 다섯 대국, 손끝으로 두는 1,033수.**
 
-[모바일 전곡 영상 ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4) · [28초 미리보기 ↓](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile-Highlights.mp4) · [Android APK](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk) · [Linux 다운로드](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip) · [English](README.en.md)
+[Android APK 받기][apk]　·　[30초 동안 다섯 곡 듣기][cut]　·　[릴리스와 소스][release]　·　[English](README.en.md)
 
-<a href="https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/shots/touch.jpg">
-    <img width="100%" src="docs/shots/touch.gif" alt="가로형 스마트폰 화면에서 두 점을 동시에 누르고 E11까지 끈 뒤 백 78수를 두는 모습">
-  </picture>
-</a>
+[![1국 청람의 밤이 선택된 모바일 대국 선택 화면](docs/shots/select.jpg)][cut]
 
-흑 77수 뒤에 반주가 멎습니다. **1분 정각, 백 78수.** 가운데를 가르는 한 점에 높은 레가 울리고, 붉은 해를 등진 바둑판 위로 금빛 원이 퍼집니다. 11초 뒤 그 백돌은 잡힙니다. 돌이 사라진 자리에 무엇이 남는지 눈여겨보세요.
+2016년 3월 서울. 첫날의 백 102수에선 금관이 한 음씩 포개지고, 이튿날 흑 37수에선 베이스가 멎은 자리에 다섯 음이 떨어집니다. 마지막 날 백 180수가 흑 다섯 점을 걷어낼 때는 기타가 다섯 번 울립니다.
 
-2016년 3월 13일 서울에서 알파고가 흑, 이세돌 9단이 백으로 둔 제4국입니다. 19×19 바둑판에서 **실제로 돌을 둔 교차점이 노트**가 됩니다. 바둑을 몰라도 고리가 닿는 순간에 맞춰 양쪽을 모두 연주할 수 있습니다.
+한 수가 하나의 노트입니다. 카메라가 돌 사이로 내려가도 손가락이 향할 곳은 기보의 그 교차점입니다. 연속한 흑백 두 수가 같은 박에 오면 두 손가락으로 함께 연주하세요. 한 박을 놓쳐도 다음 국면은 실제 수순대로 이어집니다.
 
-## 1.2 〈두 손가락으로 두는 바둑〉
+## 다섯 번의 대국
 
-스마트폰을 가로로 들고 **연주 시작**을 누르세요. 주황 고리는 흑돌, 민트 고리는 백돌입니다. 13초에 N4와 Q5가 금색 선으로 이어지면 두 손가락으로 동시에 누르세요. 25초에는 화살표를 따라 E11까지 미끄러지듯 끌어 보세요.
+게임 첫 화면에서 원하는 국을 고르세요. 아래 곡명을 누르면 터치가 표시된 전곡 영상이 열립니다. 괄호 속 시각은 해당 수가 놓이는 순간입니다.
 
-[전곡 영상](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4)의 흰 점은 손가락이 닿는 곳을, 금색 테두리는 누르고 있을 시간을 보여 줍니다. Godot에서 20:9 모바일 화면으로 모의 터치를 재생했습니다. [촬영 방식과 검증](docs/production.md#mobile)
+| 대국 | 곡과 전곡 영상 | 박자와 속도 | 수 | 주목할 한 수 | 악보 |
+|---|---|---|---:|---|---|
+| 1국 · 3월 9일 | [청람의 밤][v1] · 브라스 스윙 | 4/4 · 90 BPM | 186 | 백 102 R10 · 우변 침입 (1:09.33) | [CSV](score/g1/moves.csv) · [MIDI](score/g1/moves.mid) |
+| 2국 · 3월 10일 | [다섯 번째 선][v2] · 애시드 트랜스 | 4/4 · 150 BPM | 211 | 흑 37 P10 · 오선 어깨짚기 (0:24) | [CSV](score/g2/moves.csv) · [MIDI](score/g2/moves.mid) |
+| 3국 · 3월 12일 | [패의 회랑][v3] · 실내악 왈츠 | 3/4 · 100 BPM | 176 | 흑 151 D3 · 패싸움 (1:48) | [CSV](score/g3/moves.csv) · [MIDI](score/g3/moves.mid) |
+| 4국 · 3월 13일 | [신의 한 수][v4] · 가야금과 브레이크비트 | 4/4 · 120 BPM | 180 | 백 78 L11 · 끼움 (1:00) | [CSV](score/moves.csv) · [MIDI](score/moves.mid) |
+| 5국 · 3월 15일 | [최후의 화산][v5] · 프로그레시브 메탈 | 4/4 · 180 BPM | 280 | 백 180 F2 · 다섯 점 (1:32) | [CSV](score/g5/moves.csv) · [MIDI](score/g5/moves.mid) |
 
-## 판 위의 비행
-
-25초에는 좌변의 흑돌 사이를 통과하고 40초에는 우변의 싸움을 낮은 각도로 훑습니다. 흑 77수의 홀드를 마치면 화면에서 점수와 콤보가 사라집니다. 네 박 동안 F17에서 L11로 날아가세요. 백 78수에 카메라가 크게 돌아 판 전체를 다시 보여 줍니다.
-
-| [![좌변의 비행](docs/shots/flight-left.jpg)](docs/shots/flight-left.jpg) | [![백 78수 직전](docs/shots/flight-78.jpg)](docs/shots/flight-78.jpg) | [![여덟 갈래의 궤적](docs/shots/flight-176.jpg)](docs/shots/flight-176.jpg) |
-| :---: | :---: | :---: |
-| 좌변 저공 비행 · 00:25 | L11 · 00:59 | 여덟 점 · 02:02 |
-
-확대 중에는 오른쪽 위 작은 판의 민트색 영역이 카메라 시야를 보여 줍니다. 슬라이드는 처음 표시된 화살표를 따라 끝까지 그어도 되고, 움직이는 별을 따라가도 됩니다. [새 편곡과 카메라 제작 기록](docs/flight.md)
-
-## 바로 연주하기
-
-[최신 릴리스](https://github.com/GG-O-BP/HAKUR-ON/releases/latest)에서 한 곡과 아홉 개 연습 구간을 모두 받습니다. 게임은 오프라인으로 실행됩니다. 모델 설치나 계정이 필요 없습니다.
-
-| 파일 | 사용법 |
-| --- | --- |
-| [Linux x86-64 ZIP](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Linux.zip) | 압축을 풀고 `HAKUR-ON.x86_64`를 실행하세요. `librhythm.so`는 실행 파일과 같은 폴더에 두세요. |
-| [Android ARM64 APK](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk) | 가로 화면용 디버그 서명 빌드입니다. 서명과 ARM64 라이브러리를 확인했습니다. 실기기에서의 성능과 터치 감도는 아직 검증하지 못했습니다. |
-| [모바일 전곡 MP4](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4) | 2분 11초 · 2400×1080 · 60fps · 터치 시연. [28초 미리보기](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile-Highlights.mp4) |
-| [데스크톱 전곡 MP4](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON_Game4.mp4) | 게임 엔진에서 자동 연주로 녹화했습니다. 2분 11초 · 1600×900 · 60fps. [28초 미리보기](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Highlights.mp4) |
-| [소스와 악보 ZIP](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-source.zip) | Godot 프로젝트와 네이티브 코드, MIDI, 착수별 CSV, 생성 전후의 음원이 들어 있습니다. [SHA-256 체크섬](https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/SHA256SUMS) |
-
-Linux 터미널에서는 내려받은 ZIP이 있는 폴더에서 실행합니다.
-
-```bash
-unzip HAKUR-ON-Linux.zip
-cd HAKUR-ON
-chmod +x HAKUR-ON.x86_64
-./HAKUR-ON.x86_64
-```
-
-**키보드로 연주할 때**는 `Enter`로 시작합니다. 흑은 주황색 고리에 `D`, 백은 민트색 고리에 `K`를 누르세요. **백 78수부터** 쳐 보고 싶다면 `P`를 누른 뒤 **05 신의 한 수**를 고르세요. 네 박을 세고 시작합니다.
-
-> 화면이 크게 움직이고 밝기가 빠르게 변하는 구간이 있습니다. **설정** → **화면 움직임** → **최소화**를 선택하면 판이 정면에 고정되고 진동과 입자 효과가 줄어듭니다.
-
-## 네 가지 노트
-
-바깥 고리가 안쪽 원에 닿을 때 입력합니다. 반투명한 고리는 다음 수입니다. 키보드를 쓰면 해당 색의 착점을 자동으로 겨냥합니다.
-
-| 노트 | 터치 · 마우스 | 키보드 |
-| --- | --- | --- |
-| 탭 · 68수 | 고리가 닿을 때 그 교차점을 누릅니다. | `D` 또는 `K` |
-| 동시 · 21쌍 | 금선으로 이어진 두 점을 함께 누릅니다. 마우스는 오른쪽 버튼을 누른 채 한 점을 왼쪽 버튼으로 클릭합니다. | `D` + `K` |
-| 홀드 · 34수 | 고리가 닿을 때부터 금빛 테두리가 찰 때까지 누릅니다. | 해당 키를 유지합니다. |
-| 슬라이드 · 36수 | 꼬리의 원에서 별까지 화살표를 따라 끕니다. 일찍 닿았다면 박자까지 유지하세요. | 해당 키를 누른 채 도착 박자에 `Space`를 누릅니다. |
-
-`A` 자동 연주 · `P` 구간 연습 · `H` [조작법](docs/shots/controls.png) · `S` 설정 · `Esc` 일시정지 · `R` 재시작 · `F11` 전체 화면
+| [1국 · 우변으로 파고드는 금관][v1] | [2국 · 흑 37수의 궤도][v2] |
+|---|---|
+| [![1국 우변 침입](docs/shots/mobile1.jpg)][v1] | [![2국 오선 어깨짚기](docs/shots/mobile2.jpg)][v2] |
+| **[3국 · 패를 돌고 도는 세 박자][v3]** | **[5국 · 다섯 점을 삼키는 기타][v5]** |
+| [![3국 패싸움](docs/shots/mobile3.jpg)][v3] | [![5국 다섯 점 포획](docs/shots/mobile5.jpg)][v5] |
 
 <details>
-<summary>판정, 점수, 오디오 지연 보정</summary>
+<summary>4국 백 78수까지의 터치 미리 보기 · 움직이는 이미지</summary>
 
-- 일반은 ±160ms, 정밀은 ±105ms까지 인정합니다. 허용 오차의 34%까지 PERFECT, 67%까지 GREAT, 나머지는 GOOD입니다.
-- PERFECT는 배점의 100%, GREAT는 75%, GOOD은 40%를 받습니다. MISS는 콤보를 끊습니다. 한 수를 놓쳐도 대국은 원래 순서대로 이어집니다.
-- 만점은 100만 점입니다. 일반과 정밀의 최고 기록을 따로 저장합니다. 자동 연주와 구간 연습은 기록에 반영하지 않습니다.
-- 판정 보정은 5ms 단위로 조절합니다. 값을 올리면 표시와 판정이 더 일찍 옵니다. 난이도와 보정은 다음 연주부터 적용됩니다.
+[![4국 모바일 터치 시연](docs/shots/touch.gif)][v4]
 
+[4국 28초 하이라이트][short4] · [카메라와 음악 연출 기록](docs/flight.md)
 </details>
 
-## 한 곡에 담긴 아홉 국면
+## 처음 연주할 때
 
-| [![먹빛 판](docs/shots/flight-ink.jpg)](docs/shots/flight-ink.jpg) | [![푸른 격자](docs/shots/flight-blue.jpg)](docs/shots/flight-blue.jpg) | [![백 불계승](docs/shots/flight-end.jpg)](docs/shots/flight-end.jpg) |
-| :---: | :---: | :---: |
-| 먹빛 · 01:34 | 푸른 격자 · 01:42 | 종국 · 02:07 |
+[테스트 서명 APK][apk]를 Android 7.0 이상 ARM64 기기에 설치하고 가로로 잡으세요. 두 손가락 동시 터치가 필요합니다. 게임은 오프라인으로 실행됩니다. 화면이 빠르게 회전하거나 빛이 강하게 번지는 장면이 있습니다. 움직임이 부담스럽다면 설정에서 화면 움직임을 줄이고 시작하세요.
 
-| 시작 | 국면 | 들어볼 대목 |
-| --- | --- | --- |
-| 00:00 | 포석 · 1–20수 | 4초에 흑 Q16이 첫 음을 냅니다. 네 귀를 오가며 피아노가 묻고 답합니다. |
-| 00:20 | 접전 · 21–45수 | 좌변에 돌이 모입니다. 여덟 개의 세부 박을 3·3·2로 묶은 북과 발현음이 맞물립니다. |
-| 00:36 | 포위 · 46–69수 | 우변의 돌 사이를 돌아 나갑니다. 잘게 쪼갠 드럼과 거칠게 왜곡한 저음 위로 금빛 선이 뻗습니다. |
-| 00:52 | 숨 고르기 · 70–77수 | 나뭇결이 드러나고 흑 77수의 홀드 끝에서 반주가 사라집니다. |
-| **01:00** | **신의 한 수 · 78–100수** | [백 78수 L11](docs/shots/flight-eclipse.jpg)에 높은 레가 울립니다. [흑 79수](docs/shots/flight-fracture.jpg)는 짧은 반복으로 박을 비틉니다. 흑 91수가 L11을 따내면 금빛 잔상이 흩어집니다. |
-| 01:16 | 역전 · 101–126수 | 판이 정면으로 돌아오고 선율이 한결 간결해집니다. |
-| 01:32 | 버티기 · 127–152수 | 먹빛 판 위에서 낮은 북이 서로 답합니다. 01:40에 푸른 격자가 켜지고 드럼이 두 배로 촘촘해집니다. |
-| **01:48** | **끝내기 · 153–178수** | 달과 매화 아래, 02:02의 백 176수 T10이 흑 여덟 점을 잡습니다. 62.5ms 간격으로 여덟 음이 돌 하나씩을 들어 올립니다. |
-| 02:04 | 종국 · 179–180수 | 백 180수 K4의 홀드가 풀리면 판 위에 167점과 [백 불계승 낙관](docs/shots/flight-end.jpg)이 남습니다. |
+- **탭**은 고리가 닿는 순간 교차점을 누릅니다. 주황색은 흑, 민트색은 백입니다.
+- **동시**는 금색 선이 잇는 두 점을 함께 누릅니다. 먼저 닿는 손가락은 어느 쪽이든 됩니다.
+- **홀드**는 금빛 테두리가 찰 때까지 누릅니다.
+- **슬라이드**는 화살표를 따라 별까지 길게 긋습니다. 처음 보인 경로와 카메라를 따라 움직이는 경로를 모두 인정합니다.
+- **플릭**은 출발 원에 손을 댄 뒤 금빛 화살표 방향으로 짧게 튕겨 180ms 안에 손을 뗍니다. 돌이 판 위에서 미끄러져 날아가고, 착수 박자에 교차점에 부딪혀 멈춥니다. **1·2·3·5국에 총 96번** 등장합니다. 4국은 원래의 네 가지 조작을 유지했습니다.
 
-## 기보에서 악보까지
+<details>
+<summary>1국의 첫 플릭을 절반 속도로 보기</summary>
 
-**120 BPM · 4/4박자 · 64마디 · 159번의 입력 시점 · 180개의 착수음**
+![1국 백 8수의 발사와 착지](docs/shots/flick.gif)
+</details>
 
-1. [SGF](assets/stage/game4.sgf)를 한 수씩 재생해 [LoGos-7B](https://huggingface.co/YichuanMa/LoGos-7B)가 실전 착점을 얼마나 뜻밖으로 여겼는지 [계산했습니다](analysis/logos.json). 이 값과 판 위 위치를 강세, 음역, 카메라 움직임에 반영했습니다. 승률은 계산하지 않습니다.
-2. 국면별 화성과 리듬을 정하고 [흑백 두 트랙 MIDI](score/moves.mid)와 [YuE2용 ABC 악보](score/prepared/score.abc)를 만들었습니다. 동시타 21쌍은 같은 박에 울리며 기보 순서대로 판에 반영됩니다.
-3. [YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B)와 [YuE2-Vae](https://huggingface.co/m-a-p/YuE2-Vae)로 [기악 연주](analysis/opus/audio.flac)를 생성했습니다. 그 위에 흑백의 개별 선율과 포획 효과를 얹었습니다. 착수 효과음은 게임에서 입력에 성공할 때 들립니다.
+| 플릭 각도 오차 | PERFECT | GREAT | GOOD |
+|---|---:|---:|---:|
+| 일반 | ≤ 6° | ≤ 12° | ≤ 22° |
+| 정밀 | ≤ 4° | ≤ 8° | ≤ 14.67° |
 
-**한 수를 직접 바꿔 보려면** [moves.csv](score/moves.csv)에서 `n=78` 행을 찾아보세요. `beat=120`은 60초, `midi=86`은 높은 레, `length=3`은 세 박입니다. [악보 편집과 리믹스](docs/production.md)에서 음높이와 길이를 바꾸고 게임에 반영하는 과정을 확인할 수 있습니다.
+터치를 시작한 순간의 방향이 기준입니다. 시간과 각도 중 낮은 판정이 적용되고, 너무 느리거나 짧거나 긴 동작은 MISS입니다. 판정 후 화면 오른쪽에서 각도 오차와 속도를 볼 수 있습니다.
 
-## 소스에서 실행하기
+각 곡의 **구간 연습**에서 아홉 국면 중 하나를 선택할 수 있습니다. 반복해서 익히려면 2국의 세 번째 구간 ‘오선’, 4국의 다섯 번째 구간, 5국의 일곱 번째 구간 ‘폭발’을 권합니다. **자동 연주**로는 카메라를 따라 수순을 감상할 수 있습니다. 연습과 자동 연주는 최고 기록에 반영되지 않습니다.
 
-Linux x86-64에서 Godot **4.6.1**로 `project.godot`을 가져온 뒤 `F5`를 누르세요. Linux와 Android ARM64용 [C++ GDExtension](native/rhythm_kernel.cpp)을 포함합니다. 아래는 Git과 curl, unzip, uv가 있는 Linux 환경에서 실행하는 명령입니다.
+## 악보와 코드
 
-```bash
-git clone https://github.com/GG-O-BP/HAKUR-ON.git
-cd HAKUR-ON
-tools/bootstrap.sh
-tools/check.sh
-.tools/godot --path .
-```
+[LoGos-7B](https://huggingface.co/YichuanMa/LoGos-7B)로 매 착수 직전의 국면에서 실제 다음 수에 부여한 확률을 구했습니다. 이 값과 좌표를 재료로 곡별 리듬과 선율을 쓰고, [YuE2](https://github.com/multimodal-art-projection/YuE)로 각 악보를 연주한 뒤 수마다 악기와 효과음을 더했습니다. 흑과 백은 별도의 MIDI 트랙입니다. 점수 판정과 기보 진행은 Godot 4.6.1의 C++ GDExtension이 처리합니다.
 
-[빌드와 모델 실행](docs/production.md) · [초판의 시각 개선과 검증](docs/review.md) · [생성 프롬프트](score/prepared/prompt.txt) · [생성 기록](analysis/opus/result.json) · [버그 제보](https://github.com/GG-O-BP/HAKUR-ON/issues)
+[악보 편집과 Android 빌드](docs/production.md) · [연출 수정과 검증](docs/cycle.md) · [판정 코드](native/rhythm_kernel.cpp) · [릴리스 파일 검증값][sums]
 
-## 출처와 라이선스
+전곡 영상은 게임 엔진에서 가로 20:9, 2400×1080, 초당 60프레임으로 렌더링했습니다. 모의 터치가 실제 입력 처리기를 통과하며 흰 고리로 표시됩니다. 실기기 녹화와 실측 성능 자료는 제공하지 않습니다.
 
-이 프로젝트의 코드와 직접 제작한 자료는 기여자가 권리를 가진 범위에서 [Mozilla Public License 2.0](LICENSE)으로 배포합니다. 외부 기보, 엔진, 글꼴 등에는 각각의 조건이 적용됩니다. [출처와 고지](NOTICE.txt) · [외부 라이선스 모음](docs/licenses/)
+## 기보와 이용 조건
 
-- **기보**　[Baduk.com.br](https://baduk.com.br/leesedol-alphago/)의 [제4국 SGF](https://baduk.com.br/sgfs/20160313_ag_ls_4.sgf)는 Go4Go.net을 출처로 표기합니다. [AlphaGo Games](https://www.alphago-games.com/#leesedol)와 180수의 색과 좌표를 대조했습니다. [동아사이언스의 제4국 해설](https://www.dongascience.com/en/news/10870)을 참고했습니다. 국면 이름과 음악, 시각 연출은 이 게임을 위한 창작 해석입니다.
-- **제작 도구**　[InternGo-LoGos](https://github.com/Entarochuan/InternGo-LoGos) · [YuE2](https://github.com/multimodal-art-projection/YuE) · OpenAI ImageGen 배경 원화 · OpenAI Sound 착수·비행 효과음. 모델 가중치는 포함하지 않습니다.
-- **엔진과 글꼴**　Godot 4.6.1 · godot-cpp 4.5 · Barlow Condensed · IBM Plex Sans KR · Nanum Brush Script · Nanum Myeongjo · Black Han Sans
+[Baduk.com.br의 다섯 대국 기록](https://baduk.com.br/leesedol-alphago/)에 수록된 Go Game Guru와 Go4Go.net의 SGF를 사용했습니다. [다른 기보 모음](https://www.alphago-games.com/#leesedol)과 순서가 다른 1국의 여섯 수는 [안영길 8단 해설 기보](https://github.com/gogameguru/commented-go-games/blob/master/2016/05/20160309-Lee-Sedol-vs-AlphaGo-Commentary-An-Younggil.sgf)의 본보와 대조했습니다.
+
+비공식 독립 프로젝트입니다. 코드와 기여자가 권리를 가진 원본 자료에는 [MPL 2.0](LICENSE)이 적용됩니다. 외부 자료의 출처와 별도 조건은 [NOTICE](NOTICE.txt)와 [라이선스 고지](docs/licenses)를 확인하세요.
+
+[apk]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-arm64.apk
+[cut]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Five-Mobile.mp4
+[release]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest
+[sums]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/SHA256SUMS
+[v1]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Game1-Mobile.mp4
+[v2]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Game2-Mobile.mp4
+[v3]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Game3-Mobile.mp4
+[v4]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile.mp4
+[v5]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Game5-Mobile.mp4
+[short4]: https://github.com/GG-O-BP/HAKUR-ON/releases/latest/download/HAKUR-ON-Mobile-Highlights.mp4
